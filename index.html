@@ -31,7 +31,7 @@ a{color:var(--glo)}
 #hud dd{margin:0;font-weight:800;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
 @media(max-width:560px){#hud h1{display:none}#hud dl{width:100%;justify-content:space-between;text-align:left}}
 </style>
-<header id="hud"><div class="wrap"><h1>Rip or Flip</h1><dl><div><dt>Cash</dt><dd id="cash"></dd></div><div><dt>Cards</dt><dd id="hold"></dd></div><div><dt>Profit</dt><dd id="pl"></dd></div></dl></div></header>
+<header id="hud"><div class="wrap"><h1>Rip or Flip</h1><dl><div><dt>Cash</dt><dd id="cash"></dd></div><div><dt>Collection</dt><dd id="hold"></dd></div><div><dt>Profit</dt><dd id="pl"></dd></div></dl></div></header>
 <main>
 <style>
 #shop{background:radial-gradient(circle,#082a30 2.6px,transparent 3px) 0 0/26px 26px;padding:22px 0 40px}
@@ -62,9 +62,9 @@ a{color:var(--glo)}
 label{display:block;font-weight:600;font-size:14px}.it input{background:#fff;color:var(--pen);border-color:#9db3b3;width:104px;text-align:right}
 </style>
 <section id="market" hidden><div class="wrap"><div class="top" style="margin-bottom:12px"><div><h2>Market</h2><p class="dim">Cards, slabs, packs and sealed boxes from other sellers.</p></div></div><div class="seg" role="group" aria-label="Show" id="mv"><button data-m="all">All</button><button data-m="raw">Raw</button><button data-m="slab">Slabs</button><button data-m="pack">Packs</button><button data-m="seal">Sealed</button><button data-m="find">Find</button></div><div class="row" id="mown" hidden></div><div class="row" id="mbar"><button class="glo" id="mnew"></button></div><div id="mfind" hidden><label>Find any card<input id="mq" type="search" placeholder="Name, set or number" autocomplete="off"></label><p class="sm dim">Dealers can get you any card, raw or graded, but they charge more than it’s worth. Their raw cards never grade above an 8.</p></div><div id="mlist"></div><details class="box sm"><summary>How the market works</summary><p>Sellers are made up by the game. Trusted ones charge more, and cards always arrive as described. Risky ones are cheap, but a card may be in worse shape than they say, and loose packs may have been searched for the good cards. Sealed boxes are cheaper from them too, but now and then one has been opened and stuck back down.</p><p>You can offer 10% less once per listing. They might agree, say no, or sell it to someone else.</p></details></div></section>
-<section id="binder" hidden><div class="wrap"><div class="top" style="margin-bottom:0"><div><h2>Your binder</h2><p class="dim" id="bsum"></p></div><div class="seg" role="group" aria-label="View" id="bv"><button data-v="book">Binder</button><button data-v="shelf">Slabs</button><button data-v="list">Sell list</button></div></div>
+<section id="binder" hidden><div class="wrap"><div class="top" style="margin-bottom:0"><div><h2>Your binder</h2><p class="dim" id="bsum"></p></div><div class="seg" role="group" aria-label="View" id="bv"><button data-v="book">Binder</button><button data-v="shelf">Slabs</button><button data-v="sealed">Sealed</button><button data-v="list">Sell list</button></div></div>
 <div class="tools"><label>Search<input id="bq" placeholder="Card or set"></label><label>Sort<select id="bs"><option value="v">Most valuable</option><option value="t">Newest</option><option value="s">Set</option></select></label><label>Show<select id="bf"><option value="">Everything</option><option value="raw">Raw cards</option><option value="slab">Slabs</option></select></label><label>Bulk price, up to £<input id="bl" type="number" min="0" step="0.5" value="1" inputmode="decimal"></label></div>
-<div id="book"><div class="cover"><div id="leaf" class="leaf"></div></div><div class="turn"><button id="pgb">Back</button><div><b id="pgno" role="status"></b><span class="sm dim" id="pgv"></span></div><button id="pgf">Next</button></div><input type="range" id="pgr" min="0" step="1" aria-label="Go to page"></div><div id="shelf"></div><div class="row"><button id="sled">Edit slab design</button></div><div class="row" id="bsell"><button class="go" id="bulk"></button><button id="sellall"></button></div>
+<div id="book"><div class="cover"><div id="leaf" class="leaf"></div></div><div class="turn"><button id="pgb">Back</button><div><b id="pgno" role="status"></b><span class="sm dim" id="pgv"></span></div><button id="pgf">Next</button></div><input type="range" id="pgr" min="0" step="1" aria-label="Go to page"></div><div id="shelf"></div><div id="unop" hidden></div><div class="row"><button id="sled">Edit slab design</button></div><div class="row" id="bsell"><button class="go" id="bulk"></button><button id="sellall"></button></div>
 <ul class="list" id="blist" style="margin-top:14px"></ul><button id="bmore" style="margin-top:12px">Show more</button></div></section>
 
 <section id="prices" hidden><div class="wrap"><h2 style="font-size:34px">Prices</h2>
@@ -178,6 +178,9 @@ button.pocket::after{content:"";position:absolute;inset:0;border-radius:5px;poin
 .rbar{width:min(58vw,230px);height:8px;border-radius:9px;background:#ffffff26;overflow:hidden}.rbar i{display:block;height:100%;width:0;background:var(--glo);border-radius:9px;transition:width .25s}#ov{overflow-x:hidden}@media(prefers-reduced-motion:reduce){.rip *{animation:none!important;transition:none!important}.rt{display:none}}
 .inpk{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}.inpk button{background:none;padding:0;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;font-size:15px;line-height:1.15}.inpk button:disabled{opacity:.4}.inpk small{color:var(--glo)}.gmore{grid-column:1/-1}.mbx{display:block;width:100%;padding:6px}.mbx .pw{width:100%}
 #tear.pop{animation:pop .52s ease-in both}@keyframes pop{0%{transform:none}20%{transform:rotate(-4deg) scale(1.03)}40%{transform:rotate(4deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.09)}100%{transform:scale(1.5);opacity:0}}
+.uh{margin:20px 0 6px;font-size:22px}.ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 0;text-align:center}.un{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.un h3{margin:12px 6px 0;font-size:17px;line-height:1.15}.un p{margin:0 6px}.un>button{width:calc(100% - 14px)}.un>.go{margin-top:auto}
+.ua{position:relative;width:100%;height:172px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:13px}.ua::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#c98a4b,#8a5426 55%,#5f3614);box-shadow:0 7px 10px #0007,inset 0 1px 0 #ffffff55}.ua .bare{position:relative;z-index:1;width:auto;filter:drop-shadow(0 5px 5px #0007)}.ua .pw{height:156px;width:auto}.ua .pw.bx{width:148px;height:155px}.ua .bx .pa{object-position:center bottom}.ua .bx .pa.wh{margin:auto auto 0}
+.ua em{position:absolute;z-index:2;right:8px;top:8px;background:var(--glo);color:var(--pen);font:800 14px/1 Figtree,sans-serif;padding:6px 8px;border-radius:8px}#bv button{padding-inline:11px}
 .blk.gem:not(.clr){animation:in .28s ease-out;box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 4px #15171a,inset 0 0 0 5px #ffffffd0,0 0 0 3px var(--gl),0 0 44px color-mix(in srgb,var(--gl) 60%,#0000)}
 .seg.co{width:100%;display:grid;grid-template-columns:1fr 1fr}.wv{list-style:none;margin:8px 0;padding:0;display:grid;gap:3px}.wv li{display:flex;justify-content:space-between}.upl{position:relative;display:grid;place-items:center;min-height:48px;border-radius:10px;background:var(--glo);color:var(--pen);font-weight:800;cursor:pointer;overflow:hidden}.upl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.upl:focus-within{outline:3px solid #fff;outline-offset:2px}
 .odds li{grid-template-columns:44px 1fr 56px!important}
@@ -473,7 +476,7 @@ const CRACK=gr=>{const o={10:gr===9?2:gr===8?.6:.2};if(gr<9)o[gr+1]=10;const d=[
 const gv=x=>x==='10k'?10.5:+x,roll=o=>{let x=Math.random()*Object.values(o).reduce((a,b)=>a+b,0);const L=Object.keys(o).sort((a,b)=>gv(b)-gv(a));for(const g of L)if((x-=o[g])<0)return g;return L.at(-1)};
 /* dearer cards cost more to grade */
 const gfee=k=>{const v=pound(usd(split(k).raw)),f=X.gf??30;return r2(f+(v>400?v*.04:0))};
-const holdings=()=>r2(Object.keys(S.inv).reduce((a,k)=>a+val(k)*S.inv[k].n,0));
+const cardsWorth=()=>r2(Object.keys(S.inv).reduce((a,k)=>a+val(k)*S.inv[k].n,0)),holdings=()=>r2(cardsWorth()+sealedWorth());
 const GR={C:['#5d7480','#3c4f58'],U:['#3f8f7f','#24594f'],R:['#3277b8','#1c4470'],H:['#b97a14','#6e3f0a'],hit:['#e0447c','#5a2391']};
 const grad=(r)=>`linear-gradient(150deg,${(GR[r]||GR.hit).join()})`;
 
@@ -762,7 +765,7 @@ function goods(ty,er,q,so,af){
   broke();
 }
 function broke(){
-  const min=Math.min(...sets.filter(s=>!s.pro).map(packGbp)),none=!Object.values(S.stash).some(Boolean)&&!Object.values(S.loose||{}).some(a=>a.length),h=holdings();
+  const min=Math.min(...sets.filter(s=>!s.pro).map(packGbp)),none=!Object.values(S.stash).some(Boolean)&&!Object.values(S.loose||{}).some(a=>a.length)&&!(S.box||[]).length,h=cardsWorth();
   $('broke').hidden=!(S.cash<min&&none);
   $('broke').innerHTML=h>0?`<b>You can’t afford another pack.</b> You still have ${gb(h)} of cards to sell. <button class="glo" data-t="binder">Go to binder</button>`:`<b>Bust. You finished with ${gb(S.cash)}.</b> <button class="glo" data-t="ledger">See the damage</button>`;
 }
@@ -770,11 +773,11 @@ const face=(k)=>{const q=split(k),s=setOf(q.sid);return `${q.gr?gname(q)+'. ':q.
 function binder(){
   const q=$('bq').value.toLowerCase(),o=$('bs').value,all=Object.keys(S.inv),L=num($('bl').value);
   const low=all.filter(k=>!split(k).gr&&val(k)<=L),sum=a=>r2(a.reduce((t,k)=>t+net(k)*S.inv[k].n,0)),cnt=a=>a.reduce((t,k)=>t+S.inv[k].n,0);
-  $('bsum').textContent=all.length?`${cnt(all)} card${cnt(all)===1?"":"s"} worth ${gb(holdings())}`:'Nothing here yet. Open a pack and your pulls land here.';
+  $('bsum').textContent=all.length?`${cnt(all)} card${cnt(all)===1?"":"s"} worth ${gb(cardsWorth())}`:'Nothing here yet. Open a pack and your pulls land here.';
   $('bulk').textContent=`Sell ${cnt(low)} bulk for ${gb(sum(low))}`;$('bulk').disabled=!low.length;$('sellall').textContent=`Sell everything for ${gb(sum(all))}`;$('sellall').disabled=!all.length;
   const vw=BV(),only=vw==='book'?'raw':vw==='shelf'?'slab':$('bf').value;
   document.querySelectorAll('#bv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vw));
-  $('book').hidden=vw!=='book';$('shelf').hidden=vw!=='shelf';for(const i of['bsell','blist'])$(i).hidden=vw!=='list';for(const i of['bf','bl'])$(i).parentElement.hidden=vw!=='list';$('sled').hidden=vw!=='shelf';
+  $('book').hidden=vw!=='book';$('shelf').hidden=vw!=='shelf';for(const i of['bsell','blist'])$(i).hidden=vw!=='list';for(const i of['bf','bl'])$(i).parentElement.hidden=vw!=='list';$('sled').hidden=vw!=='shelf';$('unop').hidden=vw!=='sealed';if(vw==='sealed'){$('bmore').hidden=true;return sealedView(q,o)}
   const raws=all.filter(k=>!split(k).gr),slabs=all.filter(k=>split(k).gr),worth=a=>r2(a.reduce((t,k)=>t+val(k)*S.inv[k].n,0));
   if(all.length)$('bsum').textContent=vw==='book'?`${cnt(raws)} card${cnt(raws)===1?'':'s'} in sleeves, worth ${gb(worth(raws))}`:vw==='shelf'?`${cnt(slabs)} slab${cnt(slabs)===1?'':'s'}, worth ${gb(worth(slabs))}`:$('bsum').textContent;
   let a=all.filter(k=>(!only||(only==='slab')===!!split(k).gr)&&(!q||(split(k).name+' '+(setOf(split(k).sid)?.name||'')).toLowerCase().includes(q)));
@@ -786,7 +789,7 @@ function binder(){
   $('blist').innerHTML=a.slice(0,lim).map(k=>{const n=S.inv[k].n,q=split(k);return `<li class="it sell">${thumb(k)}<div><b>${esc(q.name)}${n>1?' ×'+n:''}</b><small>${face(k)}</small></div><div class="v">${gb(val(k))}${isEst(k)?'<small>est.</small>':''}</div><div class="act">${sendTo(k).length?`<button data-pv="${esc(k)}">${q.gr?'Regrade':'Grade'}</button>`:''}${n>1?`<button data-sell="${esc(k)}" data-n="${n}">Sell all ${n}</button>`:''}<button class="go" data-sell="${esc(k)}" data-n="1">Sell</button></div></li>`}).join('');
 }
 /* Nine-pocket pages. One page on a phone, two side by side where there is room. */
-let pg=0,slim=12;const BV=()=>['book','shelf','list'].includes(X.bv)?X.bv:'book',two=()=>matchMedia('(min-width:760px)').matches;
+let pg=0,slim=12;const BV=()=>['book','shelf','sealed','list'].includes(X.bv)?X.bv:'book',two=()=>matchMedia('(min-width:760px)').matches;
 const pocket=(k,one)=>{if(!k)return '<span class="pocket"></span>';const q=split(k),n=one||S.inv[k].n;return `<button class="pocket" data-pv="${esc(k)}" aria-label="${esc(q.name)}, ${gb(val(k))}${n>1?', '+n+' copies':''}"><span class="cd ${foilOf(k)&&'s-'+foilOf(k)}" style="--g:${grad(q.r)};${hue(k)}"><b>${esc(q.name)}</b>${pic(k)}</span>${n>1?`<em>×${n}</em>`:''}</button>`};
 function book(a,q,dir=0){
   const per=two()?2:1,total=Math.max(1,Math.ceil(a.length/9)),last=Math.floor((total-1)/per)*per;pg=Math.min(Math.max(0,Math.floor(pg/per)*per),last);
@@ -817,10 +820,12 @@ function turn(l,was,dir,per){
    Every seller here is made up by the game. Listings are priced off the game's own card values.
    Bought raw cards carry a condition (|cN, |cD from a dealer, |cL, |cM): it sets their value and how they grade. */
 /* ---- tins and promo boxes: a mix of packs plus the promo cards on the front. Everything is saved the moment it's bought. ---- */
-const GIFTS=window.RF_GIFTS||[],giftOf=id=>GIFTS.find(g=>g.id===id),giftGbp=g=>Math.max(.01,pound(X.pk[g.id]||g.u)),npk=g=>g.pk.reduce((a,p)=>a+p[1],0);
+const GIFTS=window.RF_GIFTS||[],giftOf=id=>GIFTS.find(g=>g.id===id),giftGbp=g=>X.pk[g.id]?Math.max(.01,pound(X.pk[g.id])):r2(Math.max(pound(g.u),giftFloor(g))),npk=g=>g.pk.reduce((a,p)=>a+p[1],0);
 const gEra=g=>setOf(g.pk[0][0])?.era||'',giftUrl=g=>window.RF_ARTBASE+g.g.split('/').map(encodeURIComponent).join('/');
 const gArt=(g,lazy=true)=>`<span class="pw bx"><span class="fb" style="background:linear-gradient(150deg,${(setOf(g.pk[0][0])?.col||['#267','#134']).join()})">${esc(g.n)}</span><img class="pa" src="${esc(opt(giftUrl(g),lazy?384:750))}" alt="" referrerpolicy="no-referrer" ${lazy?'loading="lazy"':''} decoding="async"></span>`;
 const inside=g=>g.pk.map(([i,n])=>`${n} ${esc(setOf(i).name)}`).join(', '),promos=g=>[...new Set(g.c.map(k=>split(k).name))];
+/* a tin never costs less than its packs and promos would fetch, graded promos included */
+const giftFloor=g=>1.04*(g.pk.reduce((a,[i,n])=>a+packSell(i)*n,0)+g.c.reduce((a,k)=>a+Math.max(val(k),evBest(k)),0));
 let glim=24,gsig='';
 function gifts(ty,er,q,so,af){
   $('qty').hidden=true;const sg=[ty,er,q,so,af].join('|');if(sg!==gsig){gsig=sg;glim=24}const A=GIFTS.map((g,i)=>[g,i]).filter(([g])=>g.t===ty),L=A.filter(([g])=>(!er||gEra(g)===er)&&(!q||(g.n+' '+gEra(g)+' '+promos(g).join(' ')+' '+g.pk.map(p=>setOf(p[0]).name).join(' ')).toLowerCase().includes(q))&&(!af||giftGbp(g)<=S.cash));
@@ -833,13 +838,51 @@ function gifts(ty,er,q,so,af){
 const show=()=>{cur=null;O.hidden=false;document.body.style.overflow='hidden';O.scrollTop=0;$('toast').hidden=true};
 /* bad: a seller had already been through the packs, so they go in with the loose ones */
 function takePacks(pk,bad,paid){const tot=pk.reduce((a,[i,n])=>a+packUsd(setOf(i))*n,0)||1;for(const [i,n] of pk){if(bad){S.loose=S.loose||{};const L=S.loose[i]=S.loose[i]||[];for(let j=0;j<n;j++)L.push([1,r2(paid*packUsd(setOf(i))/tot)])}else S.stash[i]=(S.stash[i]||0)+n}}
-function getGift(g,paid,bad){
-  S.cash=r2(S.cash-paid);S.spent=r2(S.spent+paid);takePacks(g.pk,bad,paid);const p=g.c.map(k=>{addCard(k);warm(smallUrl(k),256);return{k,v:val(k),hit:true}});
-  S.best=[...S.best,...p.map(x=>({k:x.k,v:x.v}))].sort((a,b)=>b.v-a.v).slice(0,5);done();show();
-  IN.innerHTML=`<h2 style="font-size:32px">${esc(g.n)}</h2><button id="tear" class="bigbox" aria-label="Open the ${esc(g.n)}">${gArt(g,false)}</button><p>Tap to open it</p><p class="sm dim">Inside: ${promos(g).map(esc).join(', ')} promo${g.c.length>1?'s':''} and ${inside(g)}.</p><button data-x="close">Save for later</button>`;
-  $('tear').onclick=()=>{const b=$('tear');if(!b||b.disabled)return;b.disabled=true;b.classList.add('pop');setTimeout(()=>{if(O.hidden||!b.isConnected)return;cur={id:split(g.c[0]).sid,p,i:0,sold:new Set(),packs:0,gift:g,bad};step()},still.matches?0:520)};$('tear').focus();
+/* ---- unopened things. Boxes and tins sit in S.box until they're opened: k is gift:<id> or prod:<set>:<type>, p what was paid, b if the seal was tampered with (never shown until it's opened or sold).
+   Sealed things sell for a bit under shop price, so moving stock isn't free money. A pack never sells for more than its share of the cheapest box it comes in. ---- */
+const BXR=.78,PKR=.75,LSR=.4,newU=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const packUnit=s=>Math.min(packGbp(s),...(s.pr||[]).map(p=>pGbp(s,p)/p[1])),fee1=v=>r2(v*(1-X.fee/100));
+const boxSell=k=>{const z=sealed0(k);return z?r2(z.v*BXR):0},packSell=id=>{const s=setOf(id);return s?r2(packUnit(s)*PKR):0},looseSell=id=>{const s=setOf(id);return s?r2(packUnit(s)*LSR):0};
+const sealedWorth=()=>r2((S.box||[]).reduce((a,x)=>a+boxSell(x.k),0)+Object.entries(S.stash).reduce((a,[i,n])=>a+(n&&setOf(i)?packSell(i)*n:0),0)+Object.entries(S.loose||{}).reduce((a,[i,L])=>a+(L.length?looseSell(i)*L.length:0),0));
+function boxIn(k,paid,b){S.cash=r2(S.cash-paid);S.spent=r2(S.spent+paid);const x={u:newU(),k,p:paid,b:b?1:0};(S.box=S.box||[]).push(x);done();boxShow(x.u)}
+const bigArt=z=>z.g?gArt(z.g,false):pArt(z.s,z.p[0],z.s.shot,false);
+function boxShow(u){
+  const x=(S.box||[]).find(x=>x.u===u),z=x&&sealed0(x.k);if(!z)return close();show();
+  IN.innerHTML=`<h2 style="font-size:32px">${z.g?esc(z.n):logo(z.s)}</h2><button id="tear" class="bigbox" aria-label="Open the ${esc(z.n)}">${bigArt(z)}</button><p>${z.g?'':esc(z.n)+'. '}Tap to open it</p><p class="sm dim">Inside: ${z.g?`${promos(z.g).map(esc).join(', ')} promo${z.g.c.length>1?'s':''} and ${inside(z.g)}`:z.p[1]+' packs'}.</p><button id="keep">Keep it sealed</button>`;
+  if(z.g)z.g.c.forEach(k=>warm(smallUrl(k),256));
+  $('keep').onclick=()=>{close();toast('Kept sealed. It’s in your binder, under Sealed.')};
+  $('tear').onclick=()=>{const b=$('tear');if(b.disabled)return;b.disabled=true;$('keep').remove();const go=boxOpen(u);if(!go)return close();b.classList.add('pop');setTimeout(()=>{if(!O.hidden&&b.isConnected)go()},still.matches?0:520)};$('tear').focus();
 }
-function buyGift(id){const g=giftOf(id),c=g&&giftGbp(g);if(!g||c>S.cash)return;getGift(g,c,0)}
+/* everything inside is saved here, before anything is shown */
+function boxOpen(u){
+  const i=(S.box||[]).findIndex(x=>x.u===u);if(i<0)return null;const x=S.box[i],z=sealed0(x.k);S.box.splice(i,1);
+  if(z.g){takePacks(z.g.pk,x.b,x.p);const p=z.g.c.map(k=>{addCard(k);return{k,v:val(k),hit:true}});S.best=[...S.best,...p.map(x=>({k:x.k,v:x.v}))].sort((a,b)=>b.v-a.v).slice(0,5);done();
+    return()=>{cur={id:split(z.g.c[0]).sid,p,i:0,sold:new Set(),packs:0,gift:z.g,bad:x.b};step()}}
+  takePacks([[z.s.id,z.p[1]]],x.b,x.p);done();
+  return()=>{if(x.b){looseOpen(z.s.id);$('tear').insertAdjacentHTML('afterend','<p style="font-weight:800;color:var(--act)">The seal had been stuck back down. Someone’s been through these packs already.</p>')}else sealed(z.s.id)}
+}
+function buyGift(id){const g=giftOf(id),c=g&&giftGbp(g);if(!g||c>S.cash)return;boxIn('gift:'+id,c,0)}
+/* selling without opening */
+function sellBox(k){
+  const L=S.box||[],i=L.findLastIndex(x=>x.k===k);if(i<0)return;const [x]=L.splice(i,1),z=sealed0(k),got=fee1(x.b?boxSell(k)*.35:boxSell(k));
+  S.cash=r2(S.cash+got);S.sold=r2(S.sold+got);done();
+  if(x.b)toast(`The buyer spotted the seal had been stuck back down, so they only paid ${gb(got)}.`);else toast(`Sold ${z.n} for ${gb(got)}.`,()=>{S.cash=r2(S.cash-got);S.sold=r2(S.sold-got);S.box.push(x);done()});
+}
+function sellPack(id,lo){
+  const n=lo?S.loose?.[id]?.length:S.stash[id];if(!n)return;const got=fee1(lo?looseSell(id):packSell(id));let was;if(lo)was=S.loose[id].pop();else S.stash[id]--;
+  S.cash=r2(S.cash+got);S.sold=r2(S.sold+got);done();toast(`Sold one ${setOf(id).name} pack for ${gb(got)}.`,()=>{S.cash=r2(S.cash-got);S.sold=r2(S.sold-got);if(lo)(S.loose[id]=S.loose[id]||[]).push(was);else S.stash[id]=(S.stash[id]||0)+1;done()});
+}
+/* the Sealed view: one shelf for boxes and tins, one for packs */
+function sealedView(q,o){
+  const m={};(S.box||[]).forEach((x,i)=>{if(sealed0(x.k))(m[x.k]=m[x.k]||{k:x.k,n:0,t:0}).n++,m[x.k].t=i});
+  const hit=s=>!q||s.toLowerCase().includes(q);let B=Object.values(m).map(x=>({...x,z:sealed0(x.k),v:boxSell(x.k)})).filter(x=>hit(x.z.n+' '+(x.z.g?promos(x.z.g).join(' ')+' '+gEra(x.z.g):x.z.s.era)));
+  const ord=[...sets].map(s=>s.id);let K=[...Object.entries(S.stash).filter(([i,n])=>n&&setOf(i)).map(([i,n])=>({i,n,lo:0,v:packSell(i)})),...Object.entries(S.loose||{}).filter(([i,L])=>L.length&&setOf(i)).map(([i,L])=>({i,n:L.length,lo:1,v:looseSell(i)}))].filter(x=>hit(setOf(x.i).name+' '+setOf(x.i).era));
+  if(o==='v'){B.sort((a,b)=>b.v-a.v);K.sort((a,b)=>b.v-a.v)}else if(o==='t'){B.sort((a,b)=>b.t-a.t)}else{B.sort((a,b)=>a.z.n.localeCompare(b.z.n));K.sort((a,b)=>ord.indexOf(a.i)-ord.indexOf(b.i))}
+  const item=(art,n,name,sub,v,od,sd)=>`<article class="un"><div class="ua"><button class="bare" ${od} aria-label="Open ${esc(name)}">${art}</button>${n>1?`<em>×${n}</em>`:''}</div><h3>${esc(name)}</h3><p class="sm dim">${sub}</p><button class="go" ${od}>Open</button><button ${sd}>Sell ${n>1?'one ':''}for ${gb(fee1(v))}</button></article>`;
+  const nb=(S.box||[]).length,np=Object.values(S.stash).reduce((a,n)=>a+n,0)+Object.values(S.loose||{}).reduce((a,L)=>a+L.length,0);
+  $('bsum').textContent=nb+np?`${nb?`${nb} box${nb===1?'':'es'} and tins`.replace('1 box and tins','1 box or tin'):''}${nb&&np?', ':''}${np?`${np} pack${np===1?'':'s'}`:''}, would sell for ${gb(sealedWorth())}`:'Nothing sealed right now.';
+  $('unop').innerHTML=(B.length?`<h3 class="uh">Boxes and tins</h3><div class="ug">${B.map(x=>item(x.z.art,x.n,x.z.n,x.z.sub,x.v,`data-ub="${esc(x.k)}"`,`data-us="${esc(x.k)}"`)).join('')}</div>`:'')+(K.length?`<h3 class="uh">Packs</h3><div class="ug">${K.map(x=>item(packArt(setOf(x.i)),x.n,setOf(x.i).name,x.lo?'Loose pack, might be searched':'Fresh pack',x.v,x.lo?`data-lo="${esc(x.i)}"`:`data-open="${esc(x.i)}"`,`data-up="${x.lo}|${esc(x.i)}"`)).join('')}</div>`:'')||`<p>${q?'Nothing sealed matches.':'Buy a box, tin or pack and pick Keep it sealed. It’ll sit here until you want to open it or sell it.'}</p>`;
+}
 function giftDone(){
   const g=cur.gift,bad=cur.bad,t=r2(cur.p.reduce((a,x)=>a+x.v,0));
   IN.innerHTML=`<h2 style="font-size:34px">${gb(t)} in promos</h2><p>${esc(g.n)}</p>${bad?'<p style="font-weight:800;color:var(--act)">The seal had been messed with. Someone’s been through these packs already.</p>':''}<ul class="list">${cur.p.map((x,i)=>{const q=split(x.k);return `<li class="it">${thumb(x.k)}<div><b>${esc(q.name)}</b><small>${esc(setOf(q.sid).name)}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${cur.sold.has(i)?'Sold':'Sell '+gb(net(x.k))}</button></li>`}).join('')}</ul><h3>Packs to open</h3><div class="inpk">${g.pk.map(([i])=>{const s=setOf(i),n=bad?S.loose?.[i]?.length||0:S.stash[i]||0;return `<button data-${bad?'lo':'open'}="${esc(i)}" ${n?'':'disabled'}>${packArt(s)}<b>${esc(s.name)}</b><small>${n} to open</small></button>`}).join('')}</div><button data-x="close">Save the packs for later</button>`;
@@ -851,12 +894,7 @@ function stockSealed(out){
   const all=[...GIFTS.map(g=>['gift:'+g.id,giftGbp(g)]),...sets.flatMap(s=>s.pro||s.era==='Added by you'?[]:(s.pr||[]).map(p=>[`prod:${s.id}:${p[0]}`,pGbp(s,p)]))],near=all.filter(x=>x[1]<=S.cash*1.1);
   for(let i=0;i<8;i++){const t=odd({a:42,b:36,c:22}),[k,v]=any(near.length>3&&Math.random()<.7?near:all);out.push({y:'seal',k,t,s:any(SELL[t]),p:Math.max(.5,r2(v*rnd(...SASK[t])))})}
 }
-function buySealed(x){
-  const z=sealed0(x.k),bad=Math.random()<RESEAL[x.t]?1:0;if(z.g)return getGift(z.g,x.p,bad);
-  S.cash=r2(S.cash-x.p);S.spent=r2(S.spent+x.p);takePacks([[z.s.id,z.p[1]]],bad,x.p);done();show();
-  IN.innerHTML=`<h2 style="font-size:32px">${logo(z.s)}</h2><button id="tear" class="bigbox" aria-label="Open the ${esc(PN[z.p[0]])}">${pArt(z.s,z.p[0],z.s.shot,false)}</button><p>${esc(z.n)}, ${z.p[1]} packs inside. Tap to open it.</p>${bad?'<p style="font-weight:800;color:var(--act)">Hang on. The seal looks like it’s been stuck back down.</p>':''}<button data-x="close">Save for later</button>`;
-  $('tear').onclick=()=>bad?looseOpen(z.s.id):sealed(z.s.id);$('tear').focus();
-}
+function buySealed(x){boxIn(x.k,x.p,Math.random()<RESEAL[x.t]?1:0)}
 const COND={N:['Near mint',1],D:['Near mint, dealer checked',1],L:['Lightly played',.78],M:['Moderately played',.55]};
 const PICKED=yr=>yr<2004?{10:.4,9:4,8:15,7:32,6:29,5:19.6}:yr<2010?{10:.6,9:5,8:18,7:34,6:26,5:16.4}:yr<2020?{10:4,9:22,8:34,7:24,6:11,5:5}:{10:15,9:38,8:29,7:12,6:4,5:2};
 /* what grade a card may come back as: fresh from a pack, bought, or cracked out of a slab */
@@ -1029,11 +1067,7 @@ function sell(items){
 }
 const O=$('ov'),IN=O.firstElementChild;
 function buy(id){const s=setOf(id),t=r2(packGbp(s)*qty);if(t>S.cash)return;S.cash=r2(S.cash-t);S.spent=r2(S.spent+t);S.stash[id]=(S.stash[id]||0)+qty;done();sealed(id)}
-function buyProd(id,ty){
-  const s=setOf(id),p=s.pr.find(p=>p[0]===ty),c=pGbp(s,p);if(c>S.cash)return;S.cash=r2(S.cash-c);S.spent=r2(S.spent+c);S.stash[id]=(S.stash[id]||0)+p[1];done();
-  cur=null;O.hidden=false;document.body.style.overflow='hidden';O.scrollTop=0;$('toast').hidden=true;
-  IN.innerHTML=`<h2 style="font-size:32px">${logo(s)}</h2><button id="tear" class="bigbox" aria-label="Open the ${PN[ty]}">${pArt(s,ty,s.shot,false)}</button><p>${esc(s.name)} ${PN[ty]}, ${p[1]} packs inside. Tap to open it.</p><button data-x="close">Save for later</button>`;$('tear').onclick=()=>sealed(id);$('tear').focus();
-}
+function buyProd(id,ty){const s=setOf(id),p=s.pr.find(p=>p[0]===ty),c=pGbp(s,p);if(c>S.cash)return;boxIn('prod:'+id+':'+ty,c,0)}
 function sealed(id){const s=setOf(id);cur=null;O.hidden=false;document.body.style.overflow='hidden';O.scrollTop=0;$('toast').hidden=true;
   IN.innerHTML=`<h2 style="font-size:32px">${logo(s)}</h2><button id="tear" aria-label="Tear open the pack">${packArt(s,Math.floor(Math.random()*99),false)}</button><p>Tap the pack to tear it open</p><p class="dim">${S.stash[id]} to open</p>${edn(s)}${S.stash[id]>1?`<button data-x="rip">Rip all ${S.stash[id]} at once</button>`:''}<button data-x="close">Save for later</button>`;$('ov').dataset.sid=id;$('tear').onclick=()=>open(id);$('tear').focus()}
 function pull(id,count){
@@ -1084,7 +1118,7 @@ O.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;i
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pv').hidden){if(!$('rv'))$('pv').hidden=true}else if(!O.hidden)close()}});
 const go=t=>{tab=t;lim=60;slim=12;plim=40;render();scrollTo(0,0)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pv)return pvOpen(d.pv);
-  if(d.t)go(d.t);else if(d.q){qty=+d.q;shop()}else if(d.pay)pay(d.pay);else if(d.mo)offer(+d.mo);else if(d.lo)looseOpen(d.lo);else if(d.m){mv=d.m;market()}else if(d.buy)buy(d.buy);else if(d.gift)buyGift(d.gift);else if(d.gmore){glim+=24;shop()}else if(d.prod)buyProd(...d.prod.split(':'));else if(d.open)sealed(d.open);else if(d.sell)sell([[d.sell,+d.n]])});
+  if(d.t)go(d.t);else if(d.q){qty=+d.q;shop()}else if(d.pay)pay(d.pay);else if(d.mo)offer(+d.mo);else if(d.lo)looseOpen(d.lo);else if(d.m){mv=d.m;market()}else if(d.buy)buy(d.buy);else if(d.gift)buyGift(d.gift);else if(d.ub){const x=(S.box||[]).findLast(x=>x.k===d.ub);if(x)boxShow(x.u)}else if(d.us)sellBox(d.us);else if(d.up)sellPack(d.up.slice(2),+d.up[0]);else if(d.gmore){glim+=24;shop()}else if(d.prod)buyProd(...d.prod.split(':'));else if(d.open)sealed(d.open);else if(d.sell)sell([[d.sell,+d.n]])});
 $('toast').lastChild.onclick=()=>{const u=undo;$('toast').hidden=true;u?.()};
 $('bq').oninput=$('bs').onchange=$('bf').onchange=$('bl').oninput=binder;$('bmore').onclick=()=>{lim+=60;slim+=12;binder()};$('bq').addEventListener('input',()=>{pg=0});
 $('bq').oninput=$('bs').onchange=()=>{pg=0;binder()};$('bv').onclick=e=>{const v=e.target.dataset.v;if(v){X.bv=v;pg=0;save();binder()}};$('pgb').onclick=()=>flip(-1);$('pgf').onclick=()=>flip(1);$('pgr').oninput=e=>jump(+e.target.value);
