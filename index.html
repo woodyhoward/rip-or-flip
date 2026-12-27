@@ -169,6 +169,7 @@ button.pocket::after{content:"";position:absolute;inset:0;border-radius:5px;poin
 .rb .pw{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.rt{visibility:hidden}.torn .rt{visibility:visible}.torn .rb .pw{clip-path:polygon(0 10.5%,5% 12%,11% 10%,18% 11.8%,26% 10.2%,33% 12.2%,41% 10.4%,50% 11.7%,58% 10%,66% 12%,74% 10.3%,82% 11.9%,90% 10.2%,96% 11.6%,100% 10.4%,100% 100%,0 100%)}.rt .pw{clip-path:polygon(0 0,0 10.5%,5% 12%,11% 10%,18% 11.8%,26% 10.2%,33% 12.2%,41% 10.4%,50% 11.7%,58% 10%,66% 12%,74% 10.3%,82% 11.9%,90% 10.2%,96% 11.6%,100% 10.4%,100% 0)}
 .rip u{position:absolute;z-index:3;left:-4%;right:-4%;top:10.6%;height:5px;border-radius:9px;background:#fffdf0;box-shadow:0 0 18px 6px #fff8c8;transform:scaleX(0);transform-origin:0 50%;opacity:0}
 .rc{z-index:1;opacity:0}.torn .rc{opacity:1}.rc i{position:absolute;left:8%;right:8%;top:14%;aspect-ratio:63/88;border-radius:5%/3.6%;border:4px solid #fffdf5;background:radial-gradient(circle at 50% 50%,#fffdf5 0 21%,var(--a) 22% 25%,#0000 26%),repeating-conic-gradient(from 0deg at 50% 50%,#ffffff26 0 10deg,#0000 10deg 20deg),linear-gradient(150deg,var(--a),var(--b));box-shadow:0 3px 8px #0007;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}.rc b{font:400 clamp(17px,5vw,23px)/1 "Lilita One",sans-serif;color:var(--b)}
+.rc i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.rc i.rl{border:0;overflow:hidden;background:#0b4a7d;border-radius:4.6%/3.3%}.rc i.rl img{opacity:1}.rc i.rl b{display:none}
 .shake .rb{animation:rs .5s ease-in-out}.torn u{animation:rl .55s ease-out}.torn .rt{animation:ro .62s .12s cubic-bezier(.3,.1,.6,1) both}
 .peek .rc i{animation:rb 1.5s ease-in-out infinite alternate}.peek .rc i:nth-child(1){transform:translateY(-37%) rotate(-9deg)}.peek .rc i:nth-child(2){transform:translateY(-39.5%) rotate(-4.5deg);animation-delay:-.3s}.peek .rc i:nth-child(3){transform:translateY(-41%);animation-delay:-.6s}.peek .rc i:nth-child(4){transform:translateY(-39.5%) rotate(4.5deg);animation-delay:-.9s}.peek .rc i:nth-child(5){transform:translateY(-37%) rotate(9deg);animation-delay:-1.2s}
 .out .rb{animation:rd .42s ease-in both}.rip.out .rc i{animation:none;transform:translateY(4%) scale(1.12)}
@@ -1043,6 +1044,8 @@ function pull(id,count){
   S.best=[...S.best,...p.map(x=>({k:x.k,v:x.v}))].sort((a,b)=>b.v-a.v).slice(0,5);
   return {id,p,i:0,sold:new Set(),packs:count};
 }
+/* the real card back, linked from the official card game site and asked for as the game starts. The drawn one shows if it can't load. */
+const CBACK='https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg',cback=new Image();cback.referrerPolicy='no-referrer';cback.src=CBACK;
 /* ---- pack opening. The pack shakes, tears and the cards slide up, then it waits there until their pictures have arrived.
    The cards are already saved by now, so leaving part way through loses nothing. ---- */
 function ripOpen(s,cards,many,next){
@@ -1050,7 +1053,7 @@ function ripOpen(s,cards,many,next){
   const jobs=[...new Set(cards.map(x=>smallUrl(x.k)))].map(u=>warm(u,256));if(!many)for(const x of cards.slice(0,3)){x.w=1;jobs.push(warm(bigUrl(x.k),750))}
   const all=jobs.filter(Boolean);let n=0,over=false,here=true;
   O.hidden=false;document.body.style.overflow='hidden';O.scrollTop=0;$('toast').hidden=true;
-  IN.innerHTML=`<div class="rip" style="--a:${s.col[0]};--b:${s.col[1]}"><div class="rc">${'<i><b>RF</b></i>'.repeat(5)}</div><div class="rb"></div><div class="rt"></div><u></u></div><p id="ripm" role="status">${many?'Opening your packs':'Opening your pack'}</p><div class="rbar" hidden><i></i></div><button id="ripx">Skip</button>`;
+  IN.innerHTML=`<div class="rip" style="--a:${s.col[0]};--b:${s.col[1]}"><div class="rc">${`<i><b>RF</b><img src="${CBACK}" alt="" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rl')" onerror="this.remove()"></i>`.repeat(5)}</div><div class="rb"></div><div class="rt"></div><u></u></div><p id="ripm" role="status">${many?'Opening your packs':'Opening your pack'}</p><div class="rbar" hidden><i></i></div><button id="ripx">Skip</button>`;
   const R=IN.querySelector('.rip'),bar=IN.querySelector('.rbar'),top=pack.cloneNode(true);R.querySelector('.rb').append(pack);R.querySelector('.rt').append(top);
   for(const w of[pack,top]){const i=w.querySelector('img.pa');if(i&&i.complete&&i.naturalWidth)w.classList.add('on')}
   const tick=()=>{n++;if(here)bar.firstElementChild.style.width=n/all.length*100+'%'};all.forEach(p=>p.then(tick));
