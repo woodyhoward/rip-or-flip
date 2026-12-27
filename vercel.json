@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "images": {
+    "sizes": [
+      96,
+      256,
+      384,
+      750
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "raw.githubusercontent.com"
+      },
+      {
+        "protocol": "https",
+        "hostname": "images.pokemontcg.io"
+      },
+      {
+        "protocol": "https",
+        "hostname": "images.scrydex.com"
+      }
+    ]
+  }
+}
