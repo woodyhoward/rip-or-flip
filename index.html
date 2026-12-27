@@ -61,6 +61,7 @@ a{color:var(--glo)}
 .box{background:var(--panel);border-radius:14px;padding:16px;margin:14px 0}.box h3{font-size:22px;margin-bottom:8px}.box>*+*{margin-top:10px}
 label{display:block;font-weight:600;font-size:14px}.it input{background:#fff;color:var(--pen);border-color:#9db3b3;width:104px;text-align:right}
 </style>
+<section id="market" hidden><div class="wrap"><div class="top" style="margin-bottom:12px"><div><h2>Market</h2><p class="dim">Cards, slabs and loose packs from other sellers.</p></div></div><div class="seg" role="group" aria-label="Show" id="mv"><button data-m="all">All</button><button data-m="raw">Raw</button><button data-m="slab">Slabs</button><button data-m="pack">Packs</button><button data-m="find">Find</button></div><div class="row" id="mown" hidden></div><div class="row" id="mbar"><button class="glo" id="mnew"></button></div><div id="mfind" hidden><label>Find any card<input id="mq" type="search" placeholder="Name, set or number" autocomplete="off"></label><p class="sm dim">Dealers can get you any card, raw or graded, but they charge more than it’s worth. Their raw cards never grade above an 8.</p></div><div id="mlist"></div><details class="box sm"><summary>How the market works</summary><p>Sellers are made up by the game. Trusted ones charge more, and cards always arrive as described. Risky ones are cheap, but a card may be in worse shape than they say, and loose packs may have been searched for the good cards.</p><p>You can offer 10% less once per listing. They might agree, say no, or sell it to someone else.</p></details></div></section>
 <section id="binder" hidden><div class="wrap"><div class="top" style="margin-bottom:0"><div><h2>Your binder</h2><p class="dim" id="bsum"></p></div><div class="seg" role="group" aria-label="View" id="bv"><button data-v="book">Binder</button><button data-v="shelf">Slabs</button><button data-v="list">Sell list</button></div></div>
 <div class="tools"><label>Search<input id="bq" placeholder="Card or set"></label><label>Sort<select id="bs"><option value="v">Most valuable</option><option value="t">Newest</option><option value="s">Set</option></select></label><label>Show<select id="bf"><option value="">Everything</option><option value="raw">Raw cards</option><option value="slab">Slabs</option></select></label><label>Bulk price, up to £<input id="bl" type="number" min="0" step="0.5" value="1" inputmode="decimal"></label></div>
 <div id="book"><div class="cover"><div id="leaf" class="leaf"></div></div><div class="turn"><button id="pgb">Back</button><div><b id="pgno" role="status"></b><span class="sm dim" id="pgv"></span></div><button id="pgf">Next</button></div><input type="range" id="pgr" min="0" step="1" aria-label="Go to page"></div><div id="shelf"></div><div class="row"><button id="sled">Edit slab design</button></div><div class="row" id="bsell"><button class="go" id="bulk"></button><button id="sellall"></button></div>
@@ -103,6 +104,10 @@ label{display:block;font-weight:600;font-size:14px}.it input{background:#fff;col
 .sw{position:relative;overflow:hidden}.sw .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.sw.pic .art{opacity:1}.cap{font-weight:800;font-size:20px}
 .pw{display:block;position:relative;width:100%;aspect-ratio:120/206}.pw svg{height:100%}.pa{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}.pw.on .pa{opacity:1}.pw.on svg{visibility:hidden}#tear .pw.on{filter:drop-shadow(0 10px 14px #0008)}
 .sy{height:20px;max-width:34px;object-fit:contain;vertical-align:-3px;margin-right:6px}.lg{display:block;max-width:min(76vw,320px);max-height:110px;margin:auto;object-fit:contain}
+.mraw .pocket,.onshelf{width:100%}#market{padding:22px 0 40px}#mv{overflow-x:auto;max-width:max-content}#mv button{padding-inline:13px}#mown,#mbar{margin:14px 0}#mfind{margin:14px 0}#mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:26px 14px;margin:18px 0}#mlist>p{grid-column:1/-1}
+.ml{display:flex;flex-direction:column;gap:3px;content-visibility:auto;contain-intrinsic-size:auto 440px}.ml h3{font-size:18px;margin-top:6px}.ml.gone{opacity:.5}.mp{position:relative;height:236px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--deep)}.mp .tag{position:absolute;right:4px;bottom:8px;z-index:3;background:var(--glo);color:var(--pen);font:400 19px/1 "Lilita One",sans-serif;padding:9px 8px;border-radius:8px;transform:rotate(-5deg);box-shadow:3px 4px 0 #0005;pointer-events:none}
+.mraw{width:146px}.mpk{position:relative;width:112px}.mp .mini{zoom:.44}.up{color:#ffb3a0}.dn{color:var(--glo)}.tr{font-size:13px;font-weight:800;margin-top:4px}.tr span{display:block;font-weight:400;color:var(--dim)}.t-a{color:#8ff0c0}.t-b{color:#ffe08a}.t-c{color:#ffa38f}.mb{display:grid;gap:8px;margin-top:auto;padding-top:8px}.mb button{width:100%;padding-inline:6px}.ml select{padding-inline:8px}
+#nav button{font-size:15px}@media(max-width:380px){#nav button{font-size:13px}}
 .card{--mx:50%;--my:50%}.card.fx{will-change:transform}.card.fx.hit::after{display:none}#nx.fx{touch-action:none}#pv .card.fx{touch-action:pan-y}
 .foil,.sheen,.glare{position:absolute!important;inset:0;border-radius:inherit;pointer-events:none;opacity:0;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .foil{--rb:#a32a3c,#a8701c 5%,#8f9a22 10%,#2f9455 16%,#2387a0 22%,#4059b8 28%,#8a3ba6 34%,#a32a3c 40%;background-image:var(--tile),repeating-linear-gradient(112deg,var(--rb)),linear-gradient(112deg,#1a1a1a calc(var(--mx) - 34%),#d8d8d8 var(--mx),#1a1a1a calc(var(--mx) + 34%));background-size:52% auto,260% 260%,100% 100%;background-position:calc(var(--mx)*.22) calc(var(--my)*.22),var(--mx) var(--my),0 0;background-blend-mode:color-dodge,multiply,normal;mix-blend-mode:color-dodge}
@@ -152,7 +157,7 @@ button.pocket::after{content:"";position:absolute;inset:0;border-radius:5px;poin
 .gbox{width:100%;margin:0}.odds{list-style:none;margin:0;padding:0;display:grid;gap:4px}.odds li{display:grid;grid-template-columns:24px 1fr 52px;gap:8px;align-items:center;font-size:14px}.odds i{height:10px;border-radius:3px;background:var(--glo)}.odds span{text-align:right}#lko:empty{display:none}#lko{font-weight:800;color:var(--glo)}
 #ov .list{width:100%;text-align:left}
 </style>
-<nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="binder">Binder</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
+<nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="market">Market</button><button data-t="binder">Binder</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="in"></div></div>
 <div id="pv" role="dialog" aria-modal="true" aria-label="Card" hidden><div></div></div>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
@@ -410,12 +415,12 @@ function build(){
   maps={};for(const s of sets)maps[s.id]=new Map(s.list.map(c=>[keyOf(c),c]));
   /* cards saved under an older catalogue move to the matching card, keeping what the player owns */
   for(const k in S.inv){const q=split(k),m=maps[q.sid];if(!m||m.has(q.ck))continue;const l=setOf(q.sid).list,w=word(q.name),c=l.find(c=>q.no&&normNo(c.no)===normNo(q.no)&&word(c.name)===w)||l.find(c=>!q.no&&c.r===q.r&&c.name===q.name);
-    if(c){const n=q.sid+'|'+keyOf(c)+'|'+(q.rev&&c.v?'r':'')+(q.gr?'|g'+q.gr:''),i=S.inv[k];delete S.inv[k];S.inv[n]?S.inv[n].n+=i.n:S.inv[n]=i}}
+    if(c){const n=q.sid+'|'+keyOf(c)+'|'+(q.rev&&c.v?'r':'')+(q.gr?'|g'+q.gr:q.cd?'|c'+q.cd:''),i=S.inv[k];delete S.inv[k];S.inv[n]?S.inv[n].n+=i.n:S.inv[n]=i}}
 }
 const setOf=id=>sets.find(s=>s.id===id),pound=u=>r2(u*X.fx);
 const packUsd=s=>X.pk[s.id]||s.pack,packGbp=s=>Math.max(.01,pound(packUsd(s)));
 /* inventory key: set|no|name|rarity|r? */
-const split=k=>{const a=k.split('|');return{sid:a[0],ck:a.slice(1,4).join('|'),rev:a[4]==='r',name:a[2],no:a[1],r:a[3],gr:a[5]?+a[5].slice(1):0,raw:a.slice(0,5).join('|')}};
+const split=k=>{const a=k.split('|');return{sid:a[0],ck:a.slice(1,4).join('|'),rev:a[4]==='r',name:a[2],no:a[1],r:a[3],gr:a[5]?.[0]==='g'?+a[5].slice(1):0,cd:a[5]?.[0]==='c'?a[5][1]:'',raw:a.slice(0,5).join('|')}};
 /* ---- graded values, in dollars ----
    1 sourced graded price, 2 raw price x the gap in a price guide, 3 a curve fitted to published raw/9/10 prices by era */
 function graded(k,gr){
@@ -424,9 +429,9 @@ function graded(k,gr){
   const m10=yr<2010?60*raw**.9:yr<2020?30*raw**.8:27*raw**.633,m9=yr<2010?14*raw**.79:yr<2020?.26*m10:Math.max(13*(raw/1.5)**.6,raw);
   const ten=ps?ps[0]:rt?Math.max(raw*rt[0],raw):Math.max(m10,raw*1.6),nine=ps?ps[1]||Math.min(m9,ten*.5):rt?raw*rt[1]:m9;
   if(gr===10)return{u:ten,src:ps?1:rt?2:3};if(gr===9)return{u:Math.min(nine,ten),src:ps&&ps[1]?1:rt?2:3};
-  const n=Math.min(nine,ten);return{u:Math.max(.05,gr===8?Math.max(n*.58,Math.min(n,raw*.8)):n*({7:.42,6:.33,5:.26}[gr]||.18)),src:3};
+  const n=Math.min(nine,ten);return{u:Math.max(.05,gr===8?Math.max(n*.58,Math.min(n,raw*.8)):Math.min(n*({7:.42,6:.33,5:.26}[gr]||.18),raw*({7:1.1,6:.85,5:.65}[gr]||(gr===4?.5:.4)))),src:3};
 }
-const usd=k=>{const q=split(k),c=maps[q.sid]?.get(q.ck);if(q.gr)return X.ed[k]||graded(k,q.gr).u;return X.ed[k]||(c?(q.rev?c.v||c.p:c.p):0)||S.inv[k]?.p||0};
+const usd=k=>{const q=split(k),c=maps[q.sid]?.get(q.ck);if(q.gr)return X.ed[k]||graded(k,q.gr).u;if(q.cd)return X.ed[k]||usd(q.raw)*COND[q.cd][1];return X.ed[k]||(c?(q.rev?c.v||c.p:c.p):0)||S.inv[k]?.p||0};
 const val=k=>Math.max(.01,pound(usd(k))),net=k=>r2(val(k)*(1-X.fee/100));
 const isEst=k=>{const q=split(k),c=maps[q.sid]?.get(q.ck);return !X.ed[k]&&(q.gr?graded(k,q.gr).src===3:!!c?.e)};
 const GN={10:'Gem mint',9:'Mint',8:'Near mint to mint',7:'Near mint',6:'Excellent to mint',5:'Excellent',4:'Very good',3:'Good'};
@@ -584,8 +589,8 @@ const lit=()=>[...document.querySelectorAll('.card.fx')].filter(c=>c.offsetParen
 const aim=(x,y,t)=>{const c=v=>Math.min(100,Math.max(0,v));tx=c(x);ty=c(y);tipped=t;held=performance.now()};
 function sway(){if(going)return;going=true;const tick=t=>{const a=lit();if(!a.length){going=false;return}
   if(t-held>1600){tipped=false;if(!still.matches){tx=50+42*Math.sin(t/2100);ty=50+26*Math.cos(t/2900)}}
-  const ez=tipped?.09:.035;cx+=(tx-cx)*ez;cy+=(ty-cy)*ez;lean+=((tipped&&!still.matches?1:0)-lean)*.08;
-  for(const c of a){c.style.setProperty('--mx',cx.toFixed(2)+'%');c.style.setProperty('--my',cy.toFixed(2)+'%');(c.closest('.slab')||c).style.transform=lean<.01?'':`perspective(900px) rotateX(${((50-cy)*.13*lean).toFixed(2)}deg) rotateY(${((cx-50)*.15*lean).toFixed(2)}deg)`}
+  const ez=tipped?.14:.035;cx+=(tx-cx)*ez;cy+=(ty-cy)*ez;lean+=((tipped&&!still.matches?1:0)-lean)*.08;
+  for(const c of a){c.style.setProperty('--mx',cx.toFixed(2)+'%');c.style.setProperty('--my',cy.toFixed(2)+'%');(c.closest('.slab')||c).style.transform=lean<.01?'':`perspective(900px) rotateX(${((50-cy)*.3*lean).toFixed(2)}deg) rotateY(${((cx-50)*.36*lean).toFixed(2)}deg)`}
   requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 let lean=0,sx=0,sy=0,drag=false,finger=false;
 document.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;drag=false;finger=true},true);
@@ -594,10 +599,12 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card.fx
 document.addEventListener('click',e=>{if(drag&&e.target.closest?.('#nx')){e.stopPropagation();e.preventDefault()}drag=false},true);
 /* Phone tilt. Works from which way is down, which never jumps, instead of the raw angles, which flip over when the phone is upright.
    Readings are averaged, small shakes ignored, and however the phone is being held slowly becomes the middle. */
-const TILT={off:0,low:55,medium:100,high:170},tiltBy=()=>TILT[X.tl]??TILT.low;let tiltOn=false,gx=null,gy=0,ox=0,oy=0;
-function tilt(){if(tiltOn)return;tiltOn=true;addEventListener('deviceorientation',e=>{if(e.gamma===null||e.beta===null)return;const r=Math.PI/180,x=Math.cos(e.beta*r)*Math.sin(e.gamma*r),y=Math.sin(e.beta*r);
-  if(gx===null){gx=ox=x;gy=oy=y;return}gx+=(x-gx)*.12;gy+=(y-gy)*.12;ox+=(gx-ox)*.006;oy+=(gy-oy)*.006;const p=tiltBy();if(!p||finger||still.matches)return;
-  const calm=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.012);const X1=50+calm(gx-ox)*p,Y1=50+calm(gy-oy)*p;aim(Math.min(92,Math.max(8,X1)),Math.min(92,Math.max(8,Y1)),true)})}
+const TILT={off:0,low:110,medium:200,high:320},tiltBy=()=>TILT[X.tl]??TILT.medium;let tiltOn=false,gx=null,gy=0,ox=0,oy=0;
+function tilt(){if(tiltOn)return;tiltOn=true;addEventListener('deviceorientation',e=>{if(e.gamma===null||e.beta===null)return;const r=Math.PI/180,cb=Math.cos(e.beta*r),dn=cb*Math.cos(e.gamma*r);
+  /* side to side counts the same however upright the phone is; back and forth is the real lean angle, which runs smoothly through upright */
+  let x=cb*Math.sin(e.gamma*r);x/=Math.max(.42,Math.hypot(x,dn));let y=Math.atan2(Math.sin(e.beta*r),dn);if(gx!==null)while(Math.abs(y-gy)>Math.PI)y+=y<gy?2*Math.PI:-2*Math.PI;
+  if(gx===null){gx=ox=x;gy=oy=y;return}gx+=(x-gx)*.17;gy+=(y-gy)*.17;ox+=(gx-ox)*.0025;oy+=(gy-oy)*.0025;const p=tiltBy();if(!p||finger||still.matches)return;
+  const calm=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.007);const X1=50+calm(gx-ox)*p,Y1=50+calm(gy-oy)*p;aim(Math.min(92,Math.max(8,X1)),Math.min(92,Math.max(8,Y1)),true)})}
 const askTilt=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
 if(!askTilt&&('ontouchstart'in window||navigator.maxTouchPoints>0))tilt();
 async function wantTilt(){if(!askTilt)return tilt();try{if(await DeviceOrientationEvent.requestPermission()==='granted'){tilt();X.tilt=1;return true}}catch{}return false}
@@ -646,10 +653,10 @@ function pvOpen(k,msg=''){
   const q=split(k),own=X.links?.[lk(k)],mine=S.inv[k]?.n||0,fee=gfee(k),P=$('pv'),B=P.firstElementChild,can=S.cash>=fee;P.hidden=false;P.scrollTop=0;
   const ask=encodeURIComponent(`${q.name} ${setOf(q.sid)?.name||''} ${q.no}`);
   B.innerHTML=`${q.gr?slab(k):`<div class="card" style="--g:${grad(q.r)}"><span class="big">${esc(q.name)}</span><span class="rn">${face(k)}</span><span class="pr">${gb(val(k))}</span>${pic(k,1)}</div>`}<p class="cap">${esc(q.name)}, ${gb(val(k))}</p><p class="sm dim">${face(k)}${q.gr&&!X.ed[k]?'. '+WHY[graded(k,q.gr).src]:''}</p><p id="lko" role="status">${esc(msg)}</p>
-  ${mine&&q.gr<10?`<div class="box gbox"><h3>${q.gr?'Crack, clean and regrade':'Get it graded'}</h3><p class="sm">${q.gr?`Break the slab open, clean the card and send it back. It usually stays put or drops, and there’s a ${CRACK(q.gr)[10]}% chance of a 10.`:'One copy goes off and comes back in a slab.'}</p><ul class="odds">${odds(q.gr?CRACK(q.gr):FRESH(setOf(q.sid)?.yr||2020))}</ul><p class="sm">${[10,9,8].filter(x=>x!==q.gr).map(x=>`Worth ${gb(pound(X.ed[q.raw+'|g'+x]||graded(q.raw,x).u))} as a ${x}`).join('. ')}.</p><button class="go" data-x="grade" ${can?'':'disabled'}>${can?(q.gr?'Crack it for ':'Grade it for ')+gb(fee):`You need ${gb(fee)}`}</button></div>`:''}
+  ${mine&&q.gr<10?`<div class="box gbox"><h3>${q.gr?'Crack, clean and regrade':'Get it graded'}</h3><p class="sm">${q.gr?`Break the slab open, clean the card and send it back. It usually stays put or drops, and there’s a ${CRACK(q.gr)[10]}% chance of a 10.`:q.cd?'Bought cards grade worse than pack-fresh ones, because sellers keep the best for themselves.':'One copy goes off and comes back in a slab.'}</p><ul class="odds">${odds(gradeOdds(k))}</ul><p class="sm">${[10,9,8].filter(x=>x!==q.gr).map(x=>`Worth ${gb(pound(X.ed[q.raw+'|g'+x]||graded(q.raw,x).u))} as a ${x}`).join('. ')}.</p><button class="go" data-x="grade" ${can?'':'disabled'}>${can?(q.gr?'Crack it for ':'Grade it for ')+gb(fee):`You need ${gb(fee)}`}</button></div>`:''}
   ${askTilt&&!tiltOn&&foilOf(k)?'<button data-x="tilt">Tilt phone to shine</button>':''}${q.gr?'<button data-x="edit">Edit slab</button>':''}${mine?`<button data-x="sell1">Sell for ${gb(net(k))}</button>`:''}
   <details><summary>Prices and links</summary><label>Your price for this ${q.gr?'slab':'card'} £<input id="vpr" type="number" min="0.01" step="0.01" inputmode="decimal" value="${val(k).toFixed(2)}"></label><div class="row" style="margin-top:10px"><button class="glo" data-x="price">Save price</button>${X.ed[k]?'<button data-x="unprice">Use the game’s price</button>':''}</div>
-  ${tiltOn?`<label style="margin-top:12px">Phone tilt<select id="tl">${Object.keys(TILT).map(x=>`<option value="${x}" ${x===(X.tl||'low')?'selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></label>`:''}
+  ${tiltOn?`<label style="margin-top:12px">Phone tilt<select id="tl">${Object.keys(TILT).map(x=>`<option value="${x}" ${x===(X.tl||'medium')?'selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></label>`:''}
   <p class="sm" style="margin-top:12px"><a href="https://www.pricecharting.com/search-products?type=prices&amp;q=${ask}" target="_blank" rel="noopener noreferrer">Look up raw and graded prices</a>, <a href="${esc(seeUrl(k))}" target="_blank" rel="noopener noreferrer">open the picture</a></p>
   <label style="margin-top:12px">Your own picture link<input id="lku" type="url" inputmode="url" placeholder="https://" value="${esc(own||'')}"></label><div class="row" style="margin-top:10px"><button data-x="save">Save link</button>${own?'<button data-x="undo">Use the original link</button>':''}</div></details><button data-x="shut">Close</button>`;
   if($('tl'))$('tl').onchange=e=>{X.tl=e.target.value;save()};
@@ -664,14 +671,14 @@ function pvOpen(k,msg=''){
 }
 function sendOff(k){
   const q=split(k),fee=gfee(k);if(!S.inv[k]||S.cash<fee)return;
-  const before=val(k),gr=roll(q.gr?CRACK(q.gr):FRESH(setOf(q.sid)?.yr||2020)),nk=q.raw+'|g'+gr;
+  const before=val(k),gr=roll(gradeOdds(k)),nk=q.raw+'|g'+gr;
   const old=S.inv[k];old.n--;if(!old.n)delete S.inv[k];const i=S.inv[nk]=S.inv[nk]||{n:0};i.n++;i.t=Date.now();i.p=usd(nk);
   S.cash=r2(S.cash-fee);S.gradeFees=r2((S.gradeFees||0)+fee);S.graded=(S.graded||0)+1;if(gr===10)S.tens=(S.tens||0)+1;
   S.best=[...S.best.filter(b=>b.k!==nk),{k:nk,v:val(nk)}].sort((a,b)=>b.v-a.v).slice(0,5);done();
   $('toast').hidden=true;undo=null;
   const P=$('pv'),B=P.firstElementChild;P.scrollTop=0;P.onclick=null;
   B.innerHTML=`<h2 style="font-size:30px">${q.gr?'Cracked, cleaned and back':'Back from grading'}</h2><button id="rv" class="bare" aria-label="Reveal the grade">${slab(nk,true)}</button><p>Tap the slab to see the grade</p>`;$('rv').focus({preventScroll:true});
-  $('rv').onclick=()=>{const v=val(nk),d=r2(v-before-fee);pvOpen(nk,(gr===10?(q.gr?'You did it! It came back a 10.':'Gem mint. It’s a 10!'):q.gr?(gr>q.gr?`Up from ${q.gr} to ${gr}.`:gr===q.gr?`Still a ${gr}. The fee’s gone.`:`Ouch. Down from ${q.gr} to ${gr}.`):`It’s a ${gr}.`)+` ${d>=0?'Up':'Down'} ${gb(Math.abs(d))} after the fee.`)};
+  $('rv').onclick=()=>{const v=val(nk),d=r2(v-before-fee);pvOpen(nk,(gr===10?(q.gr?'You did it! It came back a 10.':'Gem mint. It’s a 10!'):q.gr?(gr>q.gr?`Up from ${q.gr} to ${gr}.`:gr===q.gr?`Still ${gr===8?'an':'a'} ${gr}. The fee’s gone.`:`Ouch. Down from ${q.gr} to ${gr}.`):`It’s ${gr===8?'an':'a'} ${gr}.`)+` ${d>=0?'Up':'Down'} ${gb(Math.abs(d))} after the fee.`)};
 }
 const gh=n=>Math.abs(n)<10000?gb(n):gb(Math.round(n)).slice(0,-3);
 function hud(){const h=holdings(),p=r2(S.cash+h-S.start);$('cash').textContent=gh(S.cash);$('hold').textContent=gh(h);$('pl').textContent=(p>0?'+':'')+gh(p);$('pl').style.color=p<0?'#ffb3a0':'var(--glo)'}
@@ -699,11 +706,11 @@ function goods(ty,er,q,so,af){
   broke();
 }
 function broke(){
-  const min=Math.min(...sets.map(packGbp)),none=!Object.values(S.stash).some(Boolean),h=holdings();
+  const min=Math.min(...sets.map(packGbp)),none=!Object.values(S.stash).some(Boolean)&&!Object.values(S.loose||{}).some(a=>a.length),h=holdings();
   $('broke').hidden=!(S.cash<min&&none);
   $('broke').innerHTML=h>0?`<b>You can’t afford another pack.</b> You still have ${gb(h)} of cards to sell. <button class="glo" data-t="binder">Go to binder</button>`:`<b>Bust. You finished with ${gb(S.cash)}.</b> <button class="glo" data-t="ledger">See the damage</button>`;
 }
-const face=(k)=>{const q=split(k),s=setOf(q.sid);return `${q.gr?`Graded ${q.gr}, ${GN[q.gr].toLowerCase()}. `:''}${s?esc(s.name):'Removed set'}${q.no?' #'+esc(q.no):''}, ${RN[q.r]||''}${q.rev?', reverse holo':''}`};
+const face=(k)=>{const q=split(k),s=setOf(q.sid);return `${q.gr?`Graded ${q.gr}, ${GN[q.gr].toLowerCase()}. `:q.cd?`Bought, ${COND[q.cd][0].toLowerCase()}. `:''}${s?esc(s.name):'Removed set'}${q.no?' #'+esc(q.no):''}, ${RN[q.r]||''}${q.rev?', reverse holo':''}`};
 function binder(){
   const q=$('bq').value.toLowerCase(),o=$('bs').value,all=Object.keys(S.inv),L=num($('bl').value);
   const low=all.filter(k=>!split(k).gr&&val(k)<=L),sum=a=>r2(a.reduce((t,k)=>t+net(k)*S.inv[k].n,0)),cnt=a=>a.reduce((t,k)=>t+S.inv[k].n,0);
@@ -724,7 +731,7 @@ function binder(){
 }
 /* Nine-pocket pages. One page on a phone, two side by side where there is room. */
 let pg=0,slim=12;const BV=()=>['book','shelf','list'].includes(X.bv)?X.bv:'book',two=()=>matchMedia('(min-width:760px)').matches;
-const pocket=k=>{if(!k)return '<span class="pocket"></span>';const q=split(k),n=S.inv[k].n;return `<button class="pocket" data-pv="${esc(k)}" aria-label="${esc(q.name)}, ${gb(val(k))}${n>1?', '+n+' copies':''}"><span class="cd ${foilOf(k)&&'s-'+foilOf(k)}" style="--g:${grad(q.r)};${hue(k)}"><b>${esc(q.name)}</b>${pic(k)}</span>${n>1?`<em>×${n}</em>`:''}</button>`};
+const pocket=(k,one)=>{if(!k)return '<span class="pocket"></span>';const q=split(k),n=one||S.inv[k].n;return `<button class="pocket" data-pv="${esc(k)}" aria-label="${esc(q.name)}, ${gb(val(k))}${n>1?', '+n+' copies':''}"><span class="cd ${foilOf(k)&&'s-'+foilOf(k)}" style="--g:${grad(q.r)};${hue(k)}"><b>${esc(q.name)}</b>${pic(k)}</span>${n>1?`<em>×${n}</em>`:''}</button>`};
 function book(a,q,dir=0){
   const per=two()?2:1,total=Math.max(1,Math.ceil(a.length/9)),last=Math.floor((total-1)/per)*per;pg=Math.min(Math.max(0,Math.floor(pg/per)*per),last);
   const rings='<span class="rings"><i></i><i></i><i></i></span>',page=(i,c)=>`<div class="page ${c}">${Array.from({length:9},(_,j)=>pocket(a[i*9+j])).join('')}</div>`,shown=a.slice(pg*9,(pg+per)*9),l=$('leaf');
@@ -750,6 +757,77 @@ function turn(l,was,dir,per){
   endTurn=()=>{clearTimeout(tm);endTurn=()=>{};if(old&&land)old.replaceWith(land);f.remove()};
   f.addEventListener('animationend',e=>{if(e.target===f)endTurn()});
 }
+/* ---- market ----
+   Every seller here is made up by the game. Listings are priced off the game's own card values.
+   Bought raw cards carry a condition (|cN, |cD from a dealer, |cL, |cM): it sets their value and how they grade. */
+const COND={N:['Near mint',1],D:['Near mint, dealer checked',1],L:['Lightly played',.78],M:['Moderately played',.55]};
+const PICKED=yr=>yr<2004?{10:.4,9:4,8:15,7:32,6:29,5:19.6}:yr<2010?{10:.6,9:5,8:18,7:34,6:26,5:16.4}:yr<2020?{10:4,9:22,8:34,7:24,6:11,5:5}:{10:15,9:38,8:29,7:12,6:4,5:2};
+/* what grade a card may come back as: fresh from a pack, bought, or cracked out of a slab */
+const gradeOdds=k=>{const q=split(k),yr=setOf(q.sid)?.yr||2020;return q.gr?CRACK(q.gr):q.cd==='N'?PICKED(yr):q.cd==='D'?{8:16,7:42,6:28,5:14}:q.cd==='L'?{8:6,7:30,6:38,5:26}:q.cd==='M'?{6:8,5:44,4:38,3:10}:FRESH(yr)};
+/* trust: name, asking range as a share of value, chance a raw card is worse than described, chance a loose pack was searched */
+const TRUST={a:['Trusted seller',1.03,1.2,0,.05],b:['Casual seller',.95,1.12,.18,.28],c:['Risky seller',.72,.92,.55,.65]};
+const SELL={a:['Kestrel Cards','The Slab Shelf','Moss and Marlow','Harbour Hobbies','Copperfield Cards'],b:['Attic Finds','Jen’s Old Binder','Two Lads One Binder','Spare Room Cards','Sunday Boot Sale'],c:['quickcash_cards','no returns m8','Van Full of Packs','found in loft 99','cheapcardz4u']};
+const rnd=(a,b)=>a+Math.random()*(b-a),any=a=>a[Math.floor(Math.random()*a.length)],odd=o=>{let x=Math.random()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o)if((x-=o[k])<0)return k;return Object.keys(o)[0]};
+const BANDS=[[2,12],[12,45],[45,180],[180,900],[900,1e9]];
+function stock(){
+  const pool=BANDS.map(()=>[]);for(const s of sets)for(const c of s.list)for(const v of c.v?['','r']:['']){const p=pound(X.ed[s.id+'|'+keyOf(c)+'|'+v]||(v?c.v:c.p)),b=BANDS.findIndex(([a,z])=>p>=a&&p<z);if(b>=0)pool[b].push(s.id+'|'+keyOf(c)+'|'+v)}
+  const rich=S.cash>20000?[8,14,24,28,26]:S.cash>3000?[14,22,30,24,10]:S.cash>500?[26,32,26,12,4]:[42,32,17,6,3],card=()=>{let b=+odd(rich);while(!pool[b].length)b=(b+4)%5;return any(pool[b])};
+  const ask=(v,t)=>Math.max(.5,r2(v*rnd(TRUST[t][1],TRUST[t][2]))),out=[];
+  for(let i=0;i<10;i++){const t=odd({a:40,b:38,c:22}),cd=odd({N:68,L:22,M:10}),k=card()+'|c'+cd;out.push({y:'raw',k,t,s:any(SELL[t]),p:ask(val(k),t)})}
+  for(let i=0;i<8;i++){const t=odd({a:65,b:35}),k=card()+'|g'+odd({10:22,9:34,8:22,7:13,6:6,5:3});out.push({y:'slab',k,t,s:any(SELL[t]),p:ask(val(k),t)})}
+  const shops=sets.filter(s=>packGbp(s)>=4&&s.era!=='Added by you'),near=shops.filter(s=>packGbp(s)<=S.cash);
+  for(let i=0;i<8;i++){const t=odd({a:30,b:40,c:30}),s=any(near.length&&Math.random()<.6?near:shops);out.push({y:'pack',k:s.id,t,s:any(SELL[t]),p:Math.max(.5,r2(packGbp(s)*(t==='a'?rnd(.93,1):t==='b'?rnd(.78,.93):rnd(.5,.72))))})}
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+  S.mk={at:Date.now(),l:out};
+}
+const WAIT=240000;let mv='all',mq='',mt=0,armed='';
+const mVal=x=>x.y==='pack'?packGbp(setOf(x.k)):val(x.k);
+/* pictures for one listing, cheap versions only */
+const mPic=x=>x.y==='pack'?`<span class="mpk">${packArt(setOf(x.k))}${edn(setOf(x.k))}</span>`:x.y==='slab'?`<button class="onshelf" data-pv="${esc(x.k)}" aria-label="Look at ${esc(split(x.k).name)}"><span class="mini">${slab(x.k,false,X.sl,null,true)}</span></button>`:`<span class="mraw">${pocket(x.k,1)}</span>`;
+const payBtn=(id,p,label)=>`<button class="${S.cash<p?'':'go'}" data-pay="${esc(id)}" ${S.cash<p?'disabled':''}>${S.cash<p?gb(r2(p-S.cash))+' short':armed===id?'Tap again to pay '+gb(p):label||'Buy'}</button>`;
+function market(){
+  if(!S.mk||S.mk.l.some(x=>!x.gone&&(x.y==='pack'?!setOf(x.k):!maps[split(x.k).sid]?.has(split(x.k).ck)))){stock();save()}
+  document.querySelectorAll('#mv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mv));
+  $('mfind').hidden=mv!=='find';$('mbar').hidden=mv==='find';clock();
+  const own=Object.entries(S.loose||{}).filter(([id,a])=>a.length&&setOf(id));$('mown').hidden=!own.length||mv==='find';$('mown').innerHTML='<b>Your loose packs</b>'+own.map(([id,a])=>`<button class="glo" data-lo="${esc(id)}">Open ${esc(setOf(id).name)}${a.length>1?' ×'+a.length:''}</button>`).join('');
+  if(mv==='find')return found();
+  $('mlist').innerHTML=S.mk.l.map((x,i)=>[x,i]).filter(([x])=>mv==='all'||x.y===mv).map(([x,i])=>{const v=mVal(x),q=x.y==='pack'?null:split(x.k),s=x.y==='pack'?setOf(x.k):setOf(q.sid),d=Math.round((x.p/v-1)*100);
+    return `<article class="ml${x.gone?' gone':''}"><div class="mp">${mPic(x)}<span class="tag">${gb(x.p)}</span></div><h3>${esc(q?q.name:s.name)}</h3><p class="sm">${x.y==='pack'?'Loose booster pack':x.y==='slab'?`Graded ${q.gr}, ${GN[q.gr].toLowerCase()}`:'Listed as '+COND[q.cd][0].toLowerCase()}</p><p class="sm dim">${q?esc(s.name)+(q.no?' #'+esc(q.no):'')+(q.rev?', reverse holo':''):esc(s.era)+', '+s.yr}</p><p class="sm">${x.y==='pack'?'New':'Worth'} ${gb(v)} <b class="${d<0?'dn':'up'}">${d<0?-d+'% under':d>0?d+'% over':'bang on'}</b></p><p class="tr t-${x.t}">${TRUST[x.t][0]}<span>${esc(x.s)}</span></p><div class="mb">${x.gone?`<button disabled>${x.gone}</button>`:payBtn('l'+i,x.p)+(x.o?'':`<button data-mo="${i}">Offer ${gb(r2(x.p*.9))}</button>`)}</div></article>`}).join('')||'<p>Nothing here right now.</p>';
+}
+function clock(){clearTimeout(mt);if(tab!=='market')return;const w=S.mk.at+WAIT-Date.now();$('mnew').disabled=w>0;$('mnew').textContent=w>0?`New listings in ${Math.floor(w/60000)}:${String(Math.ceil(w/1000)%60).padStart(2,'0')}`:'Show new listings';if(w>0)mt=setTimeout(clock,1000)}
+/* any card in the game, at a dealer's price */
+const DEAL={raw:1.15,slab:1.18};
+function found(){
+  const q=mq.trim().toLowerCase().split(/\s+/).filter(Boolean),L=[];
+  if(q.join('').length>1)for(const s of sets){const sn=s.name.toLowerCase();for(const c of s.list){const n=c.name.toLowerCase();if(q.some(w=>n.includes(w))&&q.every(w=>n.includes(w)||sn.includes(w)||c.no.toLowerCase()===w))for(const v of c.v?['','r']:[''])L.push(s.id+'|'+keyOf(c)+'|'+v)}}
+  L.sort((a,b)=>val(b)-val(a));
+  $('mlist').innerHTML=L.length?L.slice(0,24).map(k=>{const z=split(k),s=setOf(z.sid);return `<article class="ml"><div class="mp"><span class="mraw">${pocket(k+'|cD',1)}</span></div><h3>${esc(z.name)}</h3><p class="sm dim">${esc(s.name)}${z.no?' #'+esc(z.no):''}, ${RN[z.r].toLowerCase()}${z.rev?', reverse holo':''}</p><label class="sm" for="g-${esc(k)}">Condition</label><select id="g-${esc(k)}" data-gs="${esc(k)}">${['cD','g10','g9','g8','g7'].map(g=>`<option value="${g}">${g==='cD'?'Raw, near mint':'Graded '+g.slice(1)}, ${gb(dealer(k+'|'+g))}</option>`).join('')}</select><div class="mb" data-gb="${esc(k)}">${payBtn('f'+k+'|cD',dealer(k+'|cD'))}</div></article>`}).join('')+(L.length>24?`<p class="dim">Showing the 24 dearest of ${L.length}. Add a set name or number to narrow it down.</p>`:''):`<p class="dim">${mq.trim()?'No cards match that.':'Type a card’s name to find it. You can add a set or number, such as “charizard base set”.'}</p>`;
+}
+const dealer=k=>Math.max(1,r2(val(k)*(split(k).gr?DEAL.slab:DEAL.raw)));
+function addCard(k){const i=S.inv[k]=S.inv[k]||{n:0};i.n++;i.t=Date.now();i.p=usd(k)}
+function spend(p){S.cash=r2(S.cash-p);S.mkt=r2((S.mkt||0)+p)}
+function pay(id){
+  const L=id[0]==='l',x=L?S.mk.l[+id.slice(1)]:null,k=L?x.k:id.slice(1),p=L?x.p:dealer(k);if(S.cash<p||x?.gone)return;
+  if(p>=100&&armed!==id){armed=id;const b=document.querySelector(`[data-pay="${CSS.escape(id)}"]`);if(b)b.textContent='Tap again to pay '+gb(p);setTimeout(()=>{if(armed===id){armed='';if(b?.isConnected)b.textContent='Buy'}},3500);return}
+  armed='';
+  if(L)x.gone='Bought';
+  if(L&&x.y==='pack'){S.cash=r2(S.cash-p);S.spent=r2(S.spent+p);S.loose=S.loose||{};(S.loose[k]=S.loose[k]||[]).push([Math.random()<TRUST[x.t][4]?1:0,p]);done();return looseOpen(k)}
+  spend(p);let got=k,msg='';const q=split(k);
+  if(L&&x.y==='raw'&&q.cd!=='M'&&Math.random()<TRUST[x.t][3]){const w=q.cd==='N'?(Math.random()<.7?'L':'M'):'M';got=q.raw+'|c'+w;msg=`It’s not as described. This one is ${COND[w][0].toLowerCase()}, worth ${gb(val(got))}.`}
+  addCard(got);done();if(!msg)msg=q.gr?`The slab’s in your collection.`:q.cd==='D'?'It arrived. Dealers grade their best copies themselves, so this one won’t come back above an 8.':'It arrived just as described.';$('toast').hidden=true;pvOpen(got,msg);
+}
+function offer(i){
+  const x=S.mk.l[i],p=r2(x.p*.9);if(x.gone||x.o)return;x.o=1;const r=Math.random(),yes={a:.22,b:.4,c:.5}[x.t];
+  if(r<yes){x.p=p;toast(`${x.s} said yes. It’s yours for ${gb(p)}.`)}else if(r>.9){x.gone='Sold to someone else';toast('Someone else bought it while you were haggling.')}else toast(`${x.s} turned you down. The price stays at ${gb(x.p)}.`);
+  save();market();
+}
+function looseOpen(id){
+  const s=setOf(id),n=S.loose?.[id]?.length;if(!n)return close();cur=null;O.hidden=false;document.body.style.overflow='hidden';O.scrollTop=0;$('toast').hidden=true;
+  IN.innerHTML=`<h2 style="font-size:32px">${logo(s)}</h2><button id="tear" aria-label="Tear open the pack">${packArt(s,Math.floor(Math.random()*99),false)}</button><p>Loose pack. No telling who’s had their hands on it.</p>${edn(s)}<p class="dim">${n} to open</p><button data-x="close">Save for later</button>`;
+  $('tear').onclick=()=>{const [bad,paid]=S.loose[id].shift(),t=bad?{...s,hit:{},h:(s.h||0)*.08}:s;S.opened++;
+    const p=draw(t,s.list).map(d=>({k:s.id+'|'+keyOf(d.c)+'|'+(d.rev?'r':''),hit:d.hit}));for(const x of p){addCard(x.k);x.v=val(x.k);warm(smallUrl(x.k),256)}
+    S.best=[...S.best,...p.map(x=>({k:x.k,v:x.v}))].sort((a,b)=>b.v-a.v).slice(0,5);cur={id,p,i:0,sold:new Set(),packs:1,loose:1,paid,bad};done();step()};$('tear').focus();
+}
 function pricesTop(){
   const s=setOf($('ps').value)||sets.at(-1);$('ps').innerHTML=[...new Set(sets.map(x=>x.era))].map(e=>`<optgroup label="${esc(e)}">${sets.filter(x=>x.era===e).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('');$('ps').value=s.id;
   $('pp').value=packGbp(s).toFixed(2);$('fx').value=X.fx;$('fee').value=X.fee;$('gf').value=X.gf??30;$('prods').innerHTML=(s.pr||[]).map(p=>`<label>${PN[p[0]]}, ${p[1]} packs${p[3]&&!X.pk[s.id+':'+p[0]]?' (est.)':''} £<input type="number" min="0.01" step="0.01" inputmode="decimal" id="pd-${p[0]}" data-pd="${p[0]}" value="${pGbp(s,p).toFixed(2)}"></label>`).join('');$('psrc').textContent='Source: '+(X.src[s.id]||s.src)+'.';
@@ -764,7 +842,7 @@ function plist(){
 }
 function ledger(){
   const w=r2(S.cash+holdings()),p=r2(w-S.start);$('lh').textContent=p>=0?`Up ${gb(p)} on your ${gb(S.start)}`:`Down ${gb(-p)} on your ${gb(S.start)}`;
-  $('kpi').innerHTML=[['Packs opened',S.opened],['Spent on packs',gb(S.spent)],['Made from sales',gb(S.sold)],['Net worth',gb(w)],['Cards graded',S.graded||0],['Gem mint 10s',S.tens||0],['Grading fees',gb(S.gradeFees||0)]].map(x=>`<div><span class="big">${x[1]}</span><p class="sm dim">${x[0]}</p></div>`).join('');
+  $('kpi').innerHTML=[['Packs opened',S.opened],['Spent on packs',gb(S.spent)],['Spent on market cards',gb(S.mkt||0)],['Made from sales',gb(S.sold)],['Net worth',gb(w)],['Cards graded',S.graded||0],['Gem mint 10s',S.tens||0],['Grading fees',gb(S.gradeFees||0)]].map(x=>`<div><span class="big">${x[1]}</span><p class="sm dim">${x[0]}</p></div>`).join('');
   $('best').innerHTML=S.best.length?S.best.map(b=>`<li class="it">${thumb(b.k)}<div><b>${esc(split(b.k).name)}</b><small>${face(b.k)}</small></div><div class="v">${gb(b.v)}</div></li>`).join(''):'<li class="dim">Open a pack to start the list.</li>';
   chart();
 }
@@ -773,7 +851,7 @@ function chart(){
   const c=S.h.at(-1)>=S.start?'#f1ff4a':'#ff6a48';
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=`<path d="M${d.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}V${H}H4Z" fill="${c}" opacity=".16"/><path d="M4 ${y(S.start)}H${W-4}" stroke="#b4d3d2" stroke-dasharray="4 5"/><path d="M${d.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><text x="6" y="${H-5}" fill="#b4d3d2" font-size="13">Dashed line: ${gb(S.start)} start</text>`;
 }
-function render(){hud();for(const t of['shop','binder','prices','ledger'])$(t).hidden=t!==tab;document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({shop,binder,prices:pricesTop,ledger})[tab]()}
+function render(){hud();for(const t of['shop','market','binder','prices','ledger'])$(t).hidden=t!==tab;document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({shop,market,binder,prices:pricesTop,ledger})[tab]()}
 
 let tt=0;function toast(m,u){$('toast').hidden=false;$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!u;undo=u||null;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 function sell(items){
@@ -809,17 +887,17 @@ function step(){
   $('nx').onclick=()=>{cur.i++;step()};$('nx').focus();
 }
 function summary(){
-  const p=cur.p,t=r2(p.reduce((a,x)=>a+x.v,0)),one=packGbp(setOf(cur.id)),c=r2(one*cur.packs),left=S.stash[cur.id]||0,rest=p.filter((x,i)=>!cur.sold.has(i)),L=1,low=p.map((x,i)=>[x,i]).filter(([x,i])=>!cur.sold.has(i)&&x.v<=L),d=r2(t-c);
-  IN.innerHTML=`<h2 style="font-size:34px">${d>=0?'Up '+gb(d):'Down '+gb(-d)}</h2><p>${gb(t)} of cards from ${cur.packs>1?`${cur.packs} packs worth ${gb(c)}`:`a ${gb(c)} pack`}</p>${p.length>60?`<p class="dim">Showing your best 60 of ${p.length} cards</p>`:''}<ul class="list">${p.map((x,i)=>[x,i]).sort((a,b)=>b[0].v-a[0].v).slice(0,60).map(([x,i])=>{const q=split(x.k);return `<li class="it">${thumb(x.k)}<div><b>${esc(q.name)}</b><small>${RN[q.r]}${q.rev?', reverse holo':''}${isEst(x.k)?', est.':''}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${cur.sold.has(i)?'Sold':'Sell '+gb(net(x.k))}</button></li>`}).join('')}</ul><div class="row" style="justify-content:center">${low.length?`<button data-x="low">Sell ${low.length} worth £1 or less</button>`:''}${rest.length?`<button data-x="all">Sell all ${rest.length}</button>`:''}${left?`<button class="glo" data-x="next">Open next (${left} left)</button>`:`<button class="glo" data-x="again" ${S.cash<one?'disabled':''}>Buy another pack, ${gb(one)}</button>`}<button data-x="close">${rest.length?'Keep the rest':'Back to shop'}</button></div>`;
+  const p=cur.p,t=r2(p.reduce((a,x)=>a+x.v,0)),one=packGbp(setOf(cur.id)),c=cur.loose?cur.paid:r2(one*cur.packs),left=(cur.loose?S.loose[cur.id]?.length:S.stash[cur.id])||0,rest=p.filter((x,i)=>!cur.sold.has(i)),L=1,low=p.map((x,i)=>[x,i]).filter(([x,i])=>!cur.sold.has(i)&&x.v<=L),d=r2(t-c);
+  IN.innerHTML=`<h2 style="font-size:34px">${d>=0?'Up '+gb(d):'Down '+gb(-d)}</h2><p>${gb(t)} of cards from ${cur.packs>1?`${cur.packs} packs worth ${gb(c)}`:`a ${gb(c)} pack`}</p>${cur.bad?'<p style="font-weight:800;color:var(--act)">This one had been searched. The good card was long gone.</p>':''}${p.length>60?`<p class="dim">Showing your best 60 of ${p.length} cards</p>`:''}<ul class="list">${p.map((x,i)=>[x,i]).sort((a,b)=>b[0].v-a[0].v).slice(0,60).map(([x,i])=>{const q=split(x.k);return `<li class="it">${thumb(x.k)}<div><b>${esc(q.name)}</b><small>${RN[q.r]}${q.rev?', reverse holo':''}${isEst(x.k)?', est.':''}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${cur.sold.has(i)?'Sold':'Sell '+gb(net(x.k))}</button></li>`}).join('')}</ul><div class="row" style="justify-content:center">${low.length?`<button data-x="low">Sell ${low.length} worth £1 or less</button>`:''}${rest.length?`<button data-x="all">Sell all ${rest.length}</button>`:''}${left?`<button class="glo" data-x="next">Open next (${left} left)</button>`:cur.loose?'':`<button class="glo" data-x="again" ${S.cash<one?'disabled':''}>Buy another pack, ${gb(one)}</button>`}<button data-x="close">${rest.length?'Keep the rest':cur.loose?'Back to market':'Back to shop'}</button></div>`;
 }
 function sellIdx(ix){ix=ix.filter(i=>!cur.sold.has(i));const m={};for(const i of ix){m[cur.p[i].k]=(m[cur.p[i].k]||0)+1;cur.sold.add(i)}sell(Object.entries(m));summary()}
 function close(){O.hidden=true;cur=null;document.body.style.overflow='';render()}
 O.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s1)return sellIdx([+b.dataset.s1]);const x=b.dataset.x,all=cur?.p.map((_,i)=>i);
-  if(x==='close')close();else if(x==='skip')summary();else if(x==='low')sellIdx(all.filter(i=>cur.p[i].v<=1));else if(x==='all')sellIdx(all);else if(x==='next')sealed(cur.id);else if(x==='rip')ripAll(O.dataset.sid);else if(x==='again'){qty=1;buy(cur.id)}if(x==='skip')O.scrollTop=0});
+  if(x==='close')close();else if(x==='skip')summary();else if(x==='low')sellIdx(all.filter(i=>cur.p[i].v<=1));else if(x==='all')sellIdx(all);else if(x==='next')cur.loose?looseOpen(cur.id):sealed(cur.id);else if(x==='rip')ripAll(O.dataset.sid);else if(x==='again'){qty=1;buy(cur.id)}if(x==='skip')O.scrollTop=0});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pv').hidden){if(!$('rv'))$('pv').hidden=true}else if(!O.hidden)close()}});
 const go=t=>{tab=t;lim=60;slim=12;plim=40;render();scrollTo(0,0)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pv)return pvOpen(d.pv);
-  if(d.t)go(d.t);else if(d.q){qty=+d.q;shop()}else if(d.buy)buy(d.buy);else if(d.prod)buyProd(...d.prod.split(':'));else if(d.open)sealed(d.open);else if(d.sell)sell([[d.sell,+d.n]])});
+  if(d.t)go(d.t);else if(d.q){qty=+d.q;shop()}else if(d.pay)pay(d.pay);else if(d.mo)offer(+d.mo);else if(d.lo)looseOpen(d.lo);else if(d.m){mv=d.m;market()}else if(d.buy)buy(d.buy);else if(d.prod)buyProd(...d.prod.split(':'));else if(d.open)sealed(d.open);else if(d.sell)sell([[d.sell,+d.n]])});
 $('toast').lastChild.onclick=()=>{const u=undo;$('toast').hidden=true;u?.()};
 $('bq').oninput=$('bs').onchange=$('bf').onchange=$('bl').oninput=binder;$('bmore').onclick=()=>{lim+=60;slim+=12;binder()};$('bq').addEventListener('input',()=>{pg=0});
 $('bq').oninput=$('bs').onchange=()=>{pg=0;binder()};$('bv').onclick=e=>{const v=e.target.dataset.v;if(v){X.bv=v;pg=0;save();binder()}};$('pgb').onclick=()=>flip(-1);$('pgf').onclick=()=>flip(1);$('pgr').oninput=e=>jump(+e.target.value);
@@ -827,6 +905,7 @@ $('bq').oninput=$('bs').onchange=()=>{pg=0;binder()};$('bv').onclick=e=>{const v
 addEventListener('keydown',e=>{if(tab!=='binder'||BV()!=='book'||!$('pv').hidden||!O.hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
 matchMedia('(min-width:760px)').addEventListener('change',()=>{if(tab==='binder')binder()});
 $('sled').onclick=()=>editSlab();$('bulk').onclick=()=>sell(Object.keys(S.inv).filter(k=>!split(k).gr&&val(k)<=num($('bl').value)).map(k=>[k,S.inv[k].n]));
+$('mnew').onclick=()=>{stock();save();market();scrollTo(0,0)};$('mq').oninput=e=>{mq=e.target.value;found()};$('mlist').onchange=e=>{const k=e.target.dataset.gs;if(!k)return;const id=k+'|'+e.target.value;e.target.parentElement.querySelector('[data-gb]').innerHTML=payBtn('f'+id,dealer(id))};
 const twice=(b,label,fn)=>{let on=0;b.onclick=()=>{if(on){on=0;fn()}else{on=1;const o=b.textContent;b.textContent=label;setTimeout(()=>{if(on){on=0;b.textContent=o}},3500)}}};
 twice($('sellall'),'Tap again to sell everything',()=>sell(Object.keys(S.inv).map(k=>[k,S.inv[k].n])));
 twice($('reset'),'Tap again to wipe this run',()=>{S=fresh(num($('sc').value)||500);done(false);go('shop')});
