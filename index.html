@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Rip or Flip</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://raw.githubusercontent.com"><link rel="preconnect" href="https://images.pokemontcg.io"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0e3b43;--deep:#082a30;--panel:#154c55;--line:#2b6872;--ink:#f3fbf9;--dim:#b4d3d2;--glo:#f1ff4a;--act:#ff6a48;--paper:#fffdf5;--pen:#17282b}
 *{box-sizing:border-box;min-width:0}html{height:100%}
@@ -18,11 +18,6 @@ input,select,textarea{font-size:16px;min-height:44px;border:1px solid var(--line
 a{color:var(--glo)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>#boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle,#082a30 2.6px,#0000 3px) 0 0/26px 26px,#0e3b43;transition:opacity .4s}#boot.gone{opacity:0;pointer-events:none}
-#boot h1{font-size:46px}#boot svg{width:210px;height:220px;overflow:visible}#boot .fan{transform-origin:105px 210px;animation:fan 1.6s cubic-bezier(.3,.9,.3,1) infinite alternate}#boot .f1{--r:-24deg}#boot .f2{--r:0deg}#boot .f3{--r:24deg}@keyframes fan{0%,15%{transform:rotate(0) translateY(34px)}85%,100%{transform:rotate(var(--r)) translateY(0)}}
-.bt{width:min(74vw,300px);height:16px;border-radius:9px;background:#082a30;overflow:hidden;box-shadow:inset 0 0 0 2px #2b6872}#bootbar{height:100%;background:var(--glo);transform:scaleX(0);transform-origin:left;transition:transform .25s}#boot p{font-weight:600;min-height:24px}#boot .slot{height:44px}</style>
-<div id="boot"><h1>Rip or Flip</h1><svg viewBox="0 0 210 220" aria-hidden="true"><g class="fan f1"><rect x="65" y="24" width="80" height="112" rx="7" fill="#5a2391"/><rect x="71" y="30" width="68" height="100" rx="4" fill="#e0447c"/><circle cx="105" cy="70" r="20" fill="#fff" opacity=".85"/></g><g class="fan f3"><rect x="65" y="24" width="80" height="112" rx="7" fill="#1c4470"/><rect x="71" y="30" width="68" height="100" rx="4" fill="#3277b8"/><path d="M105 46 124 82H86Z" fill="#fff" opacity=".85"/></g><g class="fan f2"><rect x="65" y="14" width="80" height="112" rx="7" fill="#6e3f0a"/><rect x="71" y="20" width="68" height="100" rx="4" fill="#f3b61f"/><path d="M105 36 112 54 131 55 116 67 121 86 105 75 89 86 94 67 79 55 98 54Z" fill="#fff"/></g><path d="M52 100 59 95 66 100 73 95 80 100 87 95 94 100 101 95 108 100 115 95 122 100 129 95 136 100 143 95 150 100 158 95V214H52Z" fill="#ff6a48"/><path d="M52 150 158 104V128L52 176Z" fill="#fff" opacity=".28"/><path d="M52 200H158V214H52Z" fill="#000" opacity=".22"/><path d="M150 98 158 95V214H150Z" fill="#000" opacity=".18"/><text x="105" y="172" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="25" fill="#f1ff4a">RIP</text></svg><div class="bt" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bootbar"></div></div><p id="boottx">Opening the shop</p><div class="slot"><button id="bootskip" hidden>Start now</button></div></div>
-<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove()},15000)</script>
 <style>
 #hud{position:sticky;top:0;z-index:5;background:var(--deep);padding:10px 0}
 #hud .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between}
@@ -463,18 +458,11 @@ let sample=null,played=false;
 function done(log=true){played=true;if(log){S.h.push(r2(S.cash+holdings()));if(S.h.length>240)S.h.splice(1,1)}save();render()}
 
 function star(cx,cy,n,a,b){let p='';for(let i=0;i<n*2;i++){const r=i%2?b:a,t=Math.PI*i/n-Math.PI/2;p+=`${(cx+r*Math.cos(t)).toFixed(1)},${(cy+r*Math.sin(t)).toFixed(1)} `}return p}
-/* Pictures at the size they are shown, when the site runs on Vercel with vercel.json beside it. Otherwise, or on any failure, the original address. */
-let OPT=false,optBad=0;
-const opt=(u,w)=>OPT&&/^https:\/\/(raw\.githubusercontent\.com|images\.pokemontcg\.io|images\.scrydex\.com)\//.test(u)&&!/\.svg$/i.test(u)?`/_vercel/image?url=${encodeURIComponent(u)}&w=${w}&q=75`:u;
-const probe=()=>new Promise(ok=>{if(!/^https?:$/.test(location.protocol))return ok();const i=new Image(),t=setTimeout(ok,2500);i.onload=()=>{clearTimeout(t);OPT=true;ok()};i.onerror=()=>{clearTimeout(t);ok()};i.src=`/_vercel/image?url=${encodeURIComponent(window.RF_ARTBASE+'sv3pt5/'+window.RF_ART['151'].y)}&w=96&q=75`});
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.src.includes('/_vercel/image?'))return;e.stopImmediatePropagation();if(++optBad>3)OPT=false;i.src=new URL(i.src).searchParams.get('url')},true);
-const warm=(u,w)=>u&&new Promise(ok=>{const i=new Image(),a=opt(u,w);i.referrerPolicy='no-referrer';i.onload=ok;i.onerror=()=>{if(i.src.includes('/_vercel/image?')){i.src=u}else ok()};i.src=a});
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const AR=s=>window.RF_ART[s.id]||{},aurl=(s,f)=>window.RF_ARTBASE+AR(s).d+'/'+f.split('/').map(encodeURIComponent).join('/');
 /* n picks one of a set's pack designs; the drawn pack stays underneath until the picture arrives, or if it never does */
-const packArt=(s,n=s.shot??=[...s.id].reduce((a,c)=>a+c.charCodeAt(0),Math.floor(Date.now()/864e5)),lazy=true)=>{const p=AR(s).p;return `<span class="pw">${packSvg(s)}${p?`<img class="pa" src="${esc(opt(aurl(s,'packshots/'+p[n%p.length]),lazy?384:750))}" alt="" referrerpolicy="no-referrer" ${lazy?'loading="lazy"':''} decoding="async">`:''}</span>`};
-const symbol=s=>AR(s).y?`<img class="sy" src="${esc(opt(aurl(s,AR(s).y),96))}" alt="" referrerpolicy="no-referrer" loading="lazy">`:'';
-const logo=s=>AR(s).l?`<img class="lg" src="${esc(opt(aurl(s,AR(s).l),750))}" alt="${esc(s.name)}" referrerpolicy="no-referrer">`:esc(s.name);
+const packArt=(s,n=s.shot??=Math.floor(Math.random()*99),lazy=true)=>{const p=AR(s).p;return `<span class="pw">${packSvg(s)}${p?`<img class="pa" src="${esc(aurl(s,'packshots/'+p[n%p.length]))}" alt="" referrerpolicy="no-referrer" ${lazy?'loading="lazy"':''} decoding="async">`:''}</span>`};
+const symbol=s=>AR(s).y?`<img class="sy" src="${esc(aurl(s,AR(s).y))}" alt="" referrerpolicy="no-referrer" loading="lazy">`:'';
+const logo=s=>AR(s).l?`<img class="lg" src="${esc(aurl(s,AR(s).l))}" alt="${esc(s.name)}" referrerpolicy="no-referrer">`:esc(s.name);
 document.addEventListener('load',e=>{if(e.target.matches?.('img.pa'))e.target.parentElement.classList.add('on')},true);
 document.addEventListener('error',e=>{const i=e.target;if(i.matches?.('img.pa,img.sy'))i.remove();else if(i.matches?.('img.lg'))i.replaceWith(i.alt)},true);
 function packSvg(s){
@@ -486,10 +474,7 @@ const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}cat
 const seeUrl=k=>safe(X.links?.[lk(k)]||'')||cardUrl(setOf(split(k).sid),split(k));
 const smallUrl=k=>{const own=safe(X.links?.[lk(k)]||''),u=cardUrl(setOf(split(k).sid),split(k));return own||(/tcgplayer/.test(u)?'':u.replace('_hires.png','.png').replace(/\/large$/,'/small'))};
 const bigUrl=k=>{const u=seeUrl(k);return /tcgplayer\.com\/search/.test(u)?'':u};
-/* a big card shows its small picture at once and the sharp one over it when that arrives */
-const pic=(k,big)=>{const sm=smallUrl(k),u=big?bigUrl(k):sm,at=`referrerpolicy="no-referrer" decoding="async" data-k="${esc(k)}"`;if(!u)return '';
-  if(!big)return `<img class="art" src="${esc(opt(u,256))}" alt="${esc(split(k).name)}" loading="lazy" ${at}>`;
-  return `${sm&&sm!==u?`<img class="art" src="${esc(opt(sm,256))}" alt="" ${at}>`:''}<img class="art" src="${esc(opt(u,750))}" alt="" fetchpriority="high" ${at}>`};
+const pic=(k,big)=>{const u=big?bigUrl(k):smallUrl(k);return u?`<img class="art" src="${esc(u)}" alt="${esc(split(k).name)}" referrerpolicy="no-referrer" ${big?'':'loading="lazy"'} decoding="async" data-k="${esc(k)}">`:''};
 document.addEventListener('load',e=>{if(e.target.matches?.('img.art'))e.target.parentElement.classList.add('pic')},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('img.art'))return;const d=cardUrl(setOf(split(i.dataset.k).sid),split(i.dataset.k));if(!i.dataset.f&&i.src!==d&&!/tcgplayer/.test(d)){i.dataset.f=1;i.src=d}else i.remove()},true);
 const thumb=k=>`<button class="sw" data-pv="${esc(k)}" aria-label="See ${esc(split(k).name)}" ${split(k).gr?`data-g="${split(k).gr}"`:''} style="--g:${grad(split(k).r)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>${pic(k)}</button>`;
@@ -503,8 +488,8 @@ const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:d,on=c=>parseInt(c.slice(1,3),1
 const design=d=>{const o={...SL0,...d};for(const x of['c','p','i','bc','k','g'])o[x]=hex(o[x],SL0[x]);if(!FT[o.f])o.f='plain';return o};
 const slabCss=o=>`--lc:${o.c};--lp:${o.p};--li:${o.i};--bc:${o.bc};--bi:${on(o.bc)};--case:${o.k};--gl:${o.g};--lf:${FT[o.f][1].replace(/"/g,"'")}`;
 const lines=k=>{const q=split(k),s=setOf(q.sid),nm=(s?.name||'').replace(/ (1st Edition|Shadowless|Unlimited)$/,'');return[(s?.yr?s.yr+' ':'')+nm,q.name,q.rev?'Reverse holo':EDN[q.sid]||RN[q.r]]};
-function slab(k,hide,d=X.sl,t=X.lt?.[split(k).raw],sm=false){const q=split(k),o=design(d),L=lines(k).map((x,i)=>t?.[i]||x);
-  return `<div class="slab${q.gr===10&&!hide?' gem':''}${o.shine?'':' matt'}" style="${slabCss(o)}" role="img" aria-label="${esc(q.name)}, ${hide?'grade hidden':'graded '+q.gr}"><div class="lab"><div class="ll">${L.map(x=>`<span>${esc(x)}</span>`).join('')}${o.bar?'<i></i>':''}</div>${o.b?`<em>${esc(o.b)}</em>`:''}<div class="gd"><span>${q.no?'#'+esc(q.no):'&nbsp;'}</span><span>${hide?'GRADE':GA[q.gr]}</span><strong>${hide?'?':q.gr}</strong><span>${esc(o.ser)}${serial(q.raw)}</span></div></div><div class="well"><u></u><u></u><u></u><u></u><div class="card" style="--g:${grad(q.r)}"><span class="big">${esc(q.name)}</span><span class="rn">${RN[q.r]}</span>${pic(q.raw,!sm)}</div></div></div>`}
+function slab(k,hide,d=X.sl,t=X.lt?.[split(k).raw]){const q=split(k),o=design(d),L=lines(k).map((x,i)=>t?.[i]||x);
+  return `<div class="slab${q.gr===10&&!hide?' gem':''}${o.shine?'':' matt'}" style="${slabCss(o)}" role="img" aria-label="${esc(q.name)}, ${hide?'grade hidden':'graded '+q.gr}"><div class="lab"><div class="ll">${L.map(x=>`<span>${esc(x)}</span>`).join('')}${o.bar?'<i></i>':''}</div>${o.b?`<em>${esc(o.b)}</em>`:''}<div class="gd"><span>${q.no?'#'+esc(q.no):'&nbsp;'}</span><span>${hide?'GRADE':GA[q.gr]}</span><strong>${hide?'?':q.gr}</strong><span>${esc(o.ser)}${serial(q.raw)}</span></div></div><div class="well"><u></u><u></u><u></u><u></u><div class="card" style="--g:${grad(q.r)}"><span class="big">${esc(q.name)}</span><span class="rn">${RN[q.r]}</span>${pic(q.raw,1)}</div></div></div>`}
 /* ---- slab editor: works on a draft, nothing changes until Save ---- */
 function editSlab(k,back){
   k=k||Object.keys(S.inv).find(x=>split(x).gr)||(x=>x?split(x).raw+'|g10':'')(Object.keys(S.inv)[0])||(s=>s.id+'|'+keyOf(s.list.find(c=>c.c==='H')||s.list[0])+'||g10')(setOf('evo')||sets[0]);
@@ -565,7 +550,7 @@ const gh=n=>Math.abs(n)<10000?gb(n):gb(Math.round(n)).slice(0,-3);
 function hud(){const h=holdings(),p=r2(S.cash+h-S.start);$('cash').textContent=gh(S.cash);$('hold').textContent=gh(h);$('pl').textContent=(p>0?'+':'')+gh(p);$('pl').style.color=p<0?'#ffb3a0':'var(--glo)'}
 const PN={box:'Booster box',etb:'Elite Trainer Box',bundle:'Booster bundle',blister:'Three-pack blister',mini:'Mini tin',tin:'Collector’s tin'};
 const pUsd=(s,p)=>X.pk[s.id+':'+p[0]]||p[2],pGbp=(s,p)=>Math.max(.01,pound(pUsd(s,p)));
-const pArt=(s,t,n=s.shot??=[...s.id].reduce((a,c)=>a+c.charCodeAt(0),Math.floor(Date.now()/864e5)),lazy=true)=>{const l=AR(s).x?.[t];return `<span class="pw bx"><span class="fb" style="background:linear-gradient(150deg,${s.col.join()})">${esc(s.name)}</span>${l?`<img class="pa" src="${esc(opt(aurl(s,l[n%l.length]),lazy?384:750))}" alt="" referrerpolicy="no-referrer" ${lazy?'loading="lazy"':''} decoding="async">`:''}</span>`};
+const pArt=(s,t,n=s.shot??=Math.floor(Math.random()*99),lazy=true)=>{const l=AR(s).x?.[t];return `<span class="pw bx"><span class="fb" style="background:linear-gradient(150deg,${s.col.join()})">${esc(s.name)}</span>${l?`<img class="pa" src="${esc(aurl(s,l[n%l.length]))}" alt="" referrerpolicy="no-referrer" ${lazy?'loading="lazy"':''} decoding="async">`:''}</span>`};
 const EDN={bs1:'1st Edition',bss:'Shadowless',base:'Unlimited'},edn=s=>EDN[s.id]?`<span class="ed">${EDN[s.id]}</span>`:'';
 function shop(){
   document.querySelectorAll('#qty button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===qty));
@@ -607,7 +592,7 @@ function binder(){
   a.sort(o==='v'?(x,y)=>val(y)-val(x):o==='t'?(x,y)=>S.inv[y].t-S.inv[x].t:(x,y)=>ix(x)-ix(y)||byNo(x,y));
   $('bmore').hidden=vw==='book'||a.length<=(vw==='shelf'?slim:lim);
   if(vw==='book')return book(a,q);
-  if(vw==='shelf'){$('shelf').innerHTML=a.slice(0,slim).map(k=>`<button class="onshelf" data-pv="${esc(k)}"><span class="mini">${slab(k,false,X.sl,undefined,true)}</span><b>${esc(split(k).name)}${S.inv[k].n>1?' ×'+S.inv[k].n:''}</b><small>${gb(val(k))}</small></button>`).join('')||`<p>${q?'No slabs match.':'No slabs yet. Tap a card in your binder to get it graded.'}</p>`;return}
+  if(vw==='shelf'){$('shelf').innerHTML=a.slice(0,slim).map(k=>`<button class="onshelf" data-pv="${esc(k)}"><span class="mini">${slab(k)}</span><b>${esc(split(k).name)}${S.inv[k].n>1?' ×'+S.inv[k].n:''}</b><small>${gb(val(k))}</small></button>`).join('')||`<p>${q?'No slabs match.':'No slabs yet. Tap a card in your binder to get it graded.'}</p>`;return}
   $('blist').innerHTML=a.slice(0,lim).map(k=>{const n=S.inv[k].n,q=split(k);return `<li class="it sell">${thumb(k)}<div><b>${esc(q.name)}${n>1?' ×'+n:''}</b><small>${face(k)}</small></div><div class="v">${gb(val(k))}${isEst(k)?'<small>est.</small>':''}</div><div class="act">${q.gr<10?`<button data-pv="${esc(k)}">${q.gr?'Regrade':'Grade'}</button>`:''}${n>1?`<button data-sell="${esc(k)}" data-n="${n}">Sell all ${n}</button>`:''}<button class="go" data-sell="${esc(k)}" data-n="1">Sell</button></div></li>`}).join('');
 }
 /* Nine-pocket pages. One page on a phone, two side by side where there is room. */
@@ -688,12 +673,12 @@ function pull(id,count){
   S.best=[...S.best,...p.map(x=>({k:x.k,v:x.v}))].sort((a,b)=>b.v-a.v).slice(0,5);
   return {id,p,i:0,sold:new Set(),packs:count};
 }
-function open(id){const c=pull(id,1);if(!c)return;for(const x of c.p)warm(smallUrl(x.k),256);cur=c;done();step()}
+function open(id){const c=pull(id,1);if(!c)return;cur=c;done();step()}
 function ripAll(id){const c=pull(id,S.stash[id]);if(!c)return;cur=c;done();summary();O.scrollTop=0}
 function step(){
   const x=cur.p[cur.i];if(!x)return summary();const q=split(x.k),s=setOf(cur.id),big=x.hit||x.v>=5;
   IN.innerHTML=`<p class="dim">Card ${cur.i+1} of ${cur.p.length}</p><button class="card ${big?'hit':''}" id="nx" style="--g:${grad(q.r)}"><svg viewBox="0 0 100 140" aria-hidden="true"><polygon points="${star(74,62,s.pts,62,34)}" fill="#fff" opacity=".13"/><polygon points="${star(74,62,s.pts,38,20)}" fill="#fff" opacity=".16"/></svg><span class="big">${esc(q.name)}</span><span><span class="rn">${RN[q.r]}${q.rev?', reverse holo':''}</span><br>${q.no?'#'+esc(q.no):''}</span><span class="pr">${gb(x.v)}</span>${pic(x.k,1)}</button><p class="cap">${esc(q.name)}, ${gb(x.v)}</p><p>Tap for the next card</p><button data-x="skip">Skip to results</button>`;
-  for(const nx of cur.p.slice(cur.i+1,cur.i+4))if(!nx.w){nx.w=1;warm(bigUrl(nx.k),750)}
+  const nx=cur.p[cur.i+1];if(nx&&bigUrl(nx.k)){const i=new Image();i.referrerPolicy='no-referrer';i.src=bigUrl(nx.k)}
   $('nx').onclick=()=>{cur.i++;step()};$('nx').focus();
 }
 function summary(){
@@ -760,21 +745,10 @@ $('aiy').onclick=()=>{let n=0;prop.forEach((p,i)=>{if(!$('pr'+i).checked)return;
   if(n)X.src[prop.sid]=`${n} prices from a web check on ${new Date().toLocaleDateString('en-GB')}. Others: ${setOf(prop.sid).src}`;$('ail').innerHTML='';$('aiy').hidden=true;done();$('aio').textContent=`Updated ${n} price${n===1?'':'s'}.`};
 const ro=new ResizeObserver(()=>{if(tab==='ledger')chart()});ro.observe($('ch'));
 for(const i of['sq'])$(i).oninput=shop;for(const i of['se','so','sa','st'])$(i).onchange=shop;
-/* Fetches the pictures for the first things on show, then lifts the loading screen. Never waits more than 10 seconds. */
-async function boot(){
-  const E=$('boot'),t0=Date.now();if(!E)return;
-  const u=new Set();[...document.querySelectorAll('#packs .pk')].slice(0,12).forEach(p=>p.querySelectorAll('img').forEach(i=>u.add(i.src)));
-  const own=Object.keys(S.inv).sort((a,b)=>val(b)-val(a));for(const k of own.filter(k=>!split(k).gr).slice(0,two()?18:9))u.add(opt(smallUrl(k),256));for(const k of own.filter(k=>split(k).gr).slice(0,6))u.add(opt(smallUrl(split(k).raw),256));u.delete('');
-  let n=0,over=false;const all=u.size,bar=$('bootbar'),show=()=>{const p=all?n/all:1;bar.style.transform=`scaleX(${p})`;bar.parentElement.setAttribute('aria-valuenow',Math.round(p*100));$('boottx').textContent=n<all?`Loading pictures, ${n} of ${all}`:'Ready'};
-  const end=()=>{if(over)return;over=true;E.classList.add('gone');setTimeout(()=>E.remove(),450)};
-  $('bootskip').onclick=end;setTimeout(()=>{if(!over)$('bootskip').hidden=false},2000);setTimeout(end,10000);show();
-  await Promise.all([...u].map(x=>new Promise(ok=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=i.onerror=()=>{n++;show();ok()};i.src=x})));
-  setTimeout(end,Math.max(250,900-(Date.now()-t0)));
-}
 (async()=>{try{
     SETS=window.RF_SETS;for(const s of SETS)s.base=readCards(s);
     build();$('se').innerHTML='<option value="">All eras</option>'+[...new Set(sets.map(s=>s.era))].map(e=>`<option>${esc(e)}</option>`).join('');
-    await probe();render();cloud();boot();
+    render();cloud();
   }catch(e){$('packs').innerHTML='<p>The set list didn’t load. Check your connection and reopen the game.</p>'}})();
 }
 
