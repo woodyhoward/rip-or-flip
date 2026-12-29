@@ -293,6 +293,11 @@ input[type=checkbox]{border:0}input[type=range]:not(.slt input){background:none;
 @keyframes hitin{0%{transform:perspective(900px) rotateY(90deg) scale(1.06);filter:brightness(2.6)}55%{filter:brightness(1.4)}100%{transform:perspective(900px) rotateY(0) scale(1);filter:none}}
 @media(prefers-reduced-motion:reduce){#nx.fdn{box-shadow:0 0 0 4px #ffd83a}}
 .nost{position:absolute!important;top:0;left:50%;height:100%;aspect-ratio:600/825;transform:translateX(-50%);pointer-events:none;opacity:0;text-shadow:none}.pic>.nost{opacity:1!important}.nost i{position:absolute;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);mask-composite:intersect}
+/* true card corners at any size */
+.card{border-radius:4.7%/3.37%}.ci .card{box-shadow:0 2px 6px #0006}.ci{padding:0 0 4px}
+.card .art.trim{inset:auto;left:2.45%;top:1.62%;width:95.1%;height:96.76%;object-fit:fill}
+/* same height for boxes and menus on iPhone */
+input[type=search]{-webkit-appearance:none;appearance:none}select{-webkit-appearance:none;appearance:none;height:48px;padding-right:38px;background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:16px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")!important}
 </style>
 <nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="market">Market</button><button data-t="binder">Binder</button><button data-t="battle">Battle</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="in"></div></div>
@@ -681,7 +686,7 @@ const stampAt=k=>{const q=split(k),n=parseInt(q.no);if(q.sid!=='bss'||X.links?.[
 /* a big card shows its small picture at once and the sharp one over it when that arrives */
 const pic=(k,big)=>{const sm=smallUrl(k),u=big?bigUrl(k):sm,at=`referrerpolicy="no-referrer" decoding="async" data-k="${esc(k)}"`;if(!u)return '';
   if(!big)return `<img class="art" src="${esc(opt(u,256))}" alt="${esc(split(k).name)}" loading="lazy" ${at}>${noStamp(k,opt(u,256))}`;
-  return `${sm&&sm!==u?`<img class="art" src="${esc(opt(sm,256))}" alt="" ${at}>`:''}<img class="art" src="${esc(opt(u,750))}" alt="" fetchpriority="high" ${at}>${noStamp(k,opt(u,750),opt(sm,256))}${foil(k)}`};
+  return `${sm&&sm!==u?`<img class="art" src="${esc(opt(sm,256))}" alt="" ${at}>`:''}<img class="art${split(k).sid==='dc1'&&!X.links?.[lk(k)]?' trim':''}" src="${esc(opt(u,750))}" alt="" fetchpriority="high" ${at}>${noStamp(k,opt(u,750),opt(sm,256))}${foil(k)}`};
 document.addEventListener('load',e=>{if(!e.target.matches?.('img.art'))return;const p=e.target.parentElement;p.classList.add('pic');const f=p.querySelector('.foil');if(f)dress(f)},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('img.art'))return;const d=cardUrl(setOf(split(i.dataset.k).sid),split(i.dataset.k));if(!i.dataset.f&&i.src!==d&&!/tcgplayer/.test(d)){i.dataset.f=1;i.src=d}else i.remove()},true);
 /* ---- foil ----
@@ -1653,6 +1658,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[19,'29 December 2026','Card shape fixes',['Cards in the card list have proper card corners now, not big round ones.','Double Crisis cards keep their full border when you zoom in.']],
 [18,'29 December 2026','Base Set and Legendary Treasures fixes',['Base Set Unlimited shows real Unlimited cards now, not 1st Edition ones.','Shadowless cards don’t have the 1st Edition stamp any more.','Legendary Treasures holos have the right striped foil, and every Radiant Collection card shines all over.']],
 [17,'29 December 2026','Turn over your hits',['When there’s a hit in a pack it comes up face down. Tap or swipe it to turn it over.','The name and price stay hidden until you do.']],
 [16,'29 December 2026','A whole new look',['Every tab has its own room: red shop, blue market, green binder table, purple battle arena and more.','The newest set is out front in the shop, with quick buttons for boxes, tins and everything else.','Packs and cards on sale sit in lit display cases. The little cards button on a pack shows its card list.','Bigger moment when you pull a hit, and your cash counts up and down.']],
@@ -1895,7 +1901,7 @@ let bookA=[],pho=0,phF=[],phU=[],phW='page';const PHP=12,PHM=10;
 const phLoad=(src,cors)=>new Promise(ok=>{if(!src)return ok(null);const i=new Image(),t=setTimeout(()=>ok(null),15e3),f=v=>{clearTimeout(t);ok(v)};if(cors)i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.onload=()=>f(i.naturalWidth?i:null);i.onerror=()=>f(null);i.src=src});
 /* own address first (vercel.json passes /cards/ on to the picture sites), then the picture site itself, then the resizer */
 const phOwn=u=>/^https?:$/.test(location.protocol)?u.replace(/^https:\/\/images\.pokemontcg\.io\//,'/cards/p/').replace(/^https:\/\/images\.scrydex\.com\//,'/cards/s/').replace(/^https:\/\/tcgplayer-cdn\.tcgplayer\.com\//,'/cards/t/'):u;let phNo=0;
-async function phPic(k,big){for(const [u,w] of big?[[bigUrl(k),750],[smallUrl(k),256]]:[[smallUrl(k),256]]){if(!u)continue;const o=phOwn(u);let i;if(o!==u&&phNo<4){i=await phLoad(o);if(i)return i;phNo++}
+async function phPic(k,big){for(const [u,w] of big&&split(k).sid!=='dc1'?[[bigUrl(k),750],[smallUrl(k),256]]:[[smallUrl(k),256]]){if(!u)continue;const o=phOwn(u);let i;if(o!==u&&phNo<4){i=await phLoad(o);if(i)return i;phNo++}
   i=await phLoad(u,/^https?:/.test(u)&&!u.startsWith(location.origin));if(i)return i;const z=opt(u,w);if(z!==u&&(i=await phLoad(z)))return i}return null}
 const phBox=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const phText=(c,s,w)=>{if(c.measureText(s).width<=w)return s;while(s.length>1&&c.measureText(s+'…').width>w)s=s.slice(0,-1);return s.trim()+'…'};
