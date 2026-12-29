@@ -28,5 +28,19 @@
         "hostname": "images.scrydex.com"
       }
     ]
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/cards/p/:path*",
+      "destination": "https://images.pokemontcg.io/:path*"
+    },
+    {
+      "source": "/cards/s/:path*",
+      "destination": "https://images.scrydex.com/:path*"
+    },
+    {
+      "source": "/cards/t/:path*",
+      "destination": "https://tcgplayer-cdn.tcgplayer.com/:path*"
+    }
+  ]
 }
