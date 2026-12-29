@@ -85,7 +85,7 @@ label{display:block;font-weight:600;font-size:14px}.it input{background:#fff;col
 <ul class="list" id="plist" style="margin-top:12px"></ul><button id="pmore" style="margin-top:12px">Show more</button></div></section>
 
 <style>#ledger .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}.kpi div{border-top:2px solid var(--line);padding-top:8px}.kpi .big{font-size:28px}#ch{display:block;width:100%;height:220px}</style>
-<section id="ledger" hidden><div class="wrap"><h2 style="font-size:34px" id="lh"></h2><svg id="ch" role="img" aria-label="Net worth over time"></svg><div class="kpi" id="kpi"></div>
+<section id="ledger" hidden><div class="wrap"><div class="seg" id="lsw" role="group" aria-label="Show"><button data-lv="0">Your run</button><button data-lv="1">Leaderboard</button></div><div id="lbw"><h2>Leaderboard</h2><div class="seg" id="lbt" role="group" aria-label="Rank by"><button data-lt="p">Profit</button><button data-lt="b">Best card</button><button data-lt="t">10s</button><button data-lt="w">Battles</button></div><div id="lbs"></div><div id="lbl"></div><div id="lbj"></div></div><h2 style="font-size:34px" id="lh"></h2><svg id="ch" role="img" aria-label="Net worth over time"></svg><div class="kpi" id="kpi"></div>
 <h3 style="font-size:22px;margin:20px 0 10px">Best pulls</h3><ul class="list" id="best"></ul>
 <div class="box"><h3>Updates</h3><button id="upb2">What’s new</button></div>
 <div class="box"><h3>New run</h3><label>Starting cash £<input id="sc" type="number" min="1" step="50" value="500" inputmode="decimal"></label><button id="reset">Start again</button><p class="sm dim">Your cards and cash are wiped. Price changes and links stay.</p></div>
@@ -203,6 +203,7 @@ button.pocket::after{content:"";position:absolute;inset:0;border-radius:5px;poin
 #upd{position:fixed;inset:0;z-index:11;background:var(--deep);overflow-y:auto;overflow-x:hidden;padding:16px 16px 40px}#upd>div{max-width:640px;margin:auto}#upd .top{position:sticky;top:-16px;background:var(--deep);padding:12px 0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:nowrap}#upd h2{font-size:30px;margin:0}#upl{display:grid;gap:14px}.upc{background:var(--panel);border-radius:14px;padding:16px;border:2px solid transparent}.upc.isn{border-color:var(--glo)}.upc h3{margin:0;font-size:21px;line-height:1.2}.upc h3 em{font:800 13px/1 Figtree,sans-serif;background:var(--glo);color:var(--pen);border-radius:99px;padding:4px 9px;vertical-align:middle;white-space:nowrap}.upc p{margin:4px 0 10px}.upc ul{margin:0;padding-left:20px;display:grid;gap:7px;line-height:1.4}#upb{margin-top:10px}
 #mvb{margin:0 0 14px;max-width:560px}#mvb p{margin:0 0 10px;min-height:3em}@media(max-width:759px){.mvon>:not(#mvb){width:min(100%,max(250px,calc((100dvh - 312px)*.8)));margin-left:auto;margin-right:auto}}#mvb .row{margin:0}.mvp{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}.mvp img{pointer-events:none}.mvp.mt{touch-action:pan-y;cursor:default;box-shadow:inset 0 0 0 2px #ffffff30}.mvx{display:block;aspect-ratio:245/342}.mvp.up{outline:3px solid var(--glo);outline-offset:1px;z-index:2}.mvp.up .cd{opacity:.45}.mvp.over{outline:3px dashed var(--glo);outline-offset:1px;z-index:2}.ghost{position:fixed;z-index:20;pointer-events:none;filter:drop-shadow(0 12px 14px #000a)}.ghost .cd{display:block;width:100%;rotate:-3deg;scale:1.08}
 #mlist.trw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:640px}.trw>div:empty{display:none}.trw p,.trw h3{margin:0}.trw .box{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.trw .box h3{display:flex;justify-content:space-between;gap:10px}#tt,#tst,#tps{display:grid;gap:12px}#tps[hidden]{display:none}.tbig{font-size:26px}.trw .top{align-items:center;gap:12px}.trw .row{margin:0}.tcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.tcd{display:grid;gap:5px;align-content:start;justify-items:center;text-align:center;min-width:0;font-size:13px}.tcd .mp{width:100%;height:172px;background:none}.tcd .mp .mini{zoom:.32}.tcd .mp .mraw{width:100%}.tcd .mp>em{z-index:3;position:absolute;right:0;top:0;background:var(--glo);color:#0a2a31;border-radius:99px;padding:2px 7px;font-style:normal;font-weight:800}.tcd p{overflow-wrap:anywhere;line-height:1.3}.tcd p small,.trw .it b small{display:block;font-weight:400;opacity:.8}.trw .box>button[data-t0=pick]{background:var(--ink);color:var(--pen)}.trw .it{grid-template-columns:36px minmax(0,1fr) auto auto}#msw button{padding-inline:12px;white-space:nowrap}@media(max-width:480px){#msw{max-width:none}#msw button{flex:auto;padding-inline:6px;font-size:15px}}.tcd button[data-td]{background:none;border:1px solid #ffffff59;font-size:13px;padding:0 8px;min-height:44px;width:100%}.tfk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.tmt{height:12px;border-radius:9px;background:#0003;overflow:hidden}.tmt i{display:block;height:100%;background:var(--glo);transition:width .3s}.tdf{font-weight:700}.tlv{color:inherit}
+#lsw{margin-bottom:16px;max-width:max-content}#lbw{display:none}.lbon #lbw{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);max-width:640px}.lbon .wrap>:not(#lsw):not(#lbw){display:none}#lbw p,#lbw h2{margin:0}#lbw h2{font-size:34px}#lbw .box{margin:0;display:grid;gap:12px}#lbw .box h3{margin:0}#lbt{max-width:max-content}#lbt button{padding-inline:12px;white-space:nowrap}#lbl .list{margin:0;padding:0}.lbr{display:flex}.lbr>div:not(.v){flex:1;min-width:0;overflow-wrap:anywhere}.lbn{min-width:26px;text-align:center;font-size:18px}.lbr.me{box-shadow:inset 0 0 0 3px var(--glo)}#lbj{display:grid;gap:12px}
 .bd{display:flex;align-items:center;gap:6px;width:100%}.bd label{font-weight:800;margin:0}.bd input{flex:1;min-width:0;width:0;padding-inline:9px}.bd button,.mb .bd button{flex:0 0 auto!important;width:auto!important;padding-inline:13px}.bm{color:var(--glo);font-weight:700}#msw{max-width:max-content;margin-bottom:12px}#msw button{padding-inline:20px}#lbar{margin:0 0 14px}
 #mlist.stall{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}#mlist.stall .ml{max-width:none}.ms{background:var(--deep);border-radius:14px;padding:12px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px 14px;align-content:start}.ms>.mp{width:104px;min-height:0;padding:0;background:none}.ms .mi{display:grid;gap:4px;align-content:start}.ms h3{margin:0;font-size:18px}.ms>:not(.mp):not(.mi){grid-column:1/-1}.ms .mini{zoom:.33}.ob{display:flex;gap:8px;flex-wrap:wrap}.ob button{flex:1}.of{background:#ffffff12;border-radius:12px;padding:10px;display:grid;gap:8px}.of p{margin:0}
 .lart{width:150px;margin:auto}.lart .mraw,.lart .mbx,.lart .mpk{display:block}.looks button small{display:block}#nav button{position:relative}#nav [data-n]::after{content:attr(data-n);position:absolute;top:-7px;right:2px;background:var(--act);color:var(--pen);font:800 12px/1 Figtree,sans-serif;padding:4px 6px;border-radius:99px}
@@ -1261,6 +1262,7 @@ function plist(){
   $('plist').innerHTML=a.slice(0,plim).map(k=>{const q=split(k);return `<li class="it">${thumb(k)}<div><b>${esc(q.name)}</b><small>${q.no?'#'+esc(q.no)+', ':''}${RN[q.r]}${q.rev?', reverse holo':''}${isEst(k)?', est.':''}${X.ed[k]?', edited':''}</small></div><input type="number" min="0.01" step="0.01" inputmode="decimal" aria-label="Price of ${esc(q.name)} in pounds" data-ed="${esc(k)}" value="${val(k).toFixed(2)}"></li>`}).join('');
 }
 function ledger(){
+  if(lbOn)return lbView();lbView();
   const w=r2(S.cash+holdings()),p=r2(w-S.start);$('lh').textContent=p>=0?`Up ${gb(p)} on your ${gb(S.start)}`:`Down ${gb(-p)} on your ${gb(S.start)}`;
   $('kpi').innerHTML=[['Packs opened',S.opened],['Spent on packs',gb(S.spent)],['Spent on market cards',gb(S.mkt||0)],['Made from sales',gb(S.sold)],['Net worth',gb(w)],['Cards graded',S.graded||0],['10s',S.tens||0],['Black Labels',S.blacks||0],['Grading fees',gb(S.gradeFees||0)]].map(x=>`<div><span class="big">${x[1]}</span><p class="sm dim">${x[0]}</p></div>`).join('');
   $('best').innerHTML=S.best.length?S.best.map(b=>`<li class="it">${thumb(b.k)}<div><b>${esc(split(b.k).name)}</b><small>${face(b.k)}</small></div><div class="v">${gb(b.v)}</div></li>`).join(''):'<li class="dim">Open a pack to start the list.</li>';
@@ -1271,7 +1273,7 @@ function chart(){
   const c=S.h.at(-1)>=S.start?'#f1ff4a':'#ff6a48';
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=`<path d="M${d.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}V${H}H4Z" fill="${c}" opacity=".16"/><path d="M4 ${y(S.start)}H${W-4}" stroke="#b4d3d2" stroke-dasharray="4 5"/><path d="M${d.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><text x="6" y="${H-5}" fill="#b4d3d2" font-size="13">Dashed line: ${gb(S.start)} start</text>`;
 }
-function render(){tickOn();drawn=Date.now();hud();for(const t of['shop','market','binder','battle','prices','ledger'])$(t).hidden=t!==tab;document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({shop,market,binder,battle,prices:pricesTop,ledger})[tab]()}
+function render(){tickOn();if(tab!=='ledger'&&lbN.length)lbShut();drawn=Date.now();hud();for(const t of['shop','market','binder','battle','prices','ledger'])$(t).hidden=t!==tab;document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({shop,market,binder,battle,prices:pricesTop,ledger})[tab]()}
 
 let tt=0;function toast(m,u){$('toast').hidden=false;$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!u;undo=u||null;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 const O=$('ov'),IN=O.firstElementChild;
@@ -1453,12 +1455,12 @@ function relay(url,topic,got,state){
   const E=new TextEncoder(),D=new TextDecoder(),str=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b]},id='rf'+rid(12);let ws,end=false,on=false,buf=new Uint8Array(0),n=0,ka=0,rt=0;
   const pkt=(h,b)=>{const o=[h];let l=b.length;do{let x=l%128;l=l>>7;o.push(l?x|128:x)}while(l);return new Uint8Array([...o,...b])},tx=p=>{if(ws?.readyState===1)ws.send(p)};
   const read=()=>{for(;;){if(buf.length<2)return;let l=0,m=1,i=1,b;do{if(i>=buf.length)return;b=buf[i++];l+=(b&127)*m;m*=128;if(i>5)return ws.close()}while(b&128);if(l>65536)return ws.close();if(buf.length<i+l)return;const t=buf[0]>>4,p=buf.slice(i,i+l);buf=buf.slice(i+l);
-    if(t===2){if(p[1])return ws.close();tx(pkt(0x82,[0,1,...str(topic),0]))}else if(t===9){on=true;n=0;state(true)}else if(t===3&&l<9000){const q=(buf0=>2+(buf0[0]<<8|buf0[1]))(p);let j;try{j=JSON.parse(D.decode(p.slice(q)))}catch{continue}if(j&&typeof j==='object')got(j)}}};
+    if(t===2){if(p[1])return ws.close();tx(pkt(0x82,[0,1,...str(topic),0]))}else if(t===9){on=true;n=0;state(true)}else if(t===3&&l<9000){const q=(buf0=>2+(buf0[0]<<8|buf0[1]))(p),tp=D.decode(p.slice(2,q));let j;if(p.length===q){got(null,tp);continue}try{j=JSON.parse(D.decode(p.slice(q)))}catch{continue}if(j&&typeof j==='object')got(j,tp)}}};
   const open=()=>{clearTimeout(rt);if(end)return;buf=new Uint8Array(0);let w;try{w=ws=new WebSocket(url,'mqtt')}catch{return state(false)}w.binaryType='arraybuffer';const slow=setTimeout(()=>{if(!on)w.close()},9000);
     w.onopen=()=>{tx(pkt(0x10,[...str('MQTT'),4,2,0,40,...str(id)]));clearInterval(ka);ka=setInterval(()=>tx(new Uint8Array([0xC0,0])),25e3)};
     w.onmessage=e=>{if(w!==ws)return;const a=new Uint8Array(e.data),z=new Uint8Array(buf.length+a.length);z.set(buf);z.set(a,buf.length);buf=z;read()};
     w.onclose=()=>{clearTimeout(slow);if(w!==ws)return;clearInterval(ka);on=false;n++;state(false,n);if(!end)rt=setTimeout(open,Math.min(8000,700*n))}};
-  open();return{send:o=>tx(pkt(0x30,[...str(topic),...E.encode(JSON.stringify(o))])),wake:()=>{if(!end&&(ws?.readyState??3)>1)open();else tx(new Uint8Array([0xC0,0]))},stop:()=>{end=true;clearTimeout(rt);clearInterval(ka);ws?.close()},get on(){return on}};
+  open();return{put:(T,o)=>tx(pkt(0x31,[...str(T),...(o?E.encode(JSON.stringify(o)):[])])),send:o=>tx(pkt(0x30,[...str(topic),...E.encode(JSON.stringify(o))])),wake:()=>{if(!end&&(ws?.readyState??3)>1)open();else tx(new Uint8Array([0xC0,0]))},stop:()=>{end=true;clearTimeout(rt);clearInterval(ka);ws?.close()},get on(){return on}};
 }
 const bSets=()=>sets.filter(s=>!s.pro&&s.pack&&s.era!=='Added by you'),cfgOk=c=>c&&typeof c==='object'&&BRS.includes(c.r)&&Object.hasOwn(BM,c.m)&&bSets().some(s=>s.id===c.s)?{s:c.s,r:c.r,m:c.m}:null;
 /* same seed, same cards, on every phone */
@@ -1478,7 +1480,7 @@ function bHost(online){
   if(online)bNet();battle(1);
 }
 function bNet(){
-  const b=B;b.net?.stop();b.net=relay(RELAY[b.code[0]],'ripflip1/'+b.code,m=>{if(B===b)(b.host?asHost:asGuest)(m)},(on,n)=>{if(B!==b)return;const was=b.on;b.on=on;if(on){if(b.host)tell();else b.net.send({t:'join',i:b.me,n:BR.n})}
+  const b=B;b.net?.stop();b.net=relay(RELAY[b.code[0]],'ripflip1/'+b.code,m=>{if(m&&B===b)(b.host?asHost:asGuest)(m)},(on,n)=>{if(B!==b)return;const was=b.on;b.on=on;if(on){if(b.host)tell();else b.net.send({t:'join',i:b.me,n:BR.n})}
     /* the first relay didn't answer: a new room can move to the other one */
     else if(b.host&&n>=2&&b.code[0]==='E'&&!b.seen&&b.p.every(p=>p.id===b.me||p.bot)){b.net.stop();b.code='H'+b.code.slice(1);return bNet()}
     else if(n>=3)b.bad=true;if(on)b.bad=false,b.seen=true;if(was!==on&&b.st==='lobby')battle(1)});
@@ -1551,6 +1553,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[14,'29 December 2026','Leaderboard',['See how you stack up against everyone else who plays. Open Ledger, then Leaderboard.','Four boards: profit, best card, 10s and battles won.','You’re not on it until you pick a nickname and join. You can take yourself off any time.']],
 [13,'29 December 2026','Trading',['Swap cards and slabs with a friend. Open Market, then Trade, and send them the link or code. You both have to agree before anything moves.','No friends online? Eight collectors have cards up for swaps, and each one has an era they love.','Elite Trainer Boxes that never came with a promo now say so. In the XY days only Generations had one.']],
 [12,'29 December 2026','Realistic grading odds',['The older the set, the harder it is to get a 10, even from a sealed box. The odds follow real PSA results.','A brand new set gets about 58% 10s, a 2020 set 39%, a 2016 set 17% and Base Set 2.5%.','Beckett 9.5s, 10s and Black Labels get rarer with age too.','Slabs you already own don’t change. Raw cards in your binder use the new odds.']],
 [11,'29 December 2026','Promo cards in Elite Trainer Boxes',['Every Elite Trainer Box that came with a promo in real life now has it inside, 33 boxes in all, from Generations to Delta Reign.','Boxes you already own have them too, as long as they’re still sealed.','The shop shows which promo you get, and it has its own tab in the card list. You can search the shop by promo name.','Fixed the pictures on three Team Rocket promos that only showed a card back.']],
@@ -1629,7 +1632,7 @@ const tNew=()=>1+Math.floor(Math.random()*1e9);
 function tTouch(){R.rev++;R.ok=0;tSend();tradeView()}
 function tOpen(code,host){tErr='';R={code,host,me:rid(10),rev:tNew(),o:[],ok:0,po:[],pr:0,pok:0,st:'room',on:false,t0:Date.now()};tPk=false;tQ='';tNet();tradeView()}
 function tNet(){
-  const r=R;r.net?.stop();r.net=relay(RELAY[r.code[0]],'ripfliptrade1/'+r.code,m=>{if(R===r)tGot(m)},(on,n)=>{if(R!==r)return;r.on=on;if(on){r.bad=false;r.seen=true;tSend()}else if(r.host&&n>=2&&r.code[0]==='E'&&!r.seen){r.net.stop();r.code='H'+r.code.slice(1);return tNet()}else if(n>=3)r.bad=true;tradeView()});
+  const r=R;r.net?.stop();r.net=relay(RELAY[r.code[0]],'ripfliptrade1/'+r.code,m=>{if(m&&R===r)tGot(m)},(on,n)=>{if(R!==r)return;r.on=on;if(on){r.bad=false;r.seen=true;tSend()}else if(r.host&&n>=2&&r.code[0]==='E'&&!r.seen){r.net.stop();r.code='H'+r.code.slice(1);return tNet()}else if(n>=3)r.bad=true;tradeView()});
   clearInterval(r.iv);r.iv=setInterval(()=>{if(R!==r)return clearInterval(r.iv);if(r.st==='room'){tSend();if(r.host&&r.pid&&Date.now()-r.heard>45e3)tLost();tradeView()}tOut()},2500);
 }
 const tLost=()=>{R.pid='';R.pn='';R.po=[];R.pr=0;R.pok=0;R.ok=0;R.rev++;R.pbad=false};
@@ -1638,7 +1641,7 @@ function tQuit(tell=true){if(!R)return;const r=R;clearInterval(r.iv);if(tell&&r.
 function tOut(){for(const x of S.tp||[]){const net=R?.code===x.code?R.net:tails.get(x.code);if(net?.on)net.send(x.r==='h'?{t:'done',i:x.me,to:x.pid,tid:x.tid,a:x.a,b:x.b}:{t:'ask',i:x.me,to:x.pid,a:x.a,b:x.b})}}
 function tTail(){
   const old=(S.tp||[]).length;S.tp=(S.tp||[]).filter(x=>Date.now()-x.at<2*DAY);if(S.tp.length!==old)save();
-  for(const x of S.tp)if(R?.code!==x.code&&!tails.has(x.code)&&tails.size<3)tails.set(x.code,relay(RELAY[x.code[0]],'ripfliptrade1/'+x.code,m=>tSettle(m),on=>{if(on)tOut()}));
+  for(const x of S.tp)if(R?.code!==x.code&&!tails.has(x.code)&&tails.size<3)tails.set(x.code,relay(RELAY[x.code[0]],'ripfliptrade1/'+x.code,m=>m&&tSettle(m),on=>{if(on)tOut()}));
   for(const [c,n] of tails)if(!S.tp.some(x=>x.code===c)||R?.code===c){tails.delete(c);setTimeout(()=>n.stop(),400)}
   clearTimeout(tTm);if(tails.size)tTm=setTimeout(()=>{tOut();tTail()},4000);
 }
@@ -1739,6 +1742,49 @@ $('mlist').addEventListener('input',e=>{if(e.target.id==='tq'){tQ=e.target.value
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){R?.net?.wake();tails.forEach(n=>n.wake());setTimeout(()=>{tSend();tOut()},900)}});
 addEventListener('pagehide',e=>{if(!e.persisted&&R?.net?.on&&R.st==='room')R.net.send({t:'bye',i:R.me})});
 function tLink(){const c=new URLSearchParams(location.search).get('trade');if(c){tJoin=c.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);try{history.replaceState(null,'',location.pathname)}catch{}ms='trade';go('market');$('tn')?.focus({preventScroll:true})}tTail()}
+/* ---- leaderboard. Everyone who joins leaves their latest score as a kept message on both free relays, and the game reads them all back. There's no
+   server of our own, so scores are on trust. Nobody is listed until they join, and only the nickname and the scores are sent ---- */
+const LBP='ripflipboard1/',LB=load('rf-board')||{on:false,id:rid(10),n:'',s:'',at:0},LBS=new Map(),LTAB={p:'Profit',b:'Best card',t:'10s',w:'Battles'};
+let lbOn=false,lbT='p',lbN=[],lbE='',lbTm=0,lbUp=0;
+const lbSave=()=>store('rf-board',LB),RUDE=/n[i1]gg|f[a4]gg?[o0]t|c[u\*]nt|f[u\*]ck|sh[i1]t|wank|raping|p[a4]ki(?!s)|tw[a4]t|h[i1]tler|n[a4]z[i1]|b[i1]tch|p[o0]rn|wh[o0]re|sl[u]t|r[e3]t[a4]rd/i,lbName=s=>{const n=nick(s);return n&&!RUDE.test(n.replace(/[\s._-]/g,''))?n:''};
+/* worth at the game's own prices, so prices you've typed in yourself don't count */
+function lbWorth(){const o=[X.ed,X.pk,X.fx];X.ed={};X.pk={};X.fx=.782;try{let c=S.cash+sealedWorth()+listWorth();for(const k of tOwn())if(maps[split(k).sid]?.has(split(k).ck))c+=val(k)*S.inv[k].n;return c}finally{[X.ed,X.pk,X.fx]=o}}
+function lbMine(){const b=S.best.map(x=>x.k).filter(tKey).sort((a,b)=>val(b)-val(a))[0]||'';return{v:1,i:LB.id,n:LB.n,p:Math.round(lbWorth()-S.start),st:Math.round(S.start),o:S.opened||0,g:S.graded||0,t:S.tens||0,w:BR.w,l:BR.l+BR.d,b}}
+const lbNum=(x,m)=>Number.isFinite(x)&&Math.abs(x)<=m?Math.round(x):null;
+function lbGot(m,t){
+  const i=String(t||'').slice(LBP.length);if(!/^[A-Z0-9]{10}$/.test(i))return;if(!m){if(LBS.delete(i))lbSoon();return}
+  if(m.i!==i||m.v!==1)return;const f=['p','st','o','g','t','w','l'],e={i,n:lbName(m.n)||'Player',b:tKey(m.b)?m.b:'',at:Math.min(+m.at||0,Date.now())};for(const k of f){e[k]=lbNum(m[k],k==='p'||k==='st'?1e9:1e7);if(e[k]===null||(k!=='p'&&e[k]<0))return}
+  if(e.t>e.g||Date.now()-e.at>60*DAY||LBS.get(i)?.at>e.at||(!LBS.has(i)&&LBS.size>=500))return;LBS.set(i,e);lbSoon();
+}
+const lbSoon=()=>{clearTimeout(lbTm);lbTm=setTimeout(lbView,120)};
+const lbPut=(net,o)=>net.put(LBP+LB.id,o);
+function lbOpen(){if(lbN.length)return;lbUp=Date.now();lbN=['E','H'].map(k=>{const n=relay(RELAY[k],LBP+'+',lbGot,on=>{if(on&&LB.on&&LB.s)lbPut(n,{...lbMine(),at:Date.now()});lbSoon()});return n})}
+function lbShut(){lbN.forEach(n=>n.stop());lbN=[]}
+/* send my score. If the board isn't open, connect just long enough to do it */
+function lbSend(o){
+  if(lbN.length){lbN.forEach(n=>n.on&&lbPut(n,o));return}
+  for(const k of['E','H']){let d=false;const n=relay(RELAY[k],LBP+LB.id,()=>{},on=>{if(on&&!d){d=true;lbPut(n,o);setTimeout(()=>n.stop(),1500)}});setTimeout(()=>n.stop(),15e3)}
+}
+function lbPush(force){
+  if(!LB.on||document.hidden)return;const e=lbMine(),s=JSON.stringify(e);if(!force&&(s===LB.s?Date.now()-LB.at<12*36e5:Date.now()-LB.at<9e4))return;
+  LB.s=s;LB.at=Date.now();lbSave();const o={...e,at:LB.at};lbGot(o,LBP+LB.id);lbSend(o);
+}
+setInterval(lbPush,3e4);setTimeout(lbPush,9e3);
+function lbView(){
+  $('ledger').classList.toggle('lbon',lbOn);document.querySelectorAll('#lsw button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lv==='1')===lbOn));if(!lbOn||tab!=='ledger')return lbShut();lbOpen();
+  document.querySelectorAll('#lbt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lt===lbT));
+  const sc=e=>lbT==='b'?(e.b?val(e.b):0):e[lbT],A=[...LBS.values()].filter(e=>lbT==='p'||sc(e)>0).sort((a,b)=>sc(b)-sc(a)||a.at-b.at),me=A.findIndex(e=>e.i===LB.id),on=lbN.some(n=>n.on),late=Date.now()-lbUp>12e3;
+  const row=(e,i)=>{const q=e.b&&split(e.b);return `<li class="it lbr${e.i===LB.id?' me':''}"><b class="lbn">${i+1}</b>${lbT==='b'?thumb(e.b):''}<div><b>${esc(e.n)}${e.i===LB.id?' (you)':''}</b><small>${lbT==='p'?`${e.o} pack${e.o===1?'':'s'} opened${e.st!==500?', started with '+gb(e.st):''}`:lbT==='b'?`${esc(q.name)}, ${esc(setOf(q.sid).name)}${q.gr?', '+gname(q):''}`:lbT==='t'?`${e.g} card${e.g===1?'':'s'} graded`:`${e.w+e.l} played`}</small></div><div class="v">${lbT==='p'?(e.p<0?'−':'+')+gb(Math.abs(e.p)).replace(/\.00$/,''):lbT==='b'?gb(sc(e)):lbT==='w'?e.w+' won':e.t}</div></li>`};
+  tPart('lbs',`<p class="${!on&&late?'berr':'dim'}" role="status">${!on?late?'Can’t reach the leaderboard. Still trying. Check your signal.':'Loading scores…':!A.length?Date.now()-lbUp<4e3?'Loading scores…':lbT==='p'?'Nobody’s on the board yet. Be the first.':'Nobody’s on this one yet.':me>=0?`You’re number ${me+1} of ${A.length}.`:`${A.length} player${A.length===1?'':'s'}.`}</p>`);
+  tPart('lbl',A.length?`<ol class="list">${A.slice(0,50).map(row).join('')}${me>=50?row(A[me],me):''}</ol>`:'');
+  tPart('lbj',`<div class="box">${LB.on?'<h3>Your spot</h3>':'<h3>Get on the board</h3>'}${lbE?`<p class="berr" role="alert">${esc(lbE)}</p>`:''}<label>Nickname<input id="lbi" maxlength="14" autocomplete="off" value="${esc(LB.n||BR.n)}" placeholder="What everyone will see"></label><button class="${LB.on?'glo':'go'}" data-lb="join">${LB.on?'Change name':'Join the leaderboard'}</button>${LB.on?'<button data-lb="leave">Take me off</button>':''}<p class="sm">Everyone who plays can see your nickname and scores, so don’t use your real name. Your score updates by itself while you play.</p></div><p class="sm dim">Profit is for the run you’re on now. Prices you’ve typed in yourself don’t count.</p>`);
+  if(!on||Date.now()-lbUp<5e3){clearTimeout(lbView.t);lbView.t=setTimeout(lbView,2500)}
+}
+$('ledger').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.lv){lbOn=d.lv==='1';lbView();if(!lbOn)ledger();else lbPush();return}if(d.lt){lbT=d.lt;return lbView()}
+  if(d.lb==='join'){const n=lbName($('lbi').value);if(!n){lbE=nick($('lbi').value)?'Pick a different name, that one won’t work here.':'Type a nickname first.';lbView();return $('lbi').focus()}lbE='';const was=LB.on;LB.n=n;LB.on=true;if(!BR.n){BR.n=n;store('rf-battle',BR)}lbPush(true);lbView();toast(was?'Name changed.':'You’re on the board.')}
+  if(d.lb==='leave'){LB.on=false;LB.s='';lbSave();LBS.delete(LB.id);lbSend(null);lbView();toast('You’re off the board.')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lbN.length)lbN.forEach(n=>n.wake())});
 const ro=new ResizeObserver(()=>{if(tab==='ledger')chart()});ro.observe($('ch'));
 for(const i of['sq'])$(i).oninput=shop;for(const i of['se','so','sa','st'])$(i).onchange=shop;
 /* Fetches what is on show first, then the player's best cards, then every pack, symbol and sealed product in the shop.
