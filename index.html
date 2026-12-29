@@ -294,7 +294,7 @@ input[type=checkbox]{border:0}input[type=range]:not(.slt input){background:none;
 @media(prefers-reduced-motion:reduce){#nx.fdn{box-shadow:0 0 0 4px #ffd83a}}
 .nost{position:absolute!important;top:0;left:50%;height:100%;aspect-ratio:600/825;transform:translateX(-50%);pointer-events:none;opacity:0;text-shadow:none}.pic>.nost{opacity:1!important}.nost i{position:absolute;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);mask-composite:intersect}
 /* true card corners at any size */
-.card{border-radius:4.7%/3.37%}.ci .card{box-shadow:0 2px 6px #0006}.ci{padding:0 0 4px}
+.card{border-radius:4.7%/3.37%}.ci .card{box-shadow:0 2px 6px #0006}button.ci{padding:4px;border-radius:0}
 .card .art.trim{inset:auto;left:2.45%;top:1.62%;width:95.1%;height:96.76%;object-fit:fill}
 /* same height for boxes and menus on iPhone */
 input[type=search]{-webkit-appearance:none;appearance:none}select{-webkit-appearance:none;appearance:none;height:48px;padding-right:38px;background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:16px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")!important}
@@ -1658,6 +1658,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[20,'29 December 2026','Card corners again',['The top corners of cards in the card list now match the bottom ones.']],
 [19,'29 December 2026','Card shape fixes',['Cards in the card list have proper card corners now, not big round ones.','Double Crisis cards keep their full border when you zoom in.']],
 [18,'29 December 2026','Base Set and Legendary Treasures fixes',['Base Set Unlimited shows real Unlimited cards now, not 1st Edition ones.','Shadowless cards don’t have the 1st Edition stamp any more.','Legendary Treasures holos have the right striped foil, and every Radiant Collection card shines all over.']],
 [17,'29 December 2026','Turn over your hits',['When there’s a hit in a pack it comes up face down. Tap or swipe it to turn it over.','The name and price stay hidden until you do.']],
