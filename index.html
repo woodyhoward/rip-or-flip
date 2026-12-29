@@ -298,6 +298,19 @@ input[type=checkbox]{border:0}input[type=range]:not(.slt input){background:none;
 .card .art.trim{inset:auto;left:2.45%;top:1.62%;width:95.1%;height:96.76%;object-fit:fill}
 /* same height for boxes and menus on iPhone */
 input[type=search]{-webkit-appearance:none;appearance:none}select{-webkit-appearance:none;appearance:none;height:48px;padding-right:38px;background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:16px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")!important}
+/* menus sit inside labels with no line height, and iPhones then hide their text */
+select,input,textarea{line-height:1.35!important}select{padding-top:0;padding-bottom:0;color:#fff;-webkit-text-fill-color:currentColor;opacity:1}
+/* tick boxes in the game's own colours */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;border:2px solid #ffffff8c!important;border-radius:8px!important;background:#0000 center/18px no-repeat!important;padding:0;cursor:pointer}
+input[type=checkbox]:checked{border-color:var(--glo)!important;background-color:var(--glo)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1626' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 5 5 9-11'/%3E%3C/svg%3E")!important}
+/* Legendary Collection reverse foil */
+.fwb,.fws{position:absolute!important;inset:0;pointer-events:none;border-radius:inherit}
+.fws{background-size:100% 100%;opacity:0}.pic>.fws{opacity:1}.cd.pic:has(>.fws)::after{display:none}
+.fwb{opacity:0;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,3.1% 2.9%,96.9% 2.9%,96.9% 97.1%,3.1% 97.1%,3.1% 2.9%);background-image:linear-gradient(112deg,#5a5a6400 calc(var(--mx) - 40%),#ffffff70 var(--mx),#5a5a6400 calc(var(--mx) + 40%)),repeating-linear-gradient(108deg,#d3c0b8,#dcd5a8 9%,#bdd4bb 18%,#b9ccd2 27%,#c8c4cc 36%,#d3c0b8 45%),var(--sv);background-size:100% 100%,240% 240%,100% 100%;background-position:0 0,var(--mx) var(--my),0 0;background-blend-mode:soft-light,soft-light,normal}
+.card.pic>.fwb.on{opacity:1}
+.foil.rev.fw{background-image:var(--tile),linear-gradient(108deg,var(--fd) calc(var(--mx) - 45%),color-mix(in srgb,var(--fd),#fff 22%) var(--mx),var(--fd) calc(var(--mx) + 45%));--fd:color-mix(in srgb,var(--t2) 50%,var(--t1));background-size:100% 100%;background-position:0 0;background-blend-mode:screen;mix-blend-mode:multiply}
+.sheen.rev.fw{background:var(--tile),linear-gradient(112deg,var(--t1) calc(var(--mx) - 42%),#ffd23c calc(var(--mx) - 18%),#fff0a0 var(--mx),#9adf8a calc(var(--mx) + 14%),#7a8fd8 calc(var(--mx) + 30%),var(--t1) calc(var(--mx) + 48%));background-size:100% 100%;background-position:0 0;background-blend-mode:multiply;mix-blend-mode:color-dodge}
+.card.pic>.foil.rev.fw.on{opacity:.92}.card.pic>.sheen.rev.fw.on{opacity:.6}
 </style>
 <nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="market">Market</button><button data-t="binder">Binder</button><button data-t="battle">Battle</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="in"></div></div>
@@ -685,7 +698,7 @@ const stampAt=k=>{const q=split(k),n=parseInt(q.no);if(q.sid!=='bss'||X.links?.[
   noStamp=(k,...us)=>{const a=stampAt(k);if(!a)return'';const [x,y,w,h,sx,sy,sw,sh]=a,p=(v,t)=>(v/t*100).toFixed(3)+'%';return `<span class="nost" aria-hidden="true"><i style="left:${p(x,600)};top:${p(y,825)};width:${p(w,600)};height:${p(h,825)};background-image:${us.map(u=>`url('${esc(u)}')`).join()};background-size:${p(600,sw)} ${p(825,sh)};background-position:${p(sx,600-sw)} ${p(sy,825-sh)}"></i></span>`};
 /* a big card shows its small picture at once and the sharp one over it when that arrives */
 const pic=(k,big)=>{const sm=smallUrl(k),u=big?bigUrl(k):sm,at=`referrerpolicy="no-referrer" decoding="async" data-k="${esc(k)}"`;if(!u)return '';
-  if(!big)return `<img class="art" src="${esc(opt(u,256))}" alt="${esc(split(k).name)}" loading="lazy" ${at}>${noStamp(k,opt(u,256))}`;
+  if(!big)return `<img class="art" src="${esc(opt(u,256))}" alt="${esc(split(k).name)}" loading="lazy" ${at}>${noStamp(k,opt(u,256))}${fwSmall(k)}`;
   return `${sm&&sm!==u?`<img class="art" src="${esc(opt(sm,256))}" alt="" ${at}>`:''}<img class="art${split(k).sid==='dc1'&&!X.links?.[lk(k)]?' trim':''}" src="${esc(opt(u,750))}" alt="" fetchpriority="high" ${at}>${noStamp(k,opt(u,750),opt(sm,256))}${foil(k)}`};
 document.addEventListener('load',e=>{if(!e.target.matches?.('img.art'))return;const p=e.target.parentElement;p.classList.add('pic');const f=p.querySelector('.foil');if(f)dress(f)},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('img.art'))return;const d=cardUrl(setOf(split(i.dataset.k).sid),split(i.dataset.k));if(!i.dataset.f&&i.src!==d&&!/tcgplayer/.test(d)){i.dataset.f=1;i.src=d}else i.remove()},true);
@@ -701,7 +714,7 @@ const tileOf=k=>{const q=split(k),s=setOf(q.sid),t=foilOf(k);if(/^RC\d/.test(q.n
 /* reverse foil takes the card's type: [deep, mid, light] */
 const HUE={G:['#1f6b2c','#4fb85a','#d4f7b0'],R:['#9c2410','#f0622c','#ffd9a0'],W:['#14539c','#3f9be8','#c4efff'],L:['#a87700','#f5c81f','#fff8b8'],P:['#5b2a8f','#a765d8','#f3cdff'],F:['#7d3f16','#c9783a','#ffdcb0'],D:['#1d2b3f','#4d6a86','#b9d3e2'],M:['#56646e','#a5b5bf','#f4fbff'],Y:['#a32f6c','#ee7fb4','#ffe0f0'],N:['#7a6414','#c2a83c','#cfeef0'],C:['#77716a','#c0bab2','#fffdf6'],T:['#5a6e7a','#a9bcc6','#f2fbff'],E:['#6a6a72','#b4b4be','#ffffff']};
 const typeOf=k=>{const q=split(k);return maps[q.sid]?.get(q.ck)?.t||'C'},hue=k=>{const h=HUE[typeOf(k)]||HUE.C;return `--t1:${h[0]};--t2:${h[1]};--t3:${h[2]}`};
-const foil=k=>{const t=foilOf(k);return t?`<span class="foil ${t}" style="${hue(k)}" data-fk="${esc(k)}" aria-hidden="true"></span><span class="sheen ${t}" style="${hue(k)}" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span>`:''};
+const foil=k=>{const t=foilOf(k);const w=t&&fwOn(k)?' fw':'';return t?`${w?'<span class="fwb" aria-hidden="true"></span>':''}<span class="foil ${t}${w}" style="${hue(k)}" data-fk="${esc(k)}" aria-hidden="true"></span><span class="sheen ${t}${w}" style="${hue(k)}" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span>`:''};
 const tiles={};
 function tile(n){
   if(tiles[n])return tiles[n];const c=document.createElement('canvas'),S=c.width=c.height=256,x=c.getContext('2d');let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647;
@@ -753,17 +766,48 @@ function readFoil(px,W,H,type,e){
   }
   return{data:out,gold,win:[x0/W,y0/H,x1/W,y1/H]};
 }
+/* ---- Legendary Collection reverse holos ----
+   Silver foil border, bursts of tiny dashes over the whole card, and the picture, its frame and the gold bars left plain.
+   Shapes are fractions of the card. A picture of the player's own is left as it is, since it may already show the foil. */
+const fwOn=k=>{const q=split(k);return q.sid==='base6'&&!!q.rev&&!X.links?.[lk(k)]};
+const FWE='4 5 6 7 8 9 10 11 12 14 15 16 17 18 19 20 21 22 23 24 25 27 28 31 32 33 34 35 36 37 38 39 40 41 42 43 44 46 47 48 49 50 51 54 55 56 57 58 59 60 61 62 63 64 66 3 1'.split(' ').filter(n=>!/^(19|64)$/.test(n));
+const FWIN=[.031,.029,.969,.971],FWP={p:[[.083,.102,.918,.527],[.122,.534,.877,.566]],t:[[.082,.224,.926,.56],[.066,.055,.934,.158]],e:[[.031,.15,.969,.73]]};
+const fwKind=k=>{const q=split(k),n=+q.no;return n>=102?'t':n>=100?'e':FWE.includes(q.no)?'v':'p'};
+const fwPlain=(c,v,W,H)=>{for(const [a,b,x,y] of FWP[v==='v'?'p':v])c.rect(a*W,b*H,(x-a)*W,(y-b)*H);if(v==='v'){c.moveTo(.233*W,.092*H);c.ellipse(.135*W,.092*H,.098*W,.066*H,0,0,7)}if(v==='p'||v==='v'){c.moveTo(.913*W,.0715*H);c.ellipse(.88*W,.0715*H,.033*W,.024*H,0,0,7)}};
+/* brightness of every dash, 0 to 1: spokes thrown out from a scatter of centres, broken up at random */
+let fwG=null;function fwGrid(){if(fwG)return fwG;const C=250,D=200;let r=77;const R=()=>(r=(r*16807)%2147483647)/2147483647,pts=[];
+  for(let a=0;a<4;a++)for(let b=0;b<6;b++)pts.push([(a+.5+(R()-.5)*.8)/4,(b+.5+(R()-.5)*.8)/6*1.397,Array.from({length:46},()=>R()),R()*7]);
+  const v=new Float32Array(C*D),z=new Float32Array(C*D);
+  for(let y=0;y<D;y++)for(let x=0;x<C;x++){const X=x/C,Y=y/D*1.397;let p,d=9;for(const q of pts){const e=Math.hypot(X-q[0],Y-q[1])*(.86+.28*q[2][0]);if(e<d){d=e;p=q}}
+    const t=(Math.atan2(Y-p[1],X-p[0])+p[3]+9.42)/6.2832%1*46,i=t|0,f=t-i,s=p[2][i%46]*(1-f)+p[2][(i+1)%46]*f,on=R()<.1+.85*smooth(.3,.78,s)*(d<.012?.4:1);v[y*C+x]=on?.62+R()*.38:R()*.36;z[y*C+x]=R()}
+  return fwG={C,D,v,z}}
+/* silver: the border's pale rainbow speckle. grey: for the card body */
+const fwT={};function fwTex(n,W=750){if(fwT[n+W])return fwT[n+W];const {C,D,v,z}=fwGrid(),H=Math.round(W*88/63),c=document.createElement('canvas'),x=c.getContext('2d'),w=W/C,h=H/D;c.width=W;c.height=H;x.fillStyle=n==='silver'?'#8d9093':'#4a4a4a';x.fillRect(0,0,W,H);
+  for(let j=0;j<D;j++)for(let i=0;i<C;i++){const a=v[j*C+i],b=z[j*C+i];x.fillStyle=n==='silver'?(a>.5?`hsl(${b*360|0} ${b>.62?75:14}% ${76+a*20|0}%)`:`hsl(${b*360|0} ${b>.7?34:8}% ${26+a*105|0}%)`):(a>.5&&b>.84?`hsl(${b*4000%360|0} 80% ${a*80|0}%)`:`hsl(0 0% ${a*100|0}%)`);x.fillRect(i*w,(j+(i%2)*.5)*h,w*.92,h*.86)}
+  return fwT[n+W]=c}
+const fwU={};const fwUrl=(n,c)=>fwU[n]||=`url(${n[0]==='s'&&n!=='silver'?c().toDataURL('image/png'):c().toDataURL('image/jpeg',.88)})`;
+/* small pictures (binder pages, lists and the binder photo) get one flat layer: silver border, see-through specks on the body */
+const fwFlat=v=>fwU['c'+v]||=(()=>{const W=360,H=503,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;const [a,b,e,f]=FWIN,{C,D,v:g,z}=fwGrid();
+  x.save();x.beginPath();x.rect(a*W,b*H,(e-a)*W,(f-b)*H);x.rect(0,0,W,H);fwPlain(x,v,W,H);x.beginPath();x.rect(a*W,b*H,(e-a)*W,(f-b)*H);x.clip();
+  for(let j=0;j<D;j++)for(let i=0;i<C;i++){const k=j*C+i;x.fillStyle=g[k]>.5?`hsla(${40+z[k]*30|0},100%,${74+z[k]*20|0}%,.42)`:`rgba(60,30,10,${(.3-g[k]*.55).toFixed(2)})`;x.fillRect(i*W/C,(j+(i%2)*.5)*H/D,W/C,H/D*.86)}
+  x.globalCompositeOperation='destination-out';x.fillStyle='#000';for(const s of[0]){x.beginPath();fwPlain(x,v,W,H);x.fill()}x.restore();
+  x.save();x.beginPath();x.rect(0,0,W,H);x.rect(a*W,b*H,(e-a)*W,(f-b)*H);x.clip('evenodd');x.drawImage(fwTex('silver'),0,0,W,H);x.restore();return c})();
+const fwSmall=k=>fwOn(k)?`<span class="fws" aria-hidden="true" style="background-image:${fwUrl('s'+fwKind(k),()=>fwFlat(fwKind(k)))}"></span>`:'';
+/* where the foil shows on the big card: the body, never the plain parts, and never through dark ink */
+function fwMask(k,px,W,H){const v=fwKind(k),c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;const [a,b,e,f]=FWIN;x.fillRect(a*W,b*H,(e-a)*W,(f-b)*H);x.globalCompositeOperation='destination-out';x.beginPath();fwPlain(x,v,W,H);x.fill();
+  if(px){const m=x.getImageData(0,0,W,H);for(let i=0;i<W*H;i++){const j=i*4;m.data[j+3]*=.04+.96*smooth(.16,.42,(px[j]*.3+px[j+1]*.59+px[j+2]*.11)/255)}x.putImageData(m,0,0)}return c}
 const masks=new Map();
 async function foilMask(k){
-  const u=smallUrl(k),t=foilOf(k),e=split(k).sid==='evo'?'wc':setOf(split(k).sid)?.e,id=t+u;if(masks.has(id))return masks.get(id);
-  const W=126,H=176,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});let px=null;
-  if(u&&/^https?:$/.test(location.protocol))try{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.src=opt(u,256);await i.decode();x.drawImage(i,0,0,W,H);px=x.getImageData(0,0,W,H).data}catch{px=null}
+  const u=smallUrl(k),t=foilOf(k),e=split(k).sid==='evo'?'wc':setOf(split(k).sid)?.e,fw=fwOn(k),id=t+u+(fw?'fw':'');if(masks.has(id))return masks.get(id);
+  const W=fw?378:126,H=fw?528:176,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});let px=null;
+  if(u&&/^https?:$/.test(location.protocol))try{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.src=opt(fw?bigUrl(k)||u:u,fw?750:256);await i.decode();if(fw){const a=i.naturalWidth,b=i.naturalHeight,s=Math.min(a/63,b/88);x.drawImage(i,(a-s*63)/2,(b-s*88)/2,s*63,s*88,0,0,W,H)}else x.drawImage(i,0,0,W,H);px=x.getImageData(0,0,W,H).data}catch{px=null}
+  if(fw){const v={url:`url(${fwMask(k,px,W,H).toDataURL('image/png')})`,gold:false,read:!!px};masks.set(id,v);return v}
   const r=readFoil(px,W,H,t,e),im=x.createImageData(W,H);im.data.set(r.data);x.putImageData(im,0,0);
   const v={url:`url(${c.toDataURL('image/png')})`,gold:r.gold,read:!!px};if(masks.size>150)masks.delete(masks.keys().next().value);masks.set(id,v);return v;
 }
 async function dress(f){
   if(f.dataset.on)return;f.dataset.on=1;const k=f.dataset.fk,m=await foilMask(k),q=split(k);
-  f.style.setProperty('--m',m.url);f.style.setProperty('--tile',tile(tileOf(k)));if(q.r==='SR'||q.r==='HR')f.classList.add(m.gold?'gold':'rainbow');
+  f.style.setProperty('--m',m.url);if(fwOn(k)){const z=fwUrl('grey',()=>fwTex('grey'));f.style.setProperty('--tile',z);f.nextElementSibling.style.setProperty('--tile',z);const o=f.previousElementSibling;if(o?.classList.contains('fwb')){o.style.setProperty('--sv',fwUrl('silver',()=>fwTex('silver')));o.classList.add('on')}}else f.style.setProperty('--tile',tile(tileOf(k)));if(q.r==='SR'||q.r==='HR')f.classList.add(m.gold?'gold':'rainbow');
   const n=f.nextElementSibling;n.style.setProperty('--m',m.url);if(m.gold&&/SR|HR/.test(q.r))n.classList.add('gold');for(const x of[f,n,n.nextElementSibling])x?.classList.add('on');f.parentElement.classList.add('fx');sway();
 }
 /* One light, eased every frame. A finger, the mouse, the phone's tilt or a slow drift only set where it should head. */
@@ -1658,6 +1702,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[21,'29 December 2026','Legendary Collection reverse holos',['Legendary Collection reverse holos have their firework foil and silver border, with the picture left plain.','They look right in the binder, in slabs and in your binder photo too.','The shop menus show their text again on iPhone.']],
 [20,'29 December 2026','Card corners again',['The top corners of cards in the card list now match the bottom ones.']],
 [19,'29 December 2026','Card shape fixes',['Cards in the card list have proper card corners now, not big round ones.','Double Crisis cards keep their full border when you zoom in.']],
 [18,'29 December 2026','Base Set and Legendary Treasures fixes',['Base Set Unlimited shows real Unlimited cards now, not 1st Edition ones.','Shadowless cards don’t have the 1st Edition stamp any more.','Legendary Treasures holos have the right striped foil, and every Radiant Collection card shines all over.']],
@@ -1917,7 +1962,7 @@ async function phDraw(pages,o,tick){
   pages.forEach((P,i)=>{const X0=m+(i%cols)*(pw+m),Y0=hd+m+Math.floor(i/cols)*(ph+m);c.fillStyle='#083323';phBox(c,X0,Y0,pw,ph,cw*.06);c.fill();
     for(let j=0;j<9;j++){const x=X0+pp+(j%3)*(cw+g),y=Y0+pp+Math.floor(j/3)*(ch+tag+g),k=P[j];c.fillStyle='#ffffff0f';phBox(c,x,y,cw,ch,cw*.045);c.fill();if(k)jobs.push([k,x,y])}});
   let at=0;const work=async()=>{while(at<jobs.length){const [k,x,y]=jobs[at++],q=split(k),i=await phPic(k,n===1);if(o.id!==pho)return;c.save();phBox(c,x,y,cw,ch,cw*.045);c.clip();
-    if(i){c.drawImage(i,x,y,cw,ch);const z=stampAt(k);if(z){const f=i.naturalWidth/600,g=i.naturalHeight/825;c.drawImage(i,z[4]*f,z[5]*g,z[6]*f,z[7]*g,x+z[0]/600*cw,y+z[1]/825*ch,z[2]/600*cw,z[3]/825*ch)}}else{miss++;const s=/^(C|U|R|H)$/.test(q.r)?GR[q.r]:GR.hit,l=c.createLinearGradient(x,y,x+cw,y+ch);l.addColorStop(0,s[0]);l.addColorStop(1,s[1]);c.fillStyle=l;c.fillRect(x,y,cw,ch);c.fillStyle='#fff';c.textAlign='center';c.font=`700 ${Math.round(cw*.1)}px ${F}`;c.fillText(phText(c,q.name,cw*.88),x+cw/2,y+ch/2)}c.restore();
+    if(i){c.drawImage(i,x,y,cw,ch);if(fwOn(k))c.drawImage(fwFlat(fwKind(k)),x,y,cw,ch);const z=stampAt(k);if(z){const f=i.naturalWidth/600,g=i.naturalHeight/825;c.drawImage(i,z[4]*f,z[5]*g,z[6]*f,z[7]*g,x+z[0]/600*cw,y+z[1]/825*ch,z[2]/600*cw,z[3]/825*ch)}}else{miss++;const s=/^(C|U|R|H)$/.test(q.r)?GR[q.r]:GR.hit,l=c.createLinearGradient(x,y,x+cw,y+ch);l.addColorStop(0,s[0]);l.addColorStop(1,s[1]);c.fillStyle=l;c.fillRect(x,y,cw,ch);c.fillStyle='#fff';c.textAlign='center';c.font=`700 ${Math.round(cw*.1)}px ${F}`;c.fillText(phText(c,q.name,cw*.88),x+cw/2,y+ch/2)}c.restore();
     const cnt=S.inv[k]?.n||1,fs=Math.round(cw*.095);if(cnt>1){c.font=`800 ${fs}px ${F}`;const s='×'+cnt,w=c.measureText(s).width+fs;c.fillStyle='#ffd83a';phBox(c,x+cw-w-fs*.3,y+fs*.3,w,fs*1.6,fs*.8);c.fill();c.fillStyle='#1c1626';c.textAlign='center';c.fillText(s,x+cw-w/2-fs*.3,y+fs*1.13)}
     if(tag){c.fillStyle='#ffd83a';c.textAlign='center';c.font=`800 ${Math.round(cw*.1)}px ${F}`;c.fillText(gb(val(k)),x+cw/2,y+ch+tag*.55)}tick()}};
   await Promise.all(Array.from({length:8},work));if(o.id!==pho)return null;
