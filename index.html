@@ -349,6 +349,10 @@ input[type=checkbox]:checked{border-color:var(--glo)!important;background-color:
 /* old scans with the outer border trimmed off: see cropd() */
 .art.cropd,.card .art.cropd,.sw .art.cropd{box-sizing:border-box;object-fit:fill;padding:1.54% 2.3% 1.26%;border:.5px solid #0000;border-image-slice:.5% .7%;border-image-width:1.7% 3% 1.5%;border-image-repeat:stretch;background-size:100% 100%;background-origin:border-box;background-repeat:no-repeat}
 .sw .art.cropd{border-width:0}
+
+/* full scans with a hair of white round the edge: see rimmed() */
+.art.rimmed{clip-path:inset(.55% round 4.7%/3.37%);transform:scale(1.0112);object-fit:fill}
+:is(.card,.cd,.sw).pic:has(>.art.rimmed){background:none!important}
 </style>
 <nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="market">Market</button><button data-t="binder">Binder</button><button data-t="battle">Battle</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="in"></div></div>
@@ -805,12 +809,14 @@ const side=k=>/ (BREAK|LEGEND)( \(.*\))?$/.test(split(k).name),sd=k=>side(k)?' s
 /* Some old Japanese cards only have scans with the outer part of the border trimmed off, which makes the card look zoomed in.
    They're the only ones narrower than a card. They sit in a little from the edge, and the border carries on out from there. */
 const cropd=i=>/tcgplayer-cdn|\/cards\/t\//.test(i.src)&&i.naturalWidth>0&&i.naturalWidth/i.naturalHeight<.706&&i.naturalWidth/i.naturalHeight>.66;
-const upright=(c,i,x,y,w,h)=>{if(cropd(i)){const W=i.naturalWidth,H=i.naturalHeight,X=[0,.007*W,.993*W,W],Y=[0,.005*H,.995*H,H],A=[0,.023*w,.977*w,w],B=[0,.011*h,.991*h,h];
+/* Shop scans that show the whole card often have a hair of white paper round it, up to 3 px in 1000. Show them from just inside that. */
+const rimmed=i=>{const r=i.naturalWidth/i.naturalHeight;return !/pokemontcg|scrydex|githubusercontent|\/cards\/[ps]\//.test(i.src)&&r>.69&&r<.74&&!cropd(i)};
+const upright=(c,i,x,y,w,h)=>{if(rimmed(i)){const W=i.naturalWidth,H=i.naturalHeight;c.drawImage(i,W*.0055,H*.0055,W*.989,H*.989,x,y,w,h);return}if(cropd(i)){const W=i.naturalWidth,H=i.naturalHeight,X=[0,.007*W,.993*W,W],Y=[0,.005*H,.995*H,H],A=[0,.023*w,.977*w,w],B=[0,.011*h,.991*h,h];
   for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(a!==1||b!==1)c.drawImage(i,X[a],Y[b],X[a+1]-X[a],Y[b+1]-Y[b],x+A[a],y+B[b],A[a+1]-A[a]+.5,B[b+1]-B[b]+.5);c.drawImage(i,x+A[1],y+B[1],A[2]-A[1],B[2]-B[1]);return}if(i.naturalWidth>i.naturalHeight*1.1){c.save();c.translate(x,y+h);c.rotate(-Math.PI/2);c.drawImage(i,0,0,h,w);c.restore()}else c.drawImage(i,x,y,w,h)};
 const pic=(k,big)=>{const sm=smallUrl(k),u=big?bigUrl(k):sm,at=`referrerpolicy="no-referrer" decoding="async" data-k="${esc(k)}"`;if(!u)return '';
   if(!big)return `<img class="art" src="${esc(opt(u,256))}" alt="${esc(split(k).name)}" loading="lazy" ${at}>${noStamp(k,opt(u,256))}${fwSmall(k)}`;
   return `${sm&&sm!==u?`<img class="art" src="${esc(opt(sm,256))}" alt="" ${at}>`:''}<img class="art${split(k).sid==='dc1'&&!X.links?.[lk(k)]?' trim':''}" src="${esc(opt(u,750))}" alt="" fetchpriority="high" ${at}>${noStamp(k,opt(u,750),opt(sm,256))}${foil(k)}`};
-document.addEventListener('load',e=>{if(!e.target.matches?.('img.art'))return;const p=e.target.parentElement,im=e.target;if(im.naturalWidth>im.naturalHeight*1.1&&side(im.dataset.k))im.classList.add('ls');const js=setOf(split(im.dataset.k).sid);if(cropd(im)&&(js?.jp||js?.jq)){im.classList.add('cropd');im.style.borderImageSource=im.style.backgroundImage=`url('${im.currentSrc||im.src}')`}p.classList.add('pic');const f=p.querySelector('.foil');if(f)dress(f)},true);
+document.addEventListener('load',e=>{if(!e.target.matches?.('img.art'))return;const p=e.target.parentElement,im=e.target;if(im.naturalWidth>im.naturalHeight*1.1&&side(im.dataset.k))im.classList.add('ls');const js=setOf(split(im.dataset.k).sid);if(cropd(im)&&(js?.jp||js?.jq)){im.classList.add('cropd');im.style.borderImageSource=im.style.backgroundImage=`url('${im.currentSrc||im.src}')`}if(rimmed(im)&&!im.classList.contains('trim'))im.classList.add('rimmed');p.classList.add('pic');const f=p.querySelector('.foil');if(f)dress(f)},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('img.art'))return;const d=cardUrl(setOf(split(i.dataset.k).sid),split(i.dataset.k));if(!i.dataset.f&&i.src!==d&&!/tcgplayer/.test(d)){i.dataset.f=1;i.src=d}else i.remove()},true);
 /* ---- foil ----
    Works out from a card's own picture where its foil would sit:
@@ -1848,6 +1854,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[32,'30 December 2026','No more white outline',['Cards no longer have a thin white line round the edge or white in the corners. It was in the scans, mostly Japanese Black & White, XY and Sun & Moon cards.']],
 [31,'30 December 2026','Everyone starts with £500',['The custom starting amount has been removed due to Georgia Sharp. Every new run starts with £500.']],
 [30,'30 December 2026','Cleaner packs and card borders',['Packs are cut out properly now, with no white edges, shadows or halos round them.','The hang hole on Japanese packs is a real hole, so you can see the background through it.','Older Japanese cards have their full border back and don’t look zoomed in any more. That goes for packs, the binder, slabs, the market and your binder photo.']],
 [29,'30 December 2026','Swipe through your pack',['Your cards come out as a pile. Swipe the top one away in any direction to get to the next.','Drag slowly and you can see the card underneath, so you can slide the second to last card off your hit as slowly as you like.','Hits don’t come up face down any more.','What’s new pops up by itself after an update now. The full list is in Ledger.']],
