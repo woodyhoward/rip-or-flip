@@ -406,6 +406,9 @@ input[type=checkbox]:checked{border-color:var(--glo)!important;background-color:
 .prf{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:calc(100% - 28px);margin:14px 14px 0;padding:10px 14px;text-align:left;border-radius:14px}.prf span{font-size:15px}.prf b{grid-row:span 2;font-size:22px;overflow-wrap:anywhere}.prf small{color:var(--dim)}
 .prb{padding:10px 28px 0}.prb p{display:flex;justify-content:space-between;gap:14px;margin:0 0 7px;font-size:14px}.prb p.sm{display:block;font-size:13px;margin-top:9px}.prb .tot{border-top:1px solid #ffffff30;padding-top:7px}
 #htm{flex:none}
+/* Japanese backs. The old one is a scan with a sliver of white round it */
+.rc i.jbo img{transform:scale(1.03)}.rc i.jbn img{transform:scale(1.008)}.rc i.jbo.rl{background:#10195a}.rc i.jbn.rl{background:#c9b72c}
+.bc i.jbo{background-size:103% 103%;background-color:#10195a}.bc i.jbn{background-size:101% 101%}
 </style>
 <nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="market">Market</button><button data-t="binder">Binder</button><button data-t="battle">Battle</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="in"></div></div>
@@ -1612,6 +1615,10 @@ function pull(id,count){
 }
 /* the real card back, linked from the official card game site and asked for as the game starts. The drawn one shows if it can't load. */
 const CBACK='https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg',cback=new Image();cback.referrerPolicy='no-referrer';cback.src=CBACK;
+/* Japan had its own back from 1996, "Pocket Monsters Card Game", until Pokémon VS came out on 19 July 2001. Every Japanese card since has the gold-edged one. */
+const JBACK={o:'https://archives.bulbagarden.net/media/upload/1/11/JPCardback.jpg',n:'https://archives.bulbagarden.net/media/upload/2/2a/TCG_Card_Back_Japanese.jpg'},
+ backOf=s=>!jpOf(s)?['',CBACK]:s.yr<=2001&&!/VS|web/.test(s.name)?['jbo',JBACK.o]:['jbn',JBACK.n];
+let jbGot=false;const jbWarm=()=>{if(jbGot||!jpOn)return;jbGot=true;for(const u of Object.values(JBACK))warm(u,384)};setTimeout(jbWarm,2500);
 /* ---- pack opening. The pack shakes, tears and the cards slide up, then it waits there until their pictures have arrived.
    The cards are already saved by now, so leaving part way through loses nothing. ---- */
 function ripOpen(s,cards,many,next){
@@ -1619,7 +1626,7 @@ function ripOpen(s,cards,many,next){
   const jobs=[...new Set(cards.map(x=>smallUrl(x.k)))].map(u=>warm(u,256));if(!many)for(const x of cards.slice(0,3)){x.w=1;jobs.push(warm(bigUrl(x.k),750))}
   const all=jobs.filter(Boolean);let n=0,over=false,here=true;
   O.hidden=false;document.body.style.overflow='hidden';O.scrollTop=0;$('toast').hidden=true;
-  IN.innerHTML=`<div class="rip" style="--a:${s.col[0]};--b:${s.col[1]}"><div class="rc">${`<i><b>RF</b><img src="${CBACK}" alt="" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rl')" onerror="this.remove()"></i>`.repeat(5)}</div><div class="rb"></div><div class="rt"></div><u></u></div><p id="ripm" role="status">${many?'Opening your packs':'Opening your pack'}</p><div class="rbar" hidden><i></i></div><button id="ripx">Skip</button>`;
+  IN.innerHTML=`<div class="rip" style="--a:${s.col[0]};--b:${s.col[1]}"><div class="rc">${`<i class="${backOf(s)[0]}"><b>RF</b><img src="${backOf(s)[1]}" alt="" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rl')" onerror="this.remove()"></i>`.repeat(5)}</div><div class="rb"></div><div class="rt"></div><u></u></div><p id="ripm" role="status">${many?'Opening your packs':'Opening your pack'}</p><div class="rbar" hidden><i></i></div><button id="ripx">Skip</button>`;
   const R=IN.querySelector('.rip'),bar=IN.querySelector('.rbar'),top=pack.cloneNode(true);R.querySelector('.rb').append(pack);R.querySelector('.rt').append(top);
   for(const w of[pack,top]){const i=w.querySelector('img.pa');if(i&&i.complete&&i.naturalWidth)w.classList.add('on')}
   const tick=()=>{n++;if(here)bar.firstElementChild.style.width=n/all.length*100+'%'};all.forEach(p=>p.then(tick));
@@ -1865,7 +1872,7 @@ function asGuest(m){
 function bGo(){if(!B?.host||B.p.length<2)return;B.gn=(B.gn||0)+1;B.g={s:crypto.getRandomValues(new Int32Array(1))[0],k:Math.floor(Date.now()/TICK)*TICK,n:B.gn,p:B.p.map(p=>[p.id,p.n]),c:B.c};tell();bPlay()}
 /* ---- screens ---- */
 const bNote=t=>{const e=$('bnote');if(e)e.textContent=t};
-const bCard=x=>{const q=split(x.k);return `<button class="bc" data-pv="${esc(x.k)}" data-u="${x.u}" aria-label="${esc(q.name)}, ${bGb(x.u)}"><span class="card${sd(x.k)}" style="--g:${grad(q.r)}"><span class="big">${esc(q.name)}</span>${pic(x.k)}</span><i style="background-image:url(${CBACK})"></i><small>${bGb(x.u)}</small></button>`};
+const bCard=x=>{const q=split(x.k);return `<button class="bc" data-pv="${esc(x.k)}" data-u="${x.u}" aria-label="${esc(q.name)}, ${bGb(x.u)}"><span class="card${sd(x.k)}" style="--g:${grad(q.r)}"><span class="big">${esc(q.name)}</span>${pic(x.k)}</span><i class="${backOf(setOf(q.sid))[0]}" style="background-image:url(${backOf(setOf(q.sid))[1]})"></i><small>${bGb(x.u)}</small></button>`};
 let bUp='';
 function battle(force){
   const R=$('bat');if(!force&&R.childElementCount&&bUp===(B?.st||'home'))return;bUp=B?.st||'home';if(B?.st==='play'||B?.st==='done')return;
@@ -1910,6 +1917,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[39,'31 December 2026','Japanese card backs',['Japanese cards now have Japanese backs when you open packs and battle. Sets from 1996 to early 2001 have the old Pocket Monsters Card Game back, and everything after has the gold-edged one.']],
 [38,'31 December 2026','Japanese prices fixed',['More than 1,800 Japanese cards had placeholder prices. They now use real sales wherever there are any, so the Umbreon VMAX from Eevee Heroes is about £1,600 instead of £18.','Japanese cards that hardly ever sell are estimated from the English version, and say est. in the price list.','Japanese packs and boxes with estimated prices have moved to match. Full art trainers in The Best of XY are proper hits now, not commons.']],
 [37,'31 December 2026','Shop profit',['Your shop now shows its profit under the sign, with today’s next to it. Tap it to see where it came from: packs you ordered in, your own things and card show tables.','The till says how much you made on each sale, and card shows take off what your packs cost.','It counts from now on, because the game didn’t keep track of costs before.']],
 [36,'31 December 2026','Japanese Gyarados fixed',['The two Gyarados in Japanese Holon Phantom had each other’s pictures. The gold star now shows the red one.']],
@@ -2236,7 +2244,7 @@ $('chips').insertAdjacentHTML('beforebegin','<div class="seg" id="lang" role="gr
 function eras(){const v=$('se').value,E=[...new Set(sets.filter(s=>!s.pro&&inL(s)).map(s=>s.era))];$('se').innerHTML='<option value="">All eras</option>'+E.map(e=>`<option value="${esc(e)}">${esc(e.replace(/^Japanese /,''))}</option>`).join('');$('se').value=E.includes(v)?v:'';
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='jp')===jpOn));
   const T=['',...(jpOn?['box','dlx','promo']:[...$('st').options].map(o=>o.value).filter(v=>v&&v!=='dlx'))];document.querySelectorAll('#chips button').forEach(b=>b.hidden=!T.includes(b.dataset.ct));if(!T.includes($('st').value))$('st').value=''}
-$('lang').onclick=e=>{const b=e.target.closest('button');if(!b||(b.dataset.lang==='jp')===jpOn)return;jpOn=b.dataset.lang==='jp';store('rf-lang',jpOn?'jp':'en');eras();shop()};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b||(b.dataset.lang==='jp')===jpOn)return;jpOn=b.dataset.lang==='jp';store('rf-lang',jpOn?'jp':'en');jbWarm();eras();shop()};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('st').value=b.dataset.ct;$('st').dispatchEvent(new Event('change',{bubbles:true}));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 let heroH='';
 function front(){
