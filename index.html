@@ -402,6 +402,10 @@ input[type=checkbox]:checked{border-color:var(--glo)!important;background-color:
 #sshow h2{margin-bottom:6px}#sshow label,#sself label,.vsn{margin-top:12px}.hall{margin-top:14px}
 /* old English scans: see cropE() */
 .art.cropd.crope,.card .art.cropd.crope,.sw .art.cropd.crope{padding:1.61% 1.8% 1.96%;border-image-width:1.6% 2.3% 1.9%}.crope~.nost{left:1.8%;top:1.15%;width:96.4%;height:97.45%;aspect-ratio:auto;transform:none}
+/* shop profit */
+.prf{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:calc(100% - 28px);margin:14px 14px 0;padding:10px 14px;text-align:left;border-radius:14px}.prf span{font-size:15px}.prf b{grid-row:span 2;font-size:22px;overflow-wrap:anywhere}.prf small{color:var(--dim)}
+.prb{padding:10px 28px 0}.prb p{display:flex;justify-content:space-between;gap:14px;margin:0 0 7px;font-size:14px}.prb p.sm{display:block;font-size:13px;margin-top:9px}.prb .tot{border-top:1px solid #ffffff30;padding-top:7px}
+#htm{flex:none}
 </style>
 <nav id="nav" aria-label="Sections"><button data-t="shop">Shop</button><button data-t="market">Market</button><button data-t="binder">Binder</button><button data-t="battle">Battle</button><button data-t="prices">Prices</button><button data-t="ledger">Ledger</button></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="in"></div></div>
@@ -1581,7 +1585,7 @@ function plist(){
 function ledger(){
   if(lbOn)return lbView();lbView();
   const w=r2(S.cash+holdings()),p=r2(w-S.start);$('lh').textContent=p>=0?`Up ${gb(p)} on your ${gb(S.start)}`:`Down ${gb(-p)} on your ${gb(S.start)}`;
-  $('kpi').innerHTML=[['Packs opened',S.opened],['Spent on packs',gb(S.spent)],['Spent on market cards',gb(S.mkt||0)],['Made from sales',gb(S.sold)],['Net worth',gb(w)],['Cards graded',S.graded||0],['10s',S.tens||0],['Black Labels',S.blacks||0],['Grading fees',gb(S.gradeFees||0)]].map(x=>`<div><span class="big">${x[1]}</span><p class="sm dim">${x[0]}</p></div>`).join('');
+  $('kpi').innerHTML=[['Packs opened',S.opened],['Spent on packs',gb(S.spent)],['Spent on market cards',gb(S.mkt||0)],['Made from sales',gb(S.sold)],...(S.shp?[['Shop profit',(v=>v<0?'−'+gb(-v):gb(v))(shopProfit())]]:[]),['Net worth',gb(w)],['Cards graded',S.graded||0],['10s',S.tens||0],['Black Labels',S.blacks||0],['Grading fees',gb(S.gradeFees||0)]].map(x=>`<div><span class="big">${x[1]}</span><p class="sm dim">${x[0]}</p></div>`).join('');
   $('best').innerHTML=S.best.length?S.best.map(b=>`<li class="it">${thumb(b.k)}<div><b>${esc(split(b.k).name)}</b><small>${face(b.k)}</small></div><div class="v">${gb(b.v)}</div></li>`).join(''):'<li class="dim">Open a pack to start the list.</li>';
   chart();
 }
@@ -1906,6 +1910,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[37,'31 December 2026','Shop profit',['Your shop now shows its profit under the sign, with today’s next to it. Tap it to see where it came from: packs you ordered in, your own things and card show tables.','The till says how much you made on each sale, and card shows take off what your packs cost.','It counts from now on, because the game didn’t keep track of costs before.']],
 [36,'31 December 2026','Japanese Gyarados fixed',['The two Gyarados in Japanese Holon Phantom had each other’s pictures. The gold star now shows the red one.']],
 [35,'31 December 2026','Zoomed in cards fixed',['Older English cards, like Latios ex from Dragon Frontiers, no longer look zoomed in when you open them up. They have their full border back.']],
 [34,'31 December 2026','Stall fixes',['Cards and slabs are the right shape again when you’re choosing what goes on your stall, and on other people’s stalls at shows.']],
@@ -2272,7 +2277,7 @@ function nameAsk(edit){
 function shopTop(){
   const s=S.shp,l=lvS(),nx=LVS[l+1],now=Date.now();
   $('myf').hidden=!s||sv==='show'&&!!(s.sh||hplan);if(s){$('myf').style.setProperty('--shc',shCol());
-    part('myf',`<div class="awn"></div><button class="sgn" data-h="sign" aria-label="${esc(s.n)}. Change your sign">${esc(s.n)}</button><div class="lvb"><p><b>${LVS[l][1]}</b><span>${nx?`${gb(Math.floor(s.tk))} of ${gh(nx[0])} to ${nx[1]}`.replace(/\.00/g,''):'As big as it gets'}</span></p><i style="--p:${nx?Math.min(100,(s.tk-LVS[l][0])/(nx[0]-LVS[l][0])*100):100}%"></i></div>`)}
+    part('myf',`<div class="awn"></div><button class="sgn" data-h="sign" aria-label="${esc(s.n)}. Change your sign">${esc(s.n)}</button><div class="lvb"><p><b>${LVS[l][1]}</b><span>${nx?`${gb(Math.floor(s.tk))} of ${gh(nx[0])} to ${nx[1]}`.replace(/\.00/g,''):'As big as it gets'}</span></p><i style="--p:${nx?Math.min(100,(s.tk-LVS[l][0])/(nx[0]-LVS[l][0])*100):100}%"></i></div>${profBox()}`)}
   const on=s?.sh&&!s.sh.fin;document.querySelectorAll('#ssw button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sv===sv);if(b.dataset.sv==='show')b.textContent=on?'At the show':'Card shows'});
   $('sbuy').hidden=sv!=='buy';$('sself').hidden=sv!=='shelf';$('sshow').hidden=sv!=='show';
   if(sv==='shelf')shelves();else if(sv==='show')showView();return sv!=='buy';
@@ -2324,9 +2329,16 @@ function editSheet(u){
 function shelfOff(u){
   const s=S.shp,x=s.st.find(x=>x.u===u);if(!x)return;s.st=s.st.filter(z=>z!==x);if(!goodY(x.y,x.k)&&!x.o||!x.n)return done(false);
   if(x.o){for(let i=0;i<x.n;i++)if(x.y==='pack')S.stash[x.k]=(S.stash[x.k]||0)+1;else{const j=(s.bad||[]).indexOf(x.k);if(j>=0)s.bad.splice(j,1);(S.box=S.box||[]).push({u:newU(),k:x.k,p:0,b:j>=0?1:0})}done();return toast('Back with the rest of your sealed things.')}
-  const b=r2(x.c*x.n*.9);S.cash=r2(S.cash+b);S.sold=r2(S.sold+b);done();toast(`Sent back. You got ${gb(b)}.`);
+  const b=r2(x.c*x.n*.9);S.cash=r2(S.cash+b);S.sold=r2(S.sold+b);jot('r',r2(x.c*x.n-b));done();toast(`Sent back. You got ${gb(b)}.`);
 }
-const takings=v=>{const s=S.shp,a=lvS();s.tk=r2(s.tk+v);S.cash=r2(S.cash+v);S.sold=r2(S.sold+v);const b=lvS();if(b>a)setTimeout(()=>toast(`Your shop is now a ${LVS[b][1].toLowerCase()}. You’ve got ${SLT[b]} shelves${SHOWS.some(z=>z.lv===b)?', and a bigger card show will have you':''}.`),1500)};
+/* the shop's books. S.shp.pf = {t taken on ordered stock, c what that stock cost, o taken on the player's own things, f table fees, r lost sending stock back, b takings from before this was counted, d the day, dp that day's profit} */
+const books=()=>{const s=S.shp,f=s.pf||={t:0,c:0,o:0,f:0,r:0,b:s.tk||0,d:'',dp:0},d=new Date().toDateString();if(f.d!==d){f.d=d;f.dp=0}return f},shopProfit=()=>{const f=books();return r2(f.t+f.o-f.c-f.f-f.r)},
+ jot=(k,v,cost=0)=>{const f=books();f[k]=r2(f[k]+v);f.c=r2(f.c+cost);f.dp=r2(f.dp+(k==='f'||k==='r'?-v:v)-cost)},pm=v=>(v<0?'−':v>0?'+':'')+gb(Math.abs(v));
+let prfO=false;
+const profBox=()=>{const f=books(),p=shopProfit(),L=[f.t||f.c?['Taken on packs you ordered in',f.t]:0,f.c?['What those packs cost you',-f.c]:0,f.o?['Your own cards and packs sold',f.o]:0,f.f?['Tables at card shows',-f.f]:0,f.r?['Lost sending packs back',-f.r]:0].filter(Boolean);
+  return `<button class="prf" data-h="prf" aria-expanded="${prfO}"><span>Shop profit</span><b class="${p<0?'gdn':'gup'}">${pm(p)}</b><small>${pm(f.dp)} today</small></button>${prfO?`<div class="prb">${L.length?L.map(([n,v])=>`<p><span>${n}</span><b>${v<0?'−':''}${gb(Math.abs(v))}</b></p>`).join('')+`<p class="tot"><span>Profit</span><b>${pm(p)}</b></p>`:'<p>Nothing sold yet. This fills in with your first sale.</p>'}${f.o?'<p class="sm dim">Your own things count in full, because you paid for them outside the shop.</p>':''}${f.b?`<p class="sm dim">Counted from the day this was added. The ${gb(f.b)} you took before that isn’t in here.</p>`:''}</div>`:''}`};
+/* cost is what ordered stock cost to get in. Leave it out for the player's own things */
+const takings=(v,cost)=>{const s=S.shp;jot(cost===undefined?'o':'t',v,cost);const a=lvS();s.tk=r2(s.tk+v);S.cash=r2(S.cash+v);S.sold=r2(S.sold+v);const b=lvS();if(b>a)setTimeout(()=>toast(`Your shop is now a ${LVS[b][1].toLowerCase()}. You’ve got ${SLT[b]} shelves${SHOWS.some(z=>z.lv===b)?', and a bigger card show will have you':''}.`),1500)};
 /* everyone who'd have walked in by now */
 const FOLK2=['A dad and his son','A kid with birthday money','Someone on their lunch break','A regular','A collector','Two mates','A student','Someone’s nan','A tourist'];
 function customers(now=Date.now()){
@@ -2336,7 +2348,7 @@ function customers(now=Date.now()){
     s.nx+=rnd(.5,1.5)*(now-t>9e4?12e4:21e3)/(1+l*.18);const bud=13*1.5**l*Math.exp(1.05*gauss());
     for(let j=0;j<2&&A.length;j++){const x=A.splice(Math.floor(Math.random()*A.length),1)[0],f=rateOf(x.y,x.k),w=f*Math.min(1.4,Math.exp((x.y==='box'?-.03:.02)+.12*gauss()));
       if(x.p>bud)continue;if(x.p>w){if(x.p>f)x.sk=(x.sk||0)+1;continue}
-      const n=Math.min(x.n,1+(Math.random()<.45?Math.floor(Math.random()*Math.min(4,bud/x.p)):0)),v=r2(x.p*n);x.n-=n;x.sk=0;takings(v);sold+=v;s.lg=[{t,m:`${any(FOLK2)} bought ${n>1?n+' × ':''}${wares(x.y,x.k).n} for ${gb(v)}.`},...s.lg].slice(0,8);if(x.o&&x.y==='box'){const i=(s.bad||[]).indexOf(x.k);if(i>=0)s.bad.splice(i,1)}break}
+      const n=Math.min(x.n,1+(Math.random()<.45?Math.floor(Math.random()*Math.min(4,bud/x.p)):0)),v=r2(x.p*n);x.n-=n;x.sk=0;takings(v,x.o?undefined:r2(x.c*n));sold+=v;s.lg=[{t,m:`${any(FOLK2)} bought ${n>1?n+' × ':''}${wares(x.y,x.k).n} for ${gb(v)}.${x.o?'':v>=x.c*n?` You made ${gb(r2(v-x.c*n))}.`:` You lost ${gb(r2(x.c*n-v))}.`}`},...s.lg].slice(0,8);if(x.o&&x.y==='box'){const i=(s.bad||[]).indexOf(x.k);if(i>=0)s.bad.splice(i,1)}break}
   }
   return r2(sold);
 }
@@ -2358,7 +2370,7 @@ const hTime=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+
 const stallTips=()=>`<div class="tips">${ROWS.map(r=>`<p class="sm"><b>${r[0]}.</b> ${r[1]}</p>`).join('')}</div>`;
 function showView(){
   const s=S.shp;if(!s)return;if(hpick!==null)return pickList();const z=s.sh,d=z&&showOf(z.id);
-  if(hfin)return part('sshow',`<div class="box fin"><h2>${esc(showOf(hfin.id).n)}: packed up</h2><p class="big2 ${hfin.net>=0?'gup':'gdn'}">${hfin.net>=0?'+':'−'}${gb(Math.abs(hfin.net))}</p><p>You sold ${hfin.s} thing${hfin.s===1?'':'s'} for ${gb(hfin.c)}, less the ${gb(showOf(hfin.id).fee)} table fee.</p>${hfin.b?`<p>You also spent ${gb(hfin.b)} at other stalls.</p>`:''}<p class="dim">${hfin.p} people stopped at your stall.${hfin.s?'':' Try prices nearer to what things are worth, or cheaper things on the front of the table.'}</p><button class="go" data-h="fin">Back to card shows</button></div>`);
+  if(hfin)return part('sshow',`<div class="box fin"><h2>${esc(showOf(hfin.id).n)}: packed up</h2><p class="big2 ${hfin.net>=0?'gup':'gdn'}">${hfin.net>=0?'+':'−'}${gb(Math.abs(hfin.net))}</p><p>You sold ${hfin.s} thing${hfin.s===1?'':'s'} for ${gb(hfin.c)}, less the ${gb(showOf(hfin.id).fee)} table fee${hfin.k?` and ${gb(hfin.k)} for the packs you’d ordered in`:''}.</p>${hfin.b?`<p>You also spent ${gb(hfin.b)} at other stalls.</p>`:''}<p class="dim">${hfin.p} people stopped at your stall.${hfin.s?'':' Try prices nearer to what things are worth, or cheaper things on the front of the table.'}</p><button class="go" data-h="fin">Back to card shows</button></div>`);
   if(z){
     if(!$('hbody'))$('sshow')._h=null;
     part('sshow',`<div class="hhd"><div><h2>${esc(d.n)}</h2><p class="dim" id="hst"></p></div><b id="htm"></b></div><div class="seg" role="group" aria-label="At the show"><button data-h="hv~stall" id="hv1">My stall</button><button data-h="hv~look" id="hv2">Look round</button></div><div id="hbody"><div id="hoff"></div><div id="hmain"></div><div id="hlog"></div></div>`);
@@ -2373,7 +2385,7 @@ function showView(){
 }
 const moveBar=()=>hmove>=0?`<p class="mvn" role="status">Now tap where you want it. <button data-h="nomove">Never mind</button></p>`:'';
 function hTick(){
-  const z=S.shp?.sh;if(z){const n=Date.now();if($('htm'))$('htm').textContent=hTime(z.end-n);if($('hst')){const m=`${gb(z.c)} taken, ${z.ppl} ${z.ppl===1?'visitor':'visitors'}`;if($('hst').textContent!==m)$('hst').textContent=m}}
+  const z=S.shp?.sh;if(z){const n=Date.now();if($('htm'))$('htm').textContent=hTime(z.end-n);if($('hst')){const np=r2(z.c-(z.k||0)-showOf(z.id).fee),m=`${gb(z.c)} taken, ${pm(np)} after costs, ${z.ppl} ${z.ppl===1?'visitor':'visitors'}`;if($('hst').textContent!==m)$('hst').textContent=m}}
   document.querySelectorAll('[data-cd]').forEach(e=>{const w=(S.shp.cd[e.dataset.cd]||0)-Date.now();if(w<=0){if(e.isConnected&&!z&&sv==='show'&&!hplan&&hpick===null)showView()}else e.textContent=hTime(w)});
 }
 /* ---- choosing what goes on a spot ---- */
@@ -2428,12 +2440,12 @@ function vHag(j){
 /* ---- running a show ---- */
 function showStart(){
   const s=S.shp,d=showOf(hplan);if(!d||s.sh||d.lv>lvS()||S.cash<d.fee||(s.cd[d.id]||0)>Date.now()||!Object.keys(stallNow()).some(i=>spotOk(+i,d.co)))return;const n=Date.now();
-  S.cash=r2(S.cash-d.fee);S.spent=r2(S.spent+d.fee);s.sh={id:d.id,t0:n,end:n+d.min*6e4,nx:n+4e3,ppl:0,c:0,s:0,b:0,off:[],lg:[],v:vendors(d)};s.cd[d.id]=n+(d.min+d.rest)*6e4;hplan='';hv='stall';hopen=-1;hmove=-1;done();scrollTo(0,0);
+  S.cash=r2(S.cash-d.fee);S.spent=r2(S.spent+d.fee);jot('f',d.fee);s.sh={id:d.id,t0:n,end:n+d.min*6e4,nx:n+4e3,ppl:0,c:0,s:0,b:0,off:[],lg:[],v:vendors(d)};s.cd[d.id]=n+(d.min+d.rest)*6e4;hplan='';hv='stall';hopen=-1;hmove=-1;done();scrollTo(0,0);
 }
 /* take one off the stall and hand it over */
 function stallSold(i,x,who,p){
-  const s=S.shp,z=s.sh;let n=1,bad=0;if(x.y==='shelf'){const e=s.st.find(e=>e.u===x.k);if(!e?.n)return;e.n--}else{const c=takeOut(x.y,x.k);if(!c)return;bad=x.y==='box'&&c.b}
-  const g=s.g[i];if(g&&--g.n<1)delete s.g[i];const got=bad?r2(p*.45):p;takings(got);z.c=r2(z.c+got);z.s++;const m=bad?`${who} spotted the seal on your ${x.t.n} had been stuck back down, so you only got ${gb(got)}.`:`${who} bought your ${x.t.n} for ${gb(got)}.`;z.lg=[m,...z.lg].slice(0,10);return m;
+  const s=S.shp,z=s.sh;let n=1,bad=0,co;if(x.y==='shelf'){const e=s.st.find(e=>e.u===x.k);if(!e?.n)return;e.n--;if(!e.o)co=e.c}else{const c=takeOut(x.y,x.k);if(!c)return;bad=x.y==='box'&&c.b}
+  const g=s.g[i];if(g&&--g.n<1)delete s.g[i];const got=bad?r2(p*.45):p;takings(got,co);z.k=r2((z.k||0)+(co||0));z.c=r2(z.c+got);z.s++;const m=bad?`${who} spotted the seal on your ${x.t.n} had been stuck back down, so you only got ${gb(got)}.`:`${who} bought your ${x.t.n} for ${gb(got)}.`;z.lg=[m,...z.lg].slice(0,10);return m;
 }
 function showRun(now=Date.now()){
   const s=S.shp,z=s?.sh;if(!z)return false;const d=showOf(z.id);let ch=false,msg='';
@@ -2446,7 +2458,7 @@ function showRun(now=Date.now()){
     if(w>=x.p){msg=stallSold(i,x,who,x.p)||msg;z.off=z.off.filter(o=>gOwn(o.y,o.k)>0);continue}
     if(w>=x.p*.6&&Math.random()<.85&&now-t<4e4&&z.off.length<3&&!z.off.some(o=>o.k===x.k)){const p=r2(w*rnd(.9,.98));z.off.push({u:newU(),s:who,y:x.y,k:x.k,t:x.t.n,i,p,w,a:x.p,x:now+5e4});msg=`${who} offered ${gb(p)} for your ${x.t.n}.`}
   }
-  if(now>=z.end){hfin={id:z.id,c:z.c,s:z.s,b:z.b,p:z.ppl,net:r2(z.c-d.fee)};s.sh=null;ch=true;hopen=-1;hmove=-1;if(!(tab==='shop'&&sv==='show')){msg='';toast(`${d.n} is over. You took ${gb(hfin.c)}.`)}}
+  if(now>=z.end){hfin={id:z.id,c:z.c,s:z.s,b:z.b,p:z.ppl,k:z.k||0,net:r2(z.c-d.fee-(z.k||0))};s.sh=null;ch=true;hopen=-1;hmove=-1;if(!(tab==='shop'&&sv==='show')){msg='';toast(`${d.n} is over. You took ${gb(hfin.c)}.`)}}
   return ch&&{msg};
 }
 function offAns(u,act,v){
@@ -2467,6 +2479,7 @@ $('ssw').onclick=e=>{const v=e.target.dataset.sv;if(!v||v===sv)return;sv=v;sadd=
 document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled||!S.shp)return;const [c,...R]=b.dataset.h.split('~'),a=R[0],P=()=>{$('pv').hidden=true},top=()=>scrollTo(0,0);
   if(c==='sign')nameAsk(true);else if(c==='add'){sadd=a;sq2='';slim2=24;shopTop();top()}else if(c==='back'){sadd='';sq2='';shopTop();top()}else if(c==='lang'){sjp=a==='jp';slim2=24;stockList()}else if(c==='more'){slim2+=24;hpick!==null?pickList():stockList()}
   else if(c==='fillall')fillAll();else if(c==='put')putSheet(a,R.slice(2).join('~'),+R[1]);else if(c==='edit'){const x=S.shp.st.find(x=>x.u===a);if(x)x.n?editSheet(a):editSheet(a)}else if(c==='fill'){P();const x=S.shp.st.find(x=>x.u===a);if(x)putSheet(x.y,x.k,x.o,0,x.p,a)}else if(c==='off'){P();shelfOff(a)}
+  else if(c==='prf'){prfO=!prfO;shopTop()}
   else if(c==='plan'){hplan=a;hmove=-1;shopTop();top()}else if(c==='unplan'){hplan='';hmove=-1;shopTop();top()}else if(c==='start')showStart();else if(c==='fin'){hfin=null;showView();top()}else if(c==='hv'){hv=a;hopen=-1;hmove=-1;showView()}
   else if(c==='spot'){const i=+a;if(hmove>=0)return hmove===i?(hmove=-1,showView()):swapSpots(hmove,i);const x=stallNow()[i];if(x)laySheet(i,x.y,x.k);else{hpick=i;sq2='';slim2=24;showView();top()}}
   else if(c==='unpick'){hpick=null;sq2='';showView();top()}else if(c==='lay')laySheet(hpick,a,R.slice(1).join('~'));else if(c==='mv'){P();hmove=+a;showView()}else if(c==='nomove'){hmove=-1;showView()}else if(c==='swap'){P();hpick=+a;sq2='';slim2=24;showView();top()}else if(c==='rm'){P();delete S.shp.g[a];done(false);toast('Off the stall and back with your things.')}
