@@ -154,6 +154,7 @@ button.pocket::after{content:"";position:absolute;inset:0;border-radius:5px;poin
 .looks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.colr{display:flex;flex-direction:column;justify-content:space-between;gap:4px}.colr input{padding:4px;height:44px;cursor:pointer}.sled{text-align:left}.sled h3{text-align:center}.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.tick input{width:24px;min-height:24px;accent-color:var(--glo)}.stick{position:sticky;bottom:-16px;background:#041a1f;padding:10px 0;justify-content:center;width:100%;z-index:2}h2:focus{outline:none}#slp{position:sticky;top:-16px;z-index:2;width:100%;max-height:min(270px,38vh);overflow:hidden;display:flex;justify-content:center;padding:12px 0;background:#041a1f}#slp .slab{height:max-content}.bare{background:none;padding:0}
 .sw,.it button.sw{height:50px}.sw[data-g]::after{content:attr(data-g);position:absolute;inset:0 0 auto;z-index:1;background:#fffdf5;color:#17282b;font:800 13px/16px Figtree,sans-serif;border-bottom:2px solid var(--act)}
 .gbox{width:100%;margin:0}.odds{list-style:none;margin:0;padding:0;display:grid;gap:4px}.odds li{display:grid;grid-template-columns:24px 1fr 52px;gap:8px;align-items:center;font-size:14px}.odds i{height:10px;border-radius:3px;background:var(--glo)}.odds span{text-align:right}#lko:empty{display:none}#lko{font-weight:800;color:var(--glo)}
+#bgd .bgsr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}.bgsr button small{display:block;font-weight:600;opacity:.8}
 #bgb{margin:12px 0 16px}#bgd input{background:var(--panel)}#bgd{position:fixed;inset:0;z-index:11;background:var(--deep);overflow-y:auto;padding:16px 16px 0}#bgd[hidden]{display:none}#bgd>div{max-width:640px;min-height:100%;margin:auto;display:grid;align-content:start;gap:14px;grid-template-columns:minmax(0,1fr)}#bgd .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;flex-wrap:nowrap}#bgd h2{font-size:32px;margin:0}#bgd p{margin:0}
 #bgd .seg{background:var(--panel)}.bgk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 0}.bgk button{padding-inline:4px}#bgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:16px 12px}#bgg>p{grid-column:1/-1}
 .bgt{position:relative;display:grid;align-content:start;gap:3px;justify-items:center;min-height:0;min-width:0;padding:0;background:none;box-shadow:none;font-size:15px;line-height:1.2}.bgt .cd{width:100%}.bgt small{min-height:1.2em;color:var(--dim);font-weight:500}.bgt em{position:absolute;right:-5px;top:-7px;z-index:2;background:var(--panel);color:#fff;font:800 14px/1 Figtree,sans-serif;padding:6px 8px;border-radius:99px}.bgt em:empty{display:none}.bgt.on em{background:var(--glo);color:var(--pen)}.bgt .cd{outline:0 solid var(--glo)}.bgt.on .cd{outline-width:4px}
@@ -1137,13 +1138,13 @@ function pvOpen(k,msg=''){
 /* grade one card and put the slab away. Saves nothing: whoever calls it does that */
 function gradeOne(k,co){
   const q=split(k),fee=gfee(k),before=val(k),id=roll(oddsFor(k,co)),gr=parseFloat(id),nk=co==='b'?bKey(q.raw,id):q.raw+'|g'+id,bl=id==='10k';
-  const old=S.inv[k],mv=ownMove(old,nk),bf=bxRun(mv?.u);if(bf)bf.f=r2(bf.f+fee);old.n--;if(!old.n)delete S.inv[k];const i=S.inv[nk]=S.inv[nk]||{n:0};i.n++;mv?.();i.t=Date.now();i.p=usd(nk);
+  const old=S.inv[k],mv=ownMove(old,nk),bf=bxRun(mv?.u);if(bf)bf.f=r2(bf.f+fee);old.n--;if(!old.n)delete S.inv[k];bgPull(k,nk);const i=S.inv[nk]=S.inv[nk]||{n:0};i.n++;mv?.();i.t=Date.now();i.p=usd(nk);
   S.cash=r2(S.cash-fee);S.gradeFees=r2((S.gradeFees||0)+fee);S.graded=(S.graded||0)+1;if(gr===10)S.tens=(S.tens||0)+1;if(bl)S.blacks=(S.blacks||0)+1;
   S.best=[...S.best.filter(b=>b.k!==nk),{k:nk,v:val(nk)}].sort((a,b)=>b.v-a.v).slice(0,5);return{k,nk,before,fee,gr,bl,v:val(nk)};
 }
 function sendOff(k){
   const q=split(k),fee=gfee(k),to=sendTo(k),co=to.includes(X.co)?X.co:to[0];if(!S.inv[k]||S.cash<fee||!co)return;
-  const {before,gr,nk,bl}=gradeOne(k,co);done();
+  const {before,gr,nk,bl}=gradeOne(k,co);done();bgBack();
   $('toast').hidden=true;undo=null;
   const P=$('pv'),B=P.firstElementChild;P.scrollTop=0;P.onclick=null;
   B.innerHTML=`<h2 style="font-size:30px">${q.gr?'Cracked, cleaned and back':'Back from grading'}</h2><button id="rv" class="bare" aria-label="Reveal the grade">${slab(nk,true)}</button><p id="rvm" role="status">Tap the slab to see the ${co==='b'?'subgrades':'grade'}</p>`;$('rv').focus({preventScroll:true});
@@ -1302,7 +1303,7 @@ function sealedView(q,o){
 }
 function giftDone(){
   const g=cur.gift,bad=cur.bad,t=r2(cur.p.reduce((a,x)=>a+x.v,0));
-  IN.innerHTML=`<h2 style="font-size:34px">${gb(t)} in promos</h2><p>${esc(g.n)}</p>${bxOn()}${bad?'<p style="font-weight:800;color:var(--act)">The seal had been messed with. Someone’s been through these packs already.</p>':''}<ul class="list">${cur.p.map((x,i)=>{const q=split(x.k);return `<li class="it">${thumb(x.k)}<div><b>${esc(q.name)}</b><small>${esc(setOf(q.sid).name)}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${cur.sold.has(i)?'Listed':'List, '+gb(x.v)}</button></li>`}).join('')}</ul>${g.pk.length?'<h3>Packs to open</h3>':''}<div class="inpk">${g.pk.map(([i])=>{const s=setOf(i),n=bad?S.loose?.[i]?.length||0:S.stash[i]||0;return `<button data-${bad?'lo':'open'}="${esc(i)}" ${n?'':'disabled'}>${packArt(s)}<b>${esc(s.name)}</b><small>${n} to open</small></button>`}).join('')}</div><button data-x="close">${g.pk.length?'Save the packs for later':'Done'}</button>`;
+  IN.innerHTML=`<h2 style="font-size:34px">${gb(t)} in promos</h2><p>${esc(g.n)}</p>${bxOn()}${bad?'<p style="font-weight:800;color:var(--act)">The seal had been messed with. Someone’s been through these packs already.</p>':''}${bgBtn()}<ul class="list">${cur.p.map((x,i)=>{const q=split(x.k);return `<li class="it">${thumb(cur.gd?.[i]||x.k)}<div><b>${esc(q.name)}</b><small>${esc(setOf(q.sid).name)}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${bgLbl(i,x.v)}</button></li>`}).join('')}</ul>${g.pk.length?'<h3>Packs to open</h3>':''}<div class="inpk">${g.pk.map(([i])=>{const s=setOf(i),n=bad?S.loose?.[i]?.length||0:S.stash[i]||0;return `<button data-${bad?'lo':'open'}="${esc(i)}" ${n?'':'disabled'}>${packArt(s)}<b>${esc(s.name)}</b><small>${n} to open</small></button>`}).join('')}</div><button data-x="close">${g.pk.length?'Save the packs for later':'Done'}</button>`;
 }
 /* sealed things on the market. k is gift:<id> or prod:<set>:<type> */
 const sealed0=k=>{const a=k.split(':');if(a[0]==='gift'){const g=giftOf(a[1]);return g&&{n:g.n,sub:gsub(g),v:giftGbp(g),art:gArt(g),g}}const s=setOf(a[1]),p=s?.pr?.find(p=>p[0]===a[2]);return p&&{n:s.name+' '+PN[a[2]],sub:p[1]+' packs'+(etbC(a[1],a[2]).length?', plus a promo':''),v:pGbp(s,p),art:pArt(s,a[2]),s,p}};
@@ -1730,7 +1731,7 @@ function step(){
 }
 function summary(){if(cur.gift)return giftDone();
   const p=cur.p,t=r2(p.reduce((a,x)=>a+x.v,0)),one=packGbp(setOf(cur.id)),c=cur.loose?cur.paid:r2(one*cur.packs),left=(cur.loose?S.loose[cur.id]?.length:S.stash[cur.id])||0,rest=p.filter((x,i)=>!cur.sold.has(i)),L=1,low=p.map((x,i)=>[x,i]).filter(([x,i])=>!cur.sold.has(i)&&x.v<=L),d=r2(t-c);
-  IN.innerHTML=`<h2 style="font-size:34px">${d>=0?'Up '+gb(d):'Down '+gb(-d)}</h2><p>${gb(t)} of cards from ${cur.packs>1?`${cur.packs} packs worth ${gb(c)}`:`a ${gb(c)} pack`}</p>${bxOn()}${cur.bad?'<p style="font-weight:800;color:var(--act)">'+(cur.packs>1?(cur.bad===cur.packs?'All of these had':cur.bad+' of these had')+' been searched. The good cards were long gone.':'This one had been searched. The good card was long gone.')+'</p>':''}${p.length>60?`<p class="dim">Showing your best 60 of ${p.length} cards</p>`:''}<ul class="list">${p.map((x,i)=>[x,i]).sort((a,b)=>b[0].v-a[0].v).slice(0,60).map(([x,i])=>{const q=split(x.k);return `<li class="it">${thumb(x.k)}<div><b>${esc(q.name)}</b><small>${RN[q.r]}${q.rev?', reverse holo':''}${isEst(x.k)?', est.':''}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${cur.sold.has(i)?'Listed':'List, '+gb(x.v)}</button></li>`}).join('')}</ul><div class="row" style="justify-content:center">${low.length?`<button data-x="low">List ${low.length} cheap ones as a lot</button>`:''}${rest.length?`<button data-x="all">List all ${rest.length} as a lot</button>`:''}${left?`<button class="glo" data-x="next">Open next (${left} left)</button>`:cur.loose?'':`<button class="glo" data-x="again" ${S.cash<one?'disabled':''}>Buy another pack, ${gb(one)}</button>`}<button data-x="close">${rest.length?'Keep the rest':cur.loose?'Back to market':'Back to shop'}</button></div>`;
+  IN.innerHTML=`<h2 style="font-size:34px">${d>=0?'Up '+gb(d):'Down '+gb(-d)}</h2><p>${gb(t)} of cards from ${cur.packs>1?`${cur.packs} packs worth ${gb(c)}`:`a ${gb(c)} pack`}</p>${bxOn()}${cur.bad?'<p style="font-weight:800;color:var(--act)">'+(cur.packs>1?(cur.bad===cur.packs?'All of these had':cur.bad+' of these had')+' been searched. The good cards were long gone.':'This one had been searched. The good card was long gone.')+'</p>':''}${p.length>60?`<p class="dim">Showing your best 60 of ${p.length} cards</p>`:''}${bgBtn()}<ul class="list">${p.map((x,i)=>[x,i]).sort((a,b)=>b[0].v-a[0].v).slice(0,60).map(([x,i])=>{const q=split(x.k);return `<li class="it">${thumb(cur.gd?.[i]||x.k)}<div><b>${esc(q.name)}</b><small>${RN[q.r]}${q.rev?', reverse holo':''}${isEst(x.k)?', est.':''}</small></div><button class="${cur.sold.has(i)?'':'go'}" data-s1="${i}" ${cur.sold.has(i)?'disabled':''}>${bgLbl(i,x.v)}</button></li>`}).join('')}</ul><div class="row" style="justify-content:center">${low.length?`<button data-x="low">List ${low.length} cheap ones as a lot</button>`:''}${rest.length?`<button data-x="all">List all ${rest.length} as a lot</button>`:''}${left?`<button class="glo" data-x="next">Open next (${left} left)</button>`:cur.loose?'':`<button class="glo" data-x="again" ${S.cash<one?'disabled':''}>Buy another pack, ${gb(one)}</button>`}<button data-x="close">${rest.length?'Keep the rest':cur.loose?'Back to market':'Back to shop'}</button></div>`;
 }
 const lotUp=f=>{const L=Object.keys(S.inv).filter(f).map(k=>['card',k,S.inv[k].n]);if(L.length)priceUp('lot',JSON.stringify(L))};
 /* list cards straight from a finished pack, one at a time or together */
@@ -1739,7 +1740,7 @@ function listIdx(ix){ix=ix.filter(i=>!cur.sold.has(i));if(!ix.length)return;cons
   const m={};for(const i of ix)m[c.p[i].k]=(m[c.p[i].k]||0)+1;priceUp('lot',JSON.stringify(Object.entries(m).map(([k,n])=>['card',k,Math.min(n,have('card',k))]).filter(x=>x[2])),0,1,()=>{ix.forEach(i=>c.sold.add(i));again()})}
 function close(){O.hidden=true;cur=null;document.body.style.overflow='';render()}
 O.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s1)return listIdx([+b.dataset.s1]);const x=b.dataset.x,all=cur?.p.map((_,i)=>i);
-  if(x==='close')close();else if(x==='skip')summary();else if(x==='low')listIdx(all.filter(i=>cur.p[i].v<=1));else if(x==='all')listIdx(all);else if(x==='next')cur.loose?looseOpen(cur.id):sealed(cur.id);else if(x==='rip')ripAll(O.dataset.sid);else if(x==='again'){qty=1;buy(cur.id)}if(x==='skip')O.scrollTop=0});
+  if(x==='close')close();else if(x==='grade')bgOpen('pull');else if(x==='skip')summary();else if(x==='low')listIdx(all.filter(i=>cur.p[i].v<=1));else if(x==='all')listIdx(all);else if(x==='next')cur.loose?looseOpen(cur.id):sealed(cur.id);else if(x==='rip')ripAll(O.dataset.sid);else if(x==='again'){qty=1;buy(cur.id)}if(x==='skip')O.scrollTop=0});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pv').hidden){if(!$('rv'))$('pv').hidden=true}else if(!O.hidden)close()}});
 const go=t=>{tab=t;lim=60;slim=12;plim=40;render();scrollTo(0,0)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pv)return pvOpen(d.pv);
@@ -1963,6 +1964,7 @@ function bLink(){const c=new URLSearchParams(location.search).get('battle');if(!
 /* ---- What's new. ADD AN ENTRY AT THE TOP EVERY TIME THE GAME IS UPDATED: [number, date, title, [what changed, in plain words]].
    The number goes up by one each time. Players who haven't read the newest one see a highlighted button in the shop. ---- */
 const UPDATES=[
+[47,'1 January 2027','Grade straight from your packs',['The results screen after opening a pack now has a Grade cards button, so you can send pulls off without going to your binder.','Choose from that pack, everything that came out of the same box, or all your cards. It works for ripping several packs at once and for promos too.','When you’re done you’re back at your pulls with the grades marked, ready to open the next pack.']],
 [46,'1 January 2027','Grade a whole batch',['New Grade a batch button in your binder. Pick as many cards as you like, or tap Top 5, 10 or 30 for the dearest ones you can afford, and send them off together.','You reveal the best ones yourself, saving the best for last: your top card from a small batch, your top 2 from 10 cards or more, and your top 10 from more than 25.','After that you get every grade, what the fees came to and whether you made money. The price per card and the odds are the same as grading one at a time.']],
 [45,'1 January 2027','Every Japanese box has its photo',['The last 19 Japanese booster boxes that were made up from pack art now show photos of the real boxes: Pokémon Card VS, all five e-Card boxes, every ADV box, Rocket Gang Strikes Back, Golden Sky Silvery Ocean, Mirage Forest, Miracle Crystal, Offense and Defense of the Furthest Ends, and three Diamond & Pearl ones.','The backgrounds are cut away, same as the other boxes.']],
 [44,'1 January 2027','Real Japanese prices',['Sealed Japanese packs and boxes from 1996 to 2006 now follow what shops in Japan pay and charge for them. Most went up a lot, so vintage is a proper chase now.','Gold stars, crystal cards, the web holos and the big ex cards use real Japanese prices instead of guesses.','New: Vending Machine Series 1 to 3 and the McDonald’s Minimum Pack, under Promotional Sets. All 47 P promos and 24 T promos can turn up on the market.','World Champions Pack is now 15 cards and sold one pack at a time, like the real one. The gold star Charizard and Team Rocket’s Meowth have their pictures.']],
@@ -2558,34 +2560,45 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b
    turns over the most valuable ones themselves, worst to best, and the rest are listed at the end: 1 under 10 cards, 2 from 10, 10 over 25 ---- */
 const bgTop=n=>n>25?10:n>=10?2:1;
 let bg=null;
+/* where the cards can come from: the pack just opened, the box it came out of, or everything raw the player owns */
+const bgHas={pack:()=>{const m={};cur?.p.forEach((x,i)=>{if(!cur.sold.has(i))m[x.k]=(m[x.k]||0)+1});return m},
+  box:()=>{const m={},u=cur?.bx||[];if(u.length)for(const k in S.inv){const n=u.reduce((a,b)=>a+(S.inv[k].b?.[b]||0),0);if(n)m[k]=n}return m}};
+const bgPool=src=>{const m=src==='all'?null:bgHas[src](),o={};for(const k in S.inv){const n=m?Math.min(S.inv[k].n,m[k]||0):S.inv[k].n;if(n>0&&!split(k).gr&&sendTo(k).length)o[k]=n}return o},bgSum=o=>Object.values(o).reduce((a,n)=>a+n,0);
+/* a pull that's been graded shows its grade on the results list instead of a List button */
+function bgPull(k,nk){if(!cur||O.hidden)return;const L=cur.p.map((x,i)=>i).filter(i=>cur.p[i].k===k&&!cur.sold.has(i));if(!L.length||(bg?.sel&&bg.src!=='pack'&&(S.inv[k]?.n||0)>=L.length))return;cur.sold.add(L[0]);(cur.gd=cur.gd||{})[L[0]]=nk}
+const bgBtn=()=>bgSum(bgPool('pack'))||bgSum(bgPool('box'))?'<button class="glo" data-x="grade">Grade cards</button>':'',bgLbl=(i,v)=>{const g=cur.gd?.[i],q=g&&split(g);return g?(q.bl?'Black Label':'Graded '+q.gr):cur.sold.has(i)?'Listed':'List, '+gb(v)},
+  bgBack=()=>{if(cur&&!O.hidden&&IN.querySelector('[data-s1]')){const y=O.scrollTop;summary();O.scrollTop=y}};
 document.getElementById('pv').insertAdjacentHTML('beforebegin','<div id="bgd" role="dialog" aria-modal="true" aria-labelledby="bgh" hidden><div></div></div>');
 $('bsum').insertAdjacentHTML('afterend','<button class="glo" id="bgb" hidden>Grade a batch</button>');
-const bgRaw=()=>Object.keys(S.inv).filter(k=>S.inv[k].n>0&&!split(k).gr&&sendTo(k).length),bgCnt=()=>[...bg.sel.values()].reduce((a,n)=>a+n,0),bgFee=()=>r2([...bg.sel].reduce((a,[k,n])=>a+gfee(k)*n,0)),
+const bgRaw=()=>Object.keys(bg.pool),bgCnt=()=>[...bg.sel.values()].reduce((a,n)=>a+n,0),bgFee=()=>r2([...bg.sel].reduce((a,[k,n])=>a+gfee(k)*n,0)),
   bgSee=()=>{const q=bg.q.toLowerCase();return bgRaw().filter(k=>!q||(split(k).name+' '+(setOf(split(k).sid)?.name||'')).toLowerCase().includes(q)).sort((a,b)=>val(b)-val(a))},
   bgTag=q=>q.cd==='O'?'Loose pack':q.cd==='K'?'Cracked':q.cd?'Bought':'';
-function bgOpen(){
-  bg={sel:new Map(),co:X.co==='b'?'b':'g',q:'',lim:60};const D=$('bgd');
+function bgOpen(from){
+  const np=from==='pull'?bgSum(bgPool('pack')):0,nb=from==='pull'?bgSum(bgPool('box')):0,sr=[];
+  if(np)sr.push(['pack',cur.gift?'These promos':cur.packs>1?'These packs':'This pack',np]);if(nb>np)sr.push(['box',cur.bx.length>1?'These boxes':'This box',nb]);if(sr.length)sr.push(['all','All cards',bgSum(bgPool('all'))]);
+  const src=sr[0]?.[0]||'all';bg={sel:new Map(),co:X.co==='b'?'b':'g',q:'',lim:60,src,pool:bgPool(src)};const D=$('bgd');
   D.firstElementChild.innerHTML=`<div class="top"><h2 id="bgh">Grade a batch</h2><button data-bg="shut">Close</button></div>
   <div class="seg co" role="group" aria-label="Who grades them">${['g','b'].map(c=>`<button data-bgc="${c}" aria-pressed="${c===bg.co}">${coName[c]}</button>`).join('')}</div>
+  ${sr.length?`<div class="seg bgsr" role="group" aria-label="Which cards to choose from">${sr.map(x=>`<button data-bgs="${x[0]}" aria-pressed="${x[0]===src}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>`:''}
   <label>Search<input id="bgq" placeholder="Card or set" autocomplete="off"></label>
   <div><p class="sm dim">Pick the dearest you can afford, or tap cards below.</p><div class="row bgk">${[5,10,30].map(n=>`<button data-bgn="${n}">Top ${n}</button>`).join('')}<button data-bgn="0">Clear</button></div></div>
   <div id="bgg"></div><button id="bgm" data-bg="more">Show more</button>
   <div class="bgf"><p id="bgs" role="status"></p><button class="go" id="bgo" data-bg="send"></button></div>`;
   $('bgq').oninput=e=>{bg.q=e.target.value.trim();bg.lim=60;bgGrid()};D.hidden=false;D.scrollTop=0;document.body.style.overflow='hidden';bgGrid();bgFoot();D.querySelector('[data-bg=shut]').focus({preventScroll:true});
 }
-function bgShut(){const D=$('bgd');D.hidden=true;D.firstElementChild.innerHTML='';bg=null;document.body.style.overflow='';render();if(!$('bgb').hidden)$('bgb').focus({preventScroll:true})}
-const bgTile=k=>{const q=split(k),n=S.inv[k].n,s=bg.sel.get(k)||0;return `<button class="bgt${s?' on':''}" data-bgp="${esc(k)}" aria-pressed="${!!s}" aria-label="${esc(q.name)}, ${gb(val(k))}${n>1?`, ${s} of ${n} picked`:''}"><span class="cd" style="--g:${grad(q.r)}"><b>${esc(q.name)}</b>${pic(k)}</span><em>${n>1?`${s}/${n}`:s?'✓':''}</em><span>${gb(val(k))}</span><small>${bgTag(q)}</small></button>`};
+function bgShut(){const D=$('bgd');D.hidden=true;D.firstElementChild.innerHTML='';bg=null;if(cur&&!O.hidden){render();bgBack();IN.querySelector('[data-x=grade],[data-x=next],[data-x=close]')?.focus({preventScroll:true});return}document.body.style.overflow='';render();if(!$('bgb').hidden)$('bgb').focus({preventScroll:true})}
+const bgTile=k=>{const q=split(k),n=bg.pool[k],s=bg.sel.get(k)||0;return `<button class="bgt${s?' on':''}" data-bgp="${esc(k)}" aria-pressed="${!!s}" aria-label="${esc(q.name)}, ${gb(val(k))}${n>1?`, ${s} of ${n} picked`:''}"><span class="cd" style="--g:${grad(q.r)}"><b>${esc(q.name)}</b>${pic(k)}</span><em>${n>1?`${s}/${n}`:s?'✓':''}</em><span>${gb(val(k))}</span><small>${bgTag(q)}</small></button>`};
 function bgGrid(){const a=bgSee();$('bgg').innerHTML=a.slice(0,bg.lim).map(bgTile).join('')||`<p>${bg.q?'No cards match.':'No raw cards to send.'}</p>`;$('bgm').hidden=a.length<=bg.lim}
-function bgMark(b){const k=b.dataset.bgp,n=S.inv[k]?.n||0,s=bg.sel.get(k)||0;b.classList.toggle('on',!!s);b.setAttribute('aria-pressed',!!s);b.querySelector('em').textContent=n>1?`${s}/${n}`:s?'✓':'';if(n>1)b.setAttribute('aria-label',`${split(k).name}, ${gb(val(k))}, ${s} of ${n} picked`)}
+function bgMark(b){const k=b.dataset.bgp,n=bg.pool[k]||0,s=bg.sel.get(k)||0;b.classList.toggle('on',!!s);b.setAttribute('aria-pressed',!!s);b.querySelector('em').textContent=n>1?`${s}/${n}`:s?'✓':'';if(n>1)b.setAttribute('aria-label',`${split(k).name}, ${gb(val(k))}, ${s} of ${n} picked`)}
 function bgFoot(){
   const n=bgCnt(),f=bgFee(),t=bgTop(n),o=$('bgo'),short=r2(f-S.cash);
   $('bgs').textContent=!n?'Nothing picked yet.':`${n} card${n===1?'':'s'} picked. ${n===1?'You’ll reveal it yourself.':`You’ll reveal the best ${t===1?'one':t} yourself.`}`;
   o.disabled=!n||short>0;o.textContent=!n?'Pick some cards':short>0?`${gb(f)}, you’re ${gb(short)} short`:`Send ${n} for ${gb(f)}`;
 }
-function bgPick(n){bg.sel.clear();let f=0,c=0;if(n)for(const k of bgSee())for(let i=0;i<S.inv[k].n&&c<n;i++){const g=gfee(k);if(r2(f+g)>S.cash)break;f=r2(f+g);c++;bg.sel.set(k,i+1)}
-  for(const b of $('bgg').children)if(b.dataset.bgp)bgMark(b);bgFoot();if(n&&c<n)$('bgs').textContent+=c<bgSee().reduce((a,k)=>a+S.inv[k].n,0)?' That’s all you can afford.':' That’s all you’ve got.'}
+function bgPick(n){bg.sel.clear();let f=0,c=0;if(n)for(const k of bgSee())for(let i=0;i<bg.pool[k]&&c<n;i++){const g=gfee(k);if(r2(f+g)>S.cash)break;f=r2(f+g);c++;bg.sel.set(k,i+1)}
+  for(const b of $('bgg').children)if(b.dataset.bgp)bgMark(b);bgFoot();if(n&&c<n)$('bgs').textContent+=c<bgSee().reduce((a,k)=>a+bg.pool[k],0)?' That’s all you can afford.':' That’s all you’ve got.'}
 function bgSend(){
-  for(const [k,n] of bg.sel)if(!(S.inv[k]?.n>=n)){if(S.inv[k]?.n)bg.sel.set(k,S.inv[k].n);else bg.sel.delete(k);bgGrid();bgFoot();return}
+  bg.pool=bgPool(bg.src);let gone=0;for(const [k,n] of bg.sel)if(!(bg.pool[k]>=n)){gone=1;if(bg.pool[k])bg.sel.set(k,bg.pool[k]);else bg.sel.delete(k)}if(gone){bgGrid();bgFoot();return}
   const n=bgCnt(),co=bg.co,fee=bgFee();if(!n||S.cash<fee)return bgFoot();X.co=co;
   const r=[];for(const [k,m] of bg.sel)for(let i=0;i<m;i++)r.push(gradeOne(k,co));done();$('toast').hidden=true;undo=null;
   r.sort((a,b)=>b.v-a.v);bg={r,co,fee,t:Math.min(bgTop(n),n),i:0};bg.i=bg.t;bgNext();
@@ -2610,13 +2623,14 @@ function bgDone(){
   <ul class="list" id="bgq2"></ul><button data-bg="rest" id="bgm">Show more</button>`;D.scrollTop=0;bgRows();D.querySelector('[data-bg=shut]').focus({preventScroll:true});
 }
 function bgRows(){$('bgq2').innerHTML=bg.r.slice(0,bg.lim).map(c=>{const q=split(c.nk),d=r2(c.v-c.before-c.fee);return `<li class="it">${thumb(c.nk)}<div><b>${esc(q.name)}</b><small>${face(c.nk)}</small></div><div class="v">${gb(c.v)}<small class="${d<0?'gdn':'gup'}">${d<0?'-':'+'}${gb(Math.abs(d))}</small></div></li>`}).join('');$('bgm').hidden=bg.r.length<=bg.lim}
-$('bgb').onclick=bgOpen;
+$('bgb').onclick=()=>bgOpen();
 $('bgd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!bg)return;const d=b.dataset,x=d.bg;
-  if(d.bgp!==undefined){const k=d.bgp,n=S.inv[k]?.n||0,s=(bg.sel.get(k)||0)+1;s>n?bg.sel.delete(k):bg.sel.set(k,s);bgMark(b);bgFoot()}
+  if(d.bgp!==undefined){const k=d.bgp,n=bg.pool[k]||0,s=(bg.sel.get(k)||0)+1;s>n?bg.sel.delete(k):bg.sel.set(k,s);bgMark(b);bgFoot()}
   else if(d.bgc){bg.co=d.bgc;for(const o of b.parentElement.children)o.setAttribute('aria-pressed',o===b)}
+  else if(d.bgs){if(d.bgs!==bg.src){bg.src=d.bgs;bg.pool=bgPool(bg.src);bg.sel.clear();bg.lim=60;for(const o of b.parentElement.children)o.setAttribute('aria-pressed',o===b);bgGrid();bgFoot()}}
   else if(d.bgn)bgPick(+d.bgn);else if(x==='shut')bgShut();else if(x==='more'){bg.lim+=60;bgGrid()}else if(x==='rest'){bg.lim+=100;bgRows()}
   else if(x==='send')bgSend();else if(x==='next'){bg.i--;bgNext()}else if(x==='skip')bgDone()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bgd').hidden&&$('pv').hidden&&bg&&(bg.sel||!$('bgv')))bgShut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bgd').hidden&&$('pv').hidden&&bg){e.stopPropagation();if(bg.sel||!$('bgv'))bgShut()}});
 const ro=new ResizeObserver(()=>{if(tab==='ledger')chart()});ro.observe($('ch'));
 for(const i of['sq'])$(i).oninput=shop;for(const i of['se','so','sa','st'])$(i).onchange=shop;
 /* Fetches what is on show first, then the player's best cards, then every pack, symbol and sealed product in the shop.
